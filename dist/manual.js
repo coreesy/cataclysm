@@ -24,7 +24,7 @@ const pairGuide = [
   ['Poke · Priorità di corsia','Ezreal, Caitlyn, Varus, Jhin, Ashe','Domina i livelli 1–6 con push costante per prendere placche e obiettivi.']
 ];
 const protoNames = ['Farming','Sopravvivenza','Comunicazione','Baron Nashor','Reset per gli obiettivi'];
-const shortCalls = [['≥ 8 CS/min','Farming','80–85 CS al minuto 10'],['≤ 5 morti','Sopravvivenza','Obiettivo ideale: 1–3'],['50–60 s','Recall','Prima dello spawn'],['25–30 s','Visione','Prima dello spawn']];
+const shortCalls = [['≥ 8 CS/min','Farming','80–85 CS al minuto 10'],['≤ 5 morti','Sopravvivenza','Obiettivo ideale: 1–3'],['[[time|50–60 s]]','Recall','Prima dello spawn'],['[[time|25–30 s]]','Visione','Prima dello spawn']];
 function esc(text) { return String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
 function title(text) { return '<div class="section-title"><h2>'+esc(text)+'</h2></div>'; }
 function cardGrid(cards) {return '<div class="manual-grid">'+cards.join('')+'</div>'}
@@ -36,7 +36,7 @@ function instructions(lines) {
   }).join('');
 }
 function summaryPage(){
-  return title('Obiettivi per la prossima partita')+cardGrid(shortCalls.map(([num,kpi,hint])=>`<a class="manual-card metric" href="#adc/protocolli"><span class="meta">${kpi}</span><strong>${num}</strong><span>${hint}</span></a>`))
+  return title('Obiettivi per la prossima partita')+cardGrid(shortCalls.map(([num,kpi,hint])=>`<a class="manual-card metric" href="#adc/protocolli"><span class="meta">${kpi}</span><strong>${signalText(num)}</strong><span>${hint}</span></a>`))
     +title('Scegli il pick in base al piano di squadra')+decisions(strategies)
     +'<details class="source-note"><summary>Nota finale del coach</summary><blockquote>'+esc(manualData.editorial)+'</blockquote></details>';
 }
@@ -53,7 +53,7 @@ function picksGroup(tier, label, picks) {
   const cards = picks.map(([name, rates, lines]) => `
     <article class="manual-card draft-card">
       <div class="champ-head">${portrait(name)}<h3>${esc(name)}</h3><span class="tier-tag">${badge}</span></div>
-      <p class="cue">${draftCues[name]}</p><p class="rates">${esc(rates)}</p>
+      <p class="cue">${signalText(draftCues[name])}</p><p class="rates">${esc(rates)}</p>
       <details class="coach-detail"><summary>Analisi del pick</summary>${instructions(lines)}</details>
     </article>`);
   return `<section class="tier-band tier-${tier}" aria-labelledby="tier-heading-${tier}">

@@ -87,3 +87,6 @@ body[data-role]:not([data-role="home"]) {background-color:#111214}
 #role-content .metric {background:var(--panel)}
 #role-content .tier-band {border-color:var(--line);border-left-color:var(--tier)}
 #role-content .tier-heading {color:var(--ink)}
+#role-content .signal {font-weight:700;color:#ffd080}
+#role-content .signal-stop {color:#ff9d99;text-decoration:underline;text-underline-offset:.16em}
+#role-content .metric .signal {font:inherit}
