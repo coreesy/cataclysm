@@ -72,3 +72,18 @@ footer b{font-size:1.4rem}footer{border-top:2px solid var(--line)}
  .roster {border-left:0;border-top:4px solid var(--carbon);grid-template-rows:repeat(2,clamp(115px,24vw,160px))}
  .roster-panel figcaption {padding:6px 8px}.roster-panel b{font-size:1.3rem}
 }
+/* Reading surfaces share one neutral palette across all six roles. */
+body[data-role]:not([data-role="home"]) {background-color:#111214}
+#role-content {
+  --bg:#111214; --panel:#1c1d20; --line:#393b40;
+  --ink:#f3f3f2; --muted:#c2c3c6;
+  color:var(--ink);background:var(--bg)
+}
+#role-content :is(h2,h3,h4,summary) {color:var(--lime)}
+#role-content :is(.meta,#stat-count) {color:var(--muted)}
+#role-content :is(.rates,.pick,.metric strong) {color:var(--ink)}
+#role-content :is(.champ-tags>span,.table-scroll thead,.tier-heading) {background:var(--panel)}
+#role-content :is(.action-card,.prep-card,.portrait,.metric) {border-color:var(--line)}
+#role-content .metric {background:var(--panel)}
+#role-content .tier-band {border-color:var(--line);border-left-color:var(--tier)}
+#role-content .tier-heading {color:var(--ink)}
