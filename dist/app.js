@@ -6,10 +6,20 @@ const roles = [
  ['support','Support','Botlane','Visione, ingaggi e coordinazione con l’ADC.','M2 6l8 3 2 5-7-3z M22 6l-8 3-2 5 7-3z M9 15l3 6 3-6 M10 4l2-2 2 2-2 3z',['Concorda con l’ADC se la coppia punta a pressione, ingaggio o protezione.','Prima di lasciare la corsia per piazzare visione, avvisa l’ADC e valuta la posizione della wave.']],
  ['jungler','Jungler','Giungla','Percorsi, pressione in corsia e obiettivi.','M12 21Q3 17 3 5l7 8Q8 7 10 2q4 5 4 12l6-9q1 10-8 16z',['Comunica il lato della mappa su cui terminerai il primo percorso.','Prima di chiamare un obiettivo, verifica la priorità delle corsie vicine e concorda chi controlla gli ingressi.']]
 ];
-const book='M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2z M12 6v15';
 const main=document.querySelector('main');
 function icon(path,cls='icon'){return '<svg aria-hidden="true" class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'}
-function home(){return '<section class="hero"><div class="hero-copy"><div class="label">Bacheca di squadra</div><h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p><a class="btn" href="#adc">'+icon(book,'small-icon')+' Prepara la partita · ADC</a></div><div class="team-art" aria-hidden="true"><span class="art-briar"></span><span class="art-thresh"></span><span class="art-shaco"></span></div></section><div class="section-title"><h2>Aree di ruolo</h2></div><div class="grid">'+roles.map(([id,name,tag,desc,path])=>'<a data-role="'+id+'" class="card '+(id==='adc'?'active':'')+'" href="#'+id+'"><div class="card-head">'+icon(path)+'<span class="meta">'+(id==='adc'?'Manuale disponibile':tag)+'</span></div><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
+const teamCovers = {
+  coach: ['Masked Shaco','Masked-Shaco'],
+  mid: ['Briar','Briar'],
+  support: ['Thresh','Thresh'],
+  jungler: ['Kha’Zix','Khazix']
+};
+function rosterPanel([id,name,,,path]) {
+  const cover = teamCovers[id];
+  const art = cover ? `<img src="champions/${cover[1]}-banner.webp" alt="">` : icon(path,'roster-placeholder');
+  return `<figure data-role="${id}" class="roster-panel">${art}<figcaption><b>${name}</b><span>${cover ? cover[0] : 'Da definire'}</span></figcaption></figure>`;
+}
+function home(){return '<section class="hero"><div class="hero-copy"><div class="label">Bacheca di squadra</div><h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p></div><div class="roster">'+roles.map(rosterPanel).join('')+'</div></section><div class="section-title"><h2>Aree di ruolo</h2></div><div class="grid">'+roles.map(([id,name,tag,desc,path])=>'<a data-role="'+id+'" class="card '+(id==='adc'?'active':'')+'" href="#'+id+'"><div class="card-head">'+icon(path)+'<span class="meta">'+(id==='adc'?'Manuale disponibile':tag)+'</span></div><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
 function read(i){try{return localStorage.getItem('ctl-adc-26.23-'+i)==='1'}catch{return false}}
 function progress(){const el=document.querySelector('#progress');if(el){el.style.marginBottom='14px';el.textContent=document.querySelectorAll("[data-study]:checked").length+' di 4 argomenti studiati · Su questo dispositivo'}}
 function rolePage([id,name,lane,description,path,notes],topic) {
