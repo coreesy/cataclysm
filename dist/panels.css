@@ -17,13 +17,13 @@ header{border-bottom:3px solid var(--lime)}
 nav{gap:clamp(8px,1.25vw,20px);align-items:center}
 nav a{font-size:.85rem;font-weight:600;letter-spacing:.03em;padding:7px 8px}
 nav a[aria-current]{color:var(--carbon);background:var(--lime);border:0;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
-.hero{isolation:isolate;display:flex;min-height:clamp(330px,31vw,510px);background:var(--paper);color:var(--carbon);border-bottom:5px solid var(--carbon)}
-.hero:before{background:radial-gradient(#2224 1px,transparent 1.2px);background-size:6px 6px;mask-image:linear-gradient(135deg,#000,transparent 55%);z-index:-1}
+.hero{isolation:isolate;display:flex;min-height:clamp(330px,31vw,510px);background:#181c1b;color:var(--paper);border-bottom:5px solid var(--carbon)}
+.hero:before{background:radial-gradient(#b8d1bb28 1px,transparent 1.2px);background-size:6px 6px;mask-image:linear-gradient(135deg,#000,transparent 55%);z-index:-1}
 .hero-copy{padding:36px var(--gutter);width:51%}
 .hero .label,.role-banner .label{display:table;line-height:1.6;letter-spacing:.11em;background:var(--lime);color:#101211;padding:2px 10px;transform:rotate(-2deg);box-shadow:3px 3px 0 #101211}
 .hero .label:before,.role-banner .label:before{display:none}
-.hero h1{font-size:clamp(4rem,8.9vw,10rem);line-height:.94;letter-spacing:.005em;margin:.2em 0 .11em;text-shadow:3px 3px 0 var(--lime)}
-.hero p{color:#30322e;font-weight:550}
+.hero h1{font-size:clamp(4rem,8.9vw,10rem);line-height:.94;letter-spacing:.005em;margin:.2em 0 .11em;text-shadow:2px 2px 0 var(--carbon),4px 4px 0 #73934c}
+.hero p{color:#c6cdc5;font-weight:550}
 .btn{font-family:var(--body);border-radius:0;box-shadow:4px 4px 0 var(--carbon);border:2px solid var(--carbon);font-weight:700}
 .role-banner:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#090b0d80 .9px,transparent 1.3px);background-size:4px 4px;mask-image:linear-gradient(10deg,black,transparent 74%)}
 .section-title h2,.protocol h3{font-size:clamp(1.9rem,3vw,2.9rem);line-height:1.1}
