@@ -102,11 +102,22 @@ function supportCoord(){
   ];
   return groups.map(([name,steps])=>title(name)+cardGrid(steps.map(actionCard))).join('');
 }
+const topicSymbols = {
+  partita:'M3 4h18v16H3z M12 4v16 M7 10l2 2-2 2 M15 12h3',
+  statistiche:'M3 3v18h18 M7 17v-5 M12 17V8 M17 17V5',
+  competitive:'M3 3l4 1 12 12-3 3L4 7z M15 19l4-4 M18 18l3 3',
+  soloq:'M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21a8 8 0 0 1 16 0',
+  protocolli:'M3 6l2 2 4-5 M11 6h10 M3 15l2 2 4-5 M11 15h10',
+  botlane:'M3 7l5-5 5 5-5 5z M11 17l5-5 5 5-5 5z',
+  pool:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  draft:'M3 4h7v13H3z M14 7h7v13h-7z',
+  coordinazione:'M3 4h15v10H9l-4 4v-4H3z M19 8h2v11h-3v2l-3-2h-4'
+};
 function manualPage(role,topic){
   const adc=role==='adc', topics=adc?adcTopics:supportTopics;
   const index=manualData.pool.findIndex(([name])=>name.toLowerCase()===topic);
   const active=index>=0?(adc?'botlane':'pool'):topics.some(([key])=>key===topic)?topic:topics[0][0];
-  const links=topics.map(([key,label])=>`<a href="#${role}/${key}" ${active===key?'aria-current="page"':''}>${label}</a>`).join('');
+  const links=topics.map(([key,label])=>`<a href="#${role}/${key}" ${active===key?'aria-current="page"':''}>${icon(topicSymbols[key],'topic-icon')}<span>${label}</span></a>`).join('');
   let content;
   if(index>=0)content=champPage(index,role);
   else switch(active){
