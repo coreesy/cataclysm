@@ -20,8 +20,6 @@ function rosterPanel([id,name,,,path]) {
   return `<figure data-role="${id}" class="roster-panel">${art}<figcaption><b>${name}</b><span>${cover ? cover[0] : 'Da definire'}</span></figcaption></figure>`;
 }
 function home(){return '<section class="hero"><div class="hero-copy"><div class="label">Bacheca di squadra</div><h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p></div><div class="roster">'+roles.map(rosterPanel).join('')+'</div></section><div class="section-title"><h2>Aree di ruolo</h2></div><div class="grid">'+roles.map(([id,name,tag,desc,path])=>'<a data-role="'+id+'" class="card '+(id==='adc'?'active':'')+'" href="#'+id+'"><div class="card-head">'+icon(path)+'<span class="meta">'+(id==='adc'?'Manuale disponibile':tag)+'</span></div><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
-function read(i){try{return localStorage.getItem('ctl-adc-26.23-'+i)==='1'}catch{return false}}
-function progress(){const el=document.querySelector('#progress');if(el){el.style.marginBottom='14px';el.textContent=document.querySelectorAll("[data-study]:checked").length+' di 4 argomenti studiati · Su questo dispositivo'}}
 function rolePage([id,name,lane,description,path,notes],topic) {
   const adc = id === 'adc';
   const isBotlane = adc || id === 'support';
@@ -46,10 +44,8 @@ function render() {
     if (link.hash === active) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  progress();
 }
 document.querySelector('.skip').addEventListener('click', e => {e.preventDefault();main.focus()});
-main.addEventListener('change',e=>{if(e.target.matches('[data-study]')){try{localStorage.setItem('ctl-adc-26.23-'+e.target.dataset.study,e.target.checked?'1':'0')}catch{}progress()}});
 const header = document.querySelector('header');
 function measureHeader() {
   document.documentElement.style.setProperty('--header-height', header.getBoundingClientRect().height + 'px');

@@ -39,7 +39,7 @@ nav a[aria-current]{color:var(--carbon);background:var(--lime);border:0;clip-pat
 .role-banner .intro{color:#f3f2e9;text-shadow:0 1px 3px #000;font-size:clamp(1rem,1.3vw,1.25rem)}
 .role-banner.banner-top{background-image:linear-gradient(90deg,#101412 10%,#101412dd 41%,#10141242),url('rift.svg');background-size:cover,auto 95%;background-repeat:no-repeat;background-position:center,right center}
 .banner-top .role-emblem{visibility:hidden}
-.topic-nav a,.study-check,.manual-card,.prep-card,.source-note,.tier-band,.tier-tag,.tier-mark{border-radius:0}
+.topic-nav a,.manual-card,.prep-card,.source-note,.tier-band,.tier-tag,.tier-mark{border-radius:0}
 .topic-nav a{font-size:.9rem}.topic-nav a[aria-current]{box-shadow:3px 3px 0 var(--line)}
 .manual-card,.prep-card{border-width:2px;box-shadow:3px 3px 0 #0005}
 .manual-card h3,.action-card h4{line-height:1.22}

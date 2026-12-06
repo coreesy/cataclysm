@@ -35,11 +35,10 @@ function instructions(lines) {
     return cut>0 && cut<90 ? `<div class="instruction"><strong>${esc(line.slice(0,cut))}</strong><p>${esc(line.slice(cut+2))}</p></div>` : `<p class="instruction">${esc(line)}</p>`;
   }).join('');
 }
-function study(i,label){return `<label class="study-check"><input type="checkbox" data-study="${i}" ${read(i)?'checked':''}> ${label}</label>`;}
 function summaryPage(){
   return title('Obiettivi per la prossima partita')+cardGrid(shortCalls.map(([num,kpi,hint])=>`<a class="manual-card metric" href="#adc/protocolli"><span class="meta">${kpi}</span><strong>${num}</strong><span>${hint}</span></a>`))
     +title('Scegli il pick in base al piano di squadra')+decisions(strategies)
-    +title('Studio personale')+'<div class="study-tracker">'+['Meta e statistiche','Draft e Solo Queue','Protocolli di esecuzione','Sinergie di botlane'].map((v,i)=>study(i,v)).join('')+'</div><p id="progress" aria-live="polite"></p><details class="source-note"><summary>Nota finale del coach</summary><blockquote>'+esc(manualData.editorial)+'</blockquote></details>';
+    +'<details class="source-note"><summary>Nota finale del coach</summary><blockquote>'+esc(manualData.editorial)+'</blockquote></details>';
 }
 const rankedStats = [...manualData.stats].sort((left, right) =>
   Number.parseFloat(right[1]) - Number.parseFloat(left[1]) ||
