@@ -45,12 +45,21 @@ function statRows(rows){return rows.map(([name,...vals])=>'<tr><th scope="row">'
 function statistics(){
   return title('Statistiche dei campioni')+'<p>Partite classificate Emerald+ e Master+ sui server principali, con EUW come riferimento per il team. Dati della patch 26.23 riportati dal coach da Lolalytics e Riot API.</p><label class="lookup">Cerca un campione <input id="champ-search" type="search" placeholder="Es. Xayah"></label><span id="stat-count" role="status">23 campioni</span><div class="table-scroll" tabindex="0" role="region" aria-label="Statistiche dei campioni, tabella scorrevole"><table><thead><tr>'+['Campione','Win rate Emerald+','Win rate Master+','Pick rate Emerald+','Ban rate','Archetipo'].map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody id="stat-body">'+statRows(manualData.stats)+'</tbody></table></div>'+title('Pick AP fuori ruolo')+'<div class="manual-card">'+esc(manualData.ap)+'</div>';
 }
-function picksGroup(label,picks){
-  return title(label)+cardGrid(picks.map(([name,rates,lines])=>`<section class="manual-card draft-card"><div class="champ-head">${portrait(name)}<h3>${esc(name)}</h3></div><p class="cue">${draftCues[name]}</p><p class="rates">${esc(rates)}</p><details class="coach-detail"><summary>Analisi del pick</summary>${instructions(lines)}</details></section>`));
+function picksGroup(tier, label, picks) {
+  const badge = tier === 'risk' ? 'Basso ritorno' : 'Tier ' + tier;
+  const cards = picks.map(([name, rates, lines]) => `
+    <article class="manual-card draft-card">
+      <div class="champ-head">${portrait(name)}<h3>${esc(name)}</h3><span class="tier-tag">${badge}</span></div>
+      <p class="cue">${draftCues[name]}</p><p class="rates">${esc(rates)}</p>
+      <details class="coach-detail"><summary>Analisi del pick</summary>${instructions(lines)}</details>
+    </article>`);
+  return `<section class="tier-band tier-${tier}" aria-labelledby="tier-heading-${tier}">
+    <h2 class="tier-heading" id="tier-heading-${tier}"><span class="tier-mark">${badge}</span>${label}</h2>
+    ${cardGrid(cards)}</section>`;
 }
 function draftPage(solo){
-  return solo ? title('Allenamento individuale e climb')+'<p>'+manualData.soloIntro+'</p>'+picksGroup('Tier S · Scelte per scalare',manualData.soloS)+picksGroup('Pick a basso ritorno in Solo Queue',manualData.soloRisk)
-    : title('Decisioni per il 5v5')+'<p>'+manualData.competitiveIntro+'</p>'+picksGroup('Tier S · Priorità assoluta in draft',manualData.competitiveS)+picksGroup('Tier A · Scelte situazionali',manualData.competitiveA);
+  return solo ? title('Allenamento individuale e climb')+'<p>'+manualData.soloIntro+'</p>'+picksGroup('S', 'Scelte per scalare',manualData.soloS)+picksGroup('risk', 'Pick da valutare con cautela',manualData.soloRisk)
+    : title('Decisioni per il 5v5')+'<p>'+manualData.competitiveIntro+'</p>'+picksGroup('S', 'Priorità assoluta in draft',manualData.competitiveS)+picksGroup('A', 'Scelte situazionali',manualData.competitiveA);
 }
 const targets = ['Almeno 8 CS al minuto','Meno di 6 morti a partita','Focus e rotazioni','Controllo dell’obiettivo','Finestre di recall'];
 function protocolPage(){
@@ -117,4 +126,5 @@ document.addEventListener('input',event=>{
   document.getElementById('stat-body').innerHTML=statRows(rows);
   document.getElementById('stat-count').textContent=rows.length===0?'Nessun campione trovato':rows.length===1?'1 campione':rows.length+' campioni';
 });
+
 

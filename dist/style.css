@@ -70,3 +70,12 @@ main>.grid,main>.section-title { margin-inline:var(--gutter) }
 footer{flex-wrap:wrap;gap:14px}footer small{flex-basis:100%;font-size:.8rem}
 @media(max-width:850px){.manual-grid:has(.champ-link){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:590px){.manual-grid:has(.champ-link){grid-template-columns:1fr}.banner-adc,.banner-support{background-position:65% center}.role-banner .intro{color:#eef1ea;text-shadow:0 1px 4px black}}
+.tier-band { --tier:#f7ce72; margin-top:26px; border:1px solid color-mix(in srgb,var(--tier) 36%,var(--line)); border-left:4px solid var(--tier); border-radius:6px; overflow:hidden; background:var(--bg) }
+.tier-band.tier-A { --tier:#90ccff }
+.tier-band.tier-risk { --tier:#ffab97 }
+.tier-heading { display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 18px;font-size:clamp(1.1rem,2vw,1.45rem);background:color-mix(in srgb,var(--tier) 11%,var(--bg)) }
+.tier-mark,.tier-tag { font:700 .85rem/1.2 Consolas,monospace;text-transform:uppercase;letter-spacing:.05em;border-radius:3px }
+.tier-mark { padding:7px 10px;background:var(--tier);color:#141815 }
+.tier-band>.manual-grid {padding:14px;align-items:start}
+.tier-band .champ-head { flex-wrap:wrap }
+.tier-tag { margin-left:auto;padding:4px 6px;border:1px solid color-mix(in srgb,var(--tier) 45%,transparent);color:var(--tier);font-size:.78rem }
