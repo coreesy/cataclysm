@@ -15,10 +15,45 @@ const chapters=[
 ];
 const main=document.querySelector('main');
 function icon(path,cls='icon'){return '<svg aria-hidden="true" class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'}
-function home(){return '<section class="hero"><div class="hero-copy"><div class="label">Playbook di squadra</div><h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p><a class="btn" href="#adc">'+icon(book,'small-icon')+' Studia il manuale ADC</a></div><img src="rift.svg" alt="Mappa tattica isometrica delle tre corsie"></section><div class="section-title"><h2>Aree di ruolo</h2></div><div class="grid">'+roles.map(([id,name,tag,desc,path])=>'<a class="card '+(id==='adc'?'active':'')+'" href="#'+id+'"><div class="card-head">'+icon(path)+'<span class="meta">'+(id==='adc'?'Manuale disponibile':tag)+'</span></div><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
+function home(){return '<section class="hero"><div class="hero-copy"><div class="label">Bacheca di squadra</div><h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p><a class="btn" href="#adc">'+icon(book,'small-icon')+' Studia il manuale ADC</a></div><img src="rift.svg" alt="Mappa tattica isometrica delle tre corsie"></section><div class="section-title"><h2>Aree di ruolo</h2></div><div class="grid">'+roles.map(([id,name,tag,desc,path])=>'<a class="card '+(id==='adc'?'active':'')+'" href="#'+id+'"><div class="card-head">'+icon(path)+'<span class="meta">'+(id==='adc'?'Manuale disponibile':tag)+'</span></div><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
 function read(i){try{return localStorage.getItem('ctl-adc-26.23-'+i)==='1'}catch{return false}}
-function guide(){return '<a class="btn" href="manuale-adc.pdf" target="_blank" rel="noopener">'+icon(book,'small-icon')+' Apri il PDF originale</a><div class="section-title"><h2>Percorso di studio</h2></div><p id="progress" aria-live="polite"></p>'+chapters.map(([title,page,range,desc],i)=>'<details '+(i===0?'open':'')+'><summary>'+title+'</summary><p>'+desc+'</p><a target="_blank" rel="noopener" href="manuale-adc.pdf#page='+page+'">'+range+' del manuale</a><label class="task"><input type="checkbox" data-study="'+i+'" '+(read(i)?'checked':'')+'> Segna come studiato</label></details>').join('')}
+function guide() {
+  const cards = chapters.map(([title,page,range,desc],i) => `
+    <section class="study-card">
+      <span class="meta">${range}</span><h3>${title}</h3><p>${desc}</p>
+      <div class="study-actions">
+        <a class="textlink" target="_blank" rel="noopener" href="manuale-adc.pdf#page=${page}">Leggi nel manuale</a>
+        <label class="task"><input type="checkbox" data-study="${i}" ${read(i)?'checked':''}> Segna come studiato</label>
+      </div>
+    </section>`).join('');
+  return `<div class="workspace"><div class="section-title"><h2>Percorso di studio</h2></div>
+    <p id="progress" aria-live="polite"></p><div class="study-grid">${cards}</div></div>`;
+}
 function progress(){const el=document.querySelector('#progress');if(el){el.style.marginBottom='14px';el.textContent=document.querySelectorAll("[data-study]:checked").length+' di 4 argomenti studiati · Su questo dispositivo'}}
-function render(){const role=roles.find(r=>r[0]===location.hash.slice(1));main.innerHTML=role?'<article class="detail"><a class="back" href="#home">Torna alla panoramica</a><div class="label">'+(role[0]==='adc'?'Manuale del coach · Patch 26.23':role[2])+'</div><h1>'+role[1]+'</h1><p class="intro">'+role[3]+'</p>'+(role[0]==='adc'?guide():'<div class="section-title"><h2>Preparazione allo scrim</h2></div><div class="box"><ul>'+role[5].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+(['coach','support'].includes(role[0])?'<a class="textlink" href="#adc">Consulta il manuale ADC</a>':''))+'</article>':home();document.title=(role?role[1]:'Team hub')+' · CATACLYSM';for(const [id,active] of [['homeLink',!role],['guideLink',role?.[0]==='adc']]){const a=document.getElementById(id);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}progress()}
+function rolePage([id,name,lane,description,path,notes]) {
+  const adc = id === 'adc';
+  const action = adc
+    ? '<a class="btn" target="_blank" rel="noopener" href="manuale-adc.pdf">Apri il PDF originale</a>'
+    : ['coach','support'].includes(id) ? '<a class="btn" href="#adc">Consulta il manuale ADC</a>' : '';
+  const content = adc ? guide() : `<section class="workspace"><div class="section-title"><h2>Preparazione allo scrim</h2></div>
+    <div class="prep-grid">${notes.map(text=>`<p class="prep-card">${text}</p>`).join('')}</div></section>`;
+  return `<div class="detail"><section class="role-banner"><div>
+    <div class="label">${adc?'Manuale del coach · Patch 26.23':lane}</div>
+    <h1>${name}</h1><p class="intro">${description}</p>${action}</div>
+    ${icon(path,'role-emblem')}</section>${content}</div>`;
+}
+function render() {
+  const role = roles.find(r => r[0] === location.hash.slice(1));
+  main.innerHTML = role ? rolePage(role) : home();
+  document.title = (role ? role[1] : 'Bacheca') + ' · CATACLYSM';
+  const active = role ? '#' + role[0] : '#home';
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === active) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  progress();
+}
+document.querySelector('.skip').addEventListener('click', e => {e.preventDefault();main.focus()});
 main.addEventListener('change',e=>{if(e.target.matches('[data-study]')){try{localStorage.setItem('ctl-adc-26.23-'+e.target.dataset.study,e.target.checked?'1':'0')}catch{}progress()}});
 window.addEventListener('hashchange',()=>{render();main.focus({preventScroll:true});window.scrollTo(0,0)});render();
+
