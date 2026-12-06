@@ -45,3 +45,28 @@ main>.grid,main>.section-title { margin-inline:var(--gutter) }
 .table-scroll :is(td,th){padding:10px 14px;border-bottom:1px solid var(--line)}.table-scroll thead{background:#293526}.table-scroll tbody tr:nth-child(even){background:var(--panel)}
 .manual .section-title:first-of-type{margin-top:18px}
 .source-note{margin-top:24px}.source-note summary{font-size:1rem}.source-note blockquote{margin:12px 0;color:var(--muted)}
+.banner-adc,.banner-support{background-color:#16211e;background-repeat:no-repeat;background-size:cover;background-position:center 32%}
+.banner-adc{background-image:linear-gradient(90deg,#101713 4%,#101713ee 28%,#10171388 53%,#10171319 75%),url("champions/Xayah-banner.webp")}
+.banner-support{background-image:linear-gradient(90deg,#101713 4%,#101713ee 28%,#10171388 53%,#10171319 75%),url("champions/Rakan-banner.webp")}
+:is(.banner-adc,.banner-support) .role-emblem{visibility:hidden}
+.portrait{display:inline-block;object-fit:cover;vertical-align:middle;border-radius:6px;border:1px solid #61705c}
+.champ-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.champ-head .portrait{width:56px;height:56px}
+.champ-tags{display:flex;flex-wrap:wrap;gap:6px;margin-block:12px}
+.champ-tags>span{display:inline-flex;align-items:center;gap:6px;background:#222c26;border:1px solid #404b42;padding:3px 7px 3px 3px;border-radius:5px;font-size:.91rem;color:var(--ink)}
+.champ-tags .portrait{width:25px;height:25px;border:0;border-radius:3px}
+.table-scroll .portrait{width:30px;height:30px;margin-right:8px}
+.table-scroll th[scope=row]{white-space:nowrap}
+.manual-card .cue,.action-card h4{font-size:1.1rem;color:var(--ink);line-height:1.4;font-weight:650;margin:.55rem 0}
+.coach-detail{background:transparent;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;margin:14px 0 0}
+.coach-detail summary{font-size:.92rem;color:#b1d6ef;padding:10px 0 2px}
+.coach-detail .instruction{margin-top:12px}
+.coach-detail .instruction p{margin:4px 0}
+.metric{border-top:3px solid var(--accent);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 8%,var(--panel)),var(--panel));--accent:#c1f878}
+.metric strong{color:var(--accent)}.metric:nth-child(2){--accent:#ffb1a4}.metric:nth-child(3){--accent:#ffc775}.metric:nth-child(4){--accent:#8ddae5}
+.protocol .action-card,.action-card{border-top:2px solid #8ddae5}
+.protocol:nth-of-type(2) .action-card{border-color:#9a7168}.protocol:nth-of-type(3) .action-card{border-top-color:#baa1f1}.protocol:nth-of-type(5) .action-card{border-top-color:#ffc775}
+.manual-grid:has(.champ-link){grid-template-columns:repeat(3,minmax(0,1fr))}.champ-link:hover .champ-head h3{color:var(--lime)}
+footer{flex-wrap:wrap;gap:14px}footer small{flex-basis:100%;font-size:.8rem}
+@media(max-width:850px){.manual-grid:has(.champ-link){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px){.manual-grid:has(.champ-link){grid-template-columns:1fr}.banner-adc,.banner-support{background-position:65% center}.role-banner .intro{color:#eef1ea;text-shadow:0 1px 4px black}}

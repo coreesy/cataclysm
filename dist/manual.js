@@ -28,7 +28,7 @@ const shortCalls = [['≥ 8 CS/min','Farming','80–85 CS al minuto 10'],['≤ 5
 function esc(text) { return String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
 function title(text) { return '<div class="section-title"><h2>'+esc(text)+'</h2></div>'; }
 function cardGrid(cards) {return '<div class="manual-grid">'+cards.join('')+'</div>'}
-function decisions(rows) {return cardGrid(rows.map(([question,choice,why])=>`<section class="manual-card"><h3>${question}</h3><p class="pick">${choice}</p><p>${why}</p></section>`))}
+function decisions(rows) {return cardGrid(rows.map(([question,choice,why])=>`<section class="manual-card"><h3>${question}</h3>${rows===strategies ? champTags(choice.replaceAll('’',"'")) : `<p class="pick">${choice}</p>`}<p>${why}</p></section>`))}
 function instructions(lines) {
   return lines.map(line=>{
     const cut=line.indexOf(': ');
@@ -41,12 +41,12 @@ function summaryPage(){
     +title('Scegli il pick in base al piano di squadra')+decisions(strategies)
     +title('Studio personale')+'<div class="study-tracker">'+['Meta e statistiche','Draft e Solo Queue','Protocolli di esecuzione','Sinergie di botlane'].map((v,i)=>study(i,v)).join('')+'</div><p id="progress" aria-live="polite"></p><details class="source-note"><summary>Nota finale del coach</summary><blockquote>'+esc(manualData.editorial)+'</blockquote></details>';
 }
-function statRows(rows){return rows.map(([name,...vals])=>'<tr><th scope="row">'+esc(name)+'</th>'+vals.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')}
+function statRows(rows){return rows.map(([name,...vals])=>'<tr><th scope="row">'+portrait(name)+esc(name)+'</th>'+vals.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')}
 function statistics(){
   return title('Statistiche dei campioni')+'<p>Partite classificate Emerald+ e Master+ sui server principali, con EUW come riferimento per il team. Dati della patch 26.23 riportati dal coach da Lolalytics e Riot API.</p><label class="lookup">Cerca un campione <input id="champ-search" type="search" placeholder="Es. Xayah"></label><span id="stat-count" role="status">23 campioni</span><div class="table-scroll" tabindex="0" role="region" aria-label="Statistiche dei campioni, tabella scorrevole"><table><thead><tr>'+['Campione','Win rate Emerald+','Win rate Master+','Pick rate Emerald+','Ban rate','Archetipo'].map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody id="stat-body">'+statRows(manualData.stats)+'</tbody></table></div>'+title('Pick AP fuori ruolo')+'<div class="manual-card">'+esc(manualData.ap)+'</div>';
 }
 function picksGroup(label,picks){
-  return title(label)+cardGrid(picks.map(([name,rates,lines])=>`<section class="manual-card"><h3>${esc(name)}</h3><p class="rates">${esc(rates)}</p>${instructions(lines)}</section>`));
+  return title(label)+cardGrid(picks.map(([name,rates,lines])=>`<section class="manual-card draft-card"><div class="champ-head">${portrait(name)}<h3>${esc(name)}</h3></div><p class="cue">${draftCues[name]}</p><p class="rates">${esc(rates)}</p><details class="coach-detail"><summary>Analisi del pick</summary>${instructions(lines)}</details></section>`));
 }
 function draftPage(solo){
   return solo ? title('Allenamento individuale e climb')+'<p>'+manualData.soloIntro+'</p>'+picksGroup('Tier S · Scelte per scalare',manualData.soloS)+picksGroup('Pick a basso ritorno in Solo Queue',manualData.soloRisk)
@@ -55,10 +55,10 @@ function draftPage(solo){
 const targets = ['Almeno 8 CS al minuto','Meno di 6 morti a partita','Focus e rotazioni','Controllo dell’obiettivo','Finestre di recall'];
 function protocolPage(){
   return title('Protocolli per scrim e partite ufficiali')+'<p>Il coach richiede questi indicatori di prestazione in ogni scrim e partita ufficiale. Per l’ADC, i limiti sono almeno 8 CS al minuto e al massimo 5 morti a partita.</p>'+manualData.protocols.map(([lead,steps],i)=>`<section class="protocol"><h3>${protoNames[i]} · ${targets[i]}</h3><p>${esc(lead.slice(lead.indexOf(['Raggiungere','Ogni morte','In ambiente','Il Baron','Arrivare'][i])))}</p>
-    ${cardGrid(steps.map(line=>'<div class="manual-card">'+instructions([line])+'</div>'))}</section>`).join('');
+    ${cardGrid(steps.map(actionCard))}</section>`).join('');
 }
 function poolCards(role){
-  return title('Scegli la coppia di botlane')+cardGrid(manualData.pool.map(([name],i)=>`<a class="manual-card champ-link" href="#${role}/${name.toLowerCase()}"><span class="meta">${pairGuide[i][0]}</span><h3>${name}</h3><p class="pick">${pairGuide[i][1]}</p><p>${pairGuide[i][2]}</p></a>`));
+  return title('Scegli la coppia di botlane')+cardGrid(manualData.pool.map(([name],i)=>`<a class="manual-card champ-link" href="#${role}/${name.toLowerCase()}"><div class="champ-head">${portrait(name)}<div><span class="meta">${pairGuide[i][0]}</span><h3>${name}</h3></div></div>${champTags(pairGuide[i][1])}<p>${pairGuide[i][2]}</p></a>`));
 }
 const duoWinRates = {
   Rakan: 'Xayah + Rakan · 54,3% di vittorie in coppia',
@@ -67,8 +67,8 @@ const duoWinRates = {
 function champPage(index,role){
   const [name,identity,ideal,steps]=manualData.pool[index];
   return `<a class="textlink" href="#${role}/${role==='adc'?'botlane':'pool'}">Tutte le coppie</a>`+title(name+' · '+identity)
-    +`<section class="manual-card"><h3>ADC compatibili</h3><p class="pick">${pairGuide[index][1]}</p>${duoWinRates[name] ? `<p class="rates">${duoWinRates[name]} · Patch 26.23</p>` : ''}<p>${pairGuide[index][2]}</p><p><strong>Pick ideali per il piano di corsia.</strong> ${ideal}</p></section>`
-    +title('Come giocarla insieme')+cardGrid(steps.map(step=>'<div class="manual-card">'+instructions([step])+'</div>'));
+    +`<section class="manual-card"><h3>ADC compatibili</h3>${champTags(pairGuide[index][1])}${duoWinRates[name] ? `<p class="rates">${duoWinRates[name]} · Patch 26.23</p>` : ''}<p>${pairGuide[index][2]}</p><p><strong>Pick ideali per il piano di corsia.</strong> ${ideal}</p></section>`
+    +title('Come giocarla insieme')+cardGrid(steps.map(actionCard));
 }
 function supportDraft(){
   const pairings = [
@@ -88,7 +88,7 @@ function supportCoord(){
     ['Chiamate con ADC e jungler',p[2][1]],
     ['Recall, visione e obiettivi',[...p[4][1],...p[3][1]]]
   ];
-  return groups.map(([name,steps])=>title(name)+cardGrid(steps.map(line=>'<div class="manual-card">'+instructions([line])+'</div>'))).join('');
+  return groups.map(([name,steps])=>title(name)+cardGrid(steps.map(actionCard))).join('');
 }
 function manualPage(role,topic){
   const adc=role==='adc', topics=adc?adcTopics:supportTopics;

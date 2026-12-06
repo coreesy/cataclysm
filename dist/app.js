@@ -20,7 +20,7 @@ function rolePage([id,name,lane,description,path,notes],topic) {
     : id === 'coach' ? '<a class="btn" href="#adc">Consulta il manuale ADC</a>' : '';
   const content = isBotlane ? manualPage(id,topic) : `<section class="workspace"><div class="section-title"><h2>Preparazione allo scrim</h2></div>
     <div class="prep-grid">${notes.map(text=>`<p class="prep-card">${text}</p>`).join('')}</div></section>`;
-  return `<div class="detail"><section class="role-banner"><div>
+  return `<div class="detail"><section class="role-banner banner-${id}"><div>
     <div class="label">${isBotlane?'Botlane · Patch 26.23':lane}</div>
     <h1>${name}</h1><p class="intro">${description}</p>${action}</div>
     ${icon(path,'role-emblem')}</section>${content}</div>`;
