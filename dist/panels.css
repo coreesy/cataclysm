@@ -90,3 +90,17 @@ body[data-role]:not([data-role="home"]) {background-color:#111214}
 #role-content .signal {font-weight:700;color:#ffd080}
 #role-content .signal-stop {color:#ff9d99;text-decoration:underline;text-underline-offset:.16em}
 #role-content .metric .signal {font:inherit}
+
+.detail > .topic-nav {
+  position:sticky;top:0;z-index:4;margin:0;padding:9px var(--gutter);gap:7px;
+  background:#191b1e;border-bottom:2px solid #53575b;box-shadow:0 4px 12px #0004
+}
+.detail > .topic-nav a {
+  justify-content:center;min-height:44px;background:#303439;color:#f5f5ef;
+  border:1px solid #80868b;font:650 1rem/1.2 var(--body)
+}
+.detail > .topic-nav a:hover,.detail > .topic-nav a:focus-visible {border-color:var(--lime);background:#40464a}
+.detail > .topic-nav a[aria-current] {background:var(--lime);border-color:var(--lime);color:#111416;box-shadow:none}
+.detail:has(>.topic-nav) .role-banner {min-height:calc(100dvh - var(--header-height) - var(--topics-height))}
+#role-content {scroll-margin-top:var(--topics-height,0px)}
+@media(max-width:600px){.detail > .topic-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px var(--gutter)}.detail > .topic-nav a{padding:5px 3px;font-size:.9rem}}

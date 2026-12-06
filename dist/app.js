@@ -26,9 +26,10 @@ function rolePage([id,name,lane,description,path,notes],topic) {
   const action = isBotlane
     ? '<a class="btn" target="_blank" rel="noopener" href="manuale-adc.pdf">consulta documento originale</a>'
     : id === 'coach' ? '<a class="btn" href="#adc">Consulta il manuale ADC</a>' : '';
-  const content = isBotlane ? manualPage(id,topic) : `<section class="workspace"><div class="section-title"><h2>Preparazione allo scrim</h2></div>
+  const manual = isBotlane ? manualPage(id,topic) : null;
+  const content = manual ? manual.content : `<section class="workspace"><div class="section-title"><h2>Preparazione allo scrim</h2></div>
     <div class="prep-grid">${notes.map(text=>`<p class="prep-card">${text}</p>`).join('')}</div></section>`;
-  return `<div class="detail"><section class="role-banner banner-${id}"><div>
+  return `<div class="detail">${manual ? manual.nav : ''}<section class="role-banner banner-${id}"><div>
     <div class="label">${isBotlane?'Botlane · Patch 26.23':lane}</div>
     <h1>${name}</h1><p class="intro">${description}</p>${action}</div>
     ${icon(path,'role-emblem')}</section><div id="role-content" tabindex="-1">${content}</div></div>`;
@@ -38,6 +39,7 @@ function render() {
   const role = roles.find(r => r[0] === roleId);
   document.body.dataset.role = role?.[0] || 'home';
   main.innerHTML = role ? rolePage(role,topic) : home();
+  observeTopics();
   document.title = (role ? role[1] : 'Bacheca') + ' · CATACLYSM';
   const active = role ? '#' + role[0] : '#home';
   for (const link of document.querySelectorAll('nav a')) {
@@ -52,6 +54,24 @@ function measureHeader() {
 }
 measureHeader();
 new ResizeObserver(measureHeader).observe(header);
+const topicObserver = new ResizeObserver(measureTopics);
+function measureTopics() {
+  const height = main.querySelector('.topic-nav')?.offsetHeight || 0;
+  main.style.setProperty('--topics-height',height+'px');
+}
+function observeTopics() {
+  topicObserver.disconnect();
+  const bar = main.querySelector('.topic-nav');
+  if (bar) topicObserver.observe(bar);
+  measureTopics();
+}
+main.addEventListener('click',event=>{
+  const link=event.target.closest('.topic-nav a');
+  if(link && link.hash===location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey){
+    event.preventDefault();
+    openRoleContent();
+  }
+});
 function openRoleContent() {
   const content = document.getElementById('role-content');
   if (!content) return;

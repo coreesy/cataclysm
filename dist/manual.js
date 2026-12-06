@@ -120,7 +120,7 @@ function manualPage(role,topic){
     case 'coordinazione': content=supportCoord();break;
     default: content=summaryPage();
   }
-  return `<div class="workspace manual"><div class="topic-nav" role="navigation" aria-label="Argomenti ${role.toUpperCase()}">${links}</div>${content}</div>`;
+  return {nav: `<div class="topic-nav" role="navigation" aria-label="Argomenti ${role.toUpperCase()}">${links}</div>`, content: `<div class="workspace manual">${content}</div>`};
 }
 document.addEventListener('input',event=>{
   if(event.target.id!=='champ-search')return;
