@@ -22,8 +22,8 @@ function rolePage([id,name,lane,description,path,notes],topic) {
     <div class="prep-grid">${notes.map(text=>`<p class="prep-card">${text}</p>`).join('')}</div></section>`;
   return `<div class="detail"><section class="role-banner banner-${id}"><div>
     <div class="label">${isBotlane?'Botlane · Patch 26.23':lane}</div>
-    <h1>${name}</h1><p class="intro">${description}</p>${action}</div>
-    ${icon(path,'role-emblem')}</section>${content}</div>`;
+    <h1>${name}</h1><p class="intro">${description}</p><div class="cover-actions"><button class="btn" type="button" data-open-role>Vai ai contenuti</button>${action}</div></div>
+    ${icon(path,'role-emblem')}</section><div id="role-content" tabindex="-1">${content}</div></div>`;
 }
 function render() {
   const [roleId,topic] = location.hash.slice(1).split('/');
@@ -39,6 +39,32 @@ function render() {
 }
 document.querySelector('.skip').addEventListener('click', e => {e.preventDefault();main.focus()});
 main.addEventListener('change',e=>{if(e.target.matches('[data-study]')){try{localStorage.setItem('ctl-adc-26.23-'+e.target.dataset.study,e.target.checked?'1':'0')}catch{}progress()}});
-window.addEventListener('hashchange',()=>{render();main.focus({preventScroll:true});window.scrollTo(0,0)});render();
+const header = document.querySelector('header');
+function measureHeader() {
+  document.documentElement.style.setProperty('--header-height', header.getBoundingClientRect().height + 'px');
+}
+measureHeader();
+new ResizeObserver(measureHeader).observe(header);
+function openRoleContent() {
+  const content = document.getElementById('role-content');
+  if (!content) return;
+  content.focus({preventScroll:true});
+  content.scrollIntoView({block:'start'});
+}
+main.addEventListener('click', event => {
+  if (event.target.closest('[data-open-role]')) openRoleContent();
+});
+function showRoute() {
+  render();
+  if (location.hash.includes('/') && document.getElementById('role-content')) {
+    openRoleContent();
+  } else {
+    main.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+window.addEventListener('hashchange',showRoute);
+render();
+if (location.hash.includes('/')) openRoleContent();
 
 
