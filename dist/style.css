@@ -45,10 +45,9 @@ main>.grid,main>.section-title { margin-inline:var(--gutter) }
 .table-scroll :is(td,th){padding:10px 14px;border-bottom:1px solid var(--line)}.table-scroll thead{background:#293526}.table-scroll tbody tr:nth-child(even){background:var(--panel)}
 .manual .section-title:first-of-type{margin-top:18px}
 .source-note{margin-top:24px}.source-note summary{font-size:1rem}.source-note blockquote{margin:12px 0;color:var(--muted)}
-.banner-adc,.banner-support{background-color:#16211e;background-repeat:no-repeat;background-size:cover;background-position:center 32%}
+.banner-adc{background-color:#16211e;background-repeat:no-repeat;background-size:cover;background-position:center 32%}
 .banner-adc{background-image:linear-gradient(90deg,#101713 4%,#101713ee 28%,#10171388 53%,#10171319 75%),url("champions/Xayah-banner.webp")}
-.banner-support{background-image:linear-gradient(90deg,#101713 4%,#101713ee 28%,#10171388 53%,#10171319 75%),url("champions/Rakan-banner.webp")}
-:is(.banner-adc,.banner-support) .role-emblem{visibility:hidden}
+.banner-adc .role-emblem{visibility:hidden}
 .portrait{display:inline-block;object-fit:cover;vertical-align:middle;border-radius:6px;border:1px solid #61705c}
 .champ-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .champ-head .portrait{width:56px;height:56px}
@@ -69,7 +68,7 @@ main>.grid,main>.section-title { margin-inline:var(--gutter) }
 .manual-grid:has(.champ-link){grid-template-columns:repeat(3,minmax(0,1fr))}.champ-link:hover .champ-head h3{color:var(--lime)}
 footer{flex-wrap:wrap;gap:14px}footer small{flex-basis:100%;font-size:.8rem}
 @media(max-width:850px){.manual-grid:has(.champ-link){grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:590px){.manual-grid:has(.champ-link){grid-template-columns:1fr}.banner-adc,.banner-support{background-position:65% center}.role-banner .intro{color:#eef1ea;text-shadow:0 1px 4px black}}
+@media(max-width:590px){.manual-grid:has(.champ-link){grid-template-columns:1fr}.banner-adc{background-position:65% center}.role-banner .intro{color:#eef1ea;text-shadow:0 1px 4px black}}
 .tier-band { --tier:#f7ce72; margin-top:26px; border:1px solid color-mix(in srgb,var(--tier) 36%,var(--line)); border-left:4px solid var(--tier); border-radius:6px; overflow:hidden; background:var(--bg) }
 .tier-band.tier-A { --tier:#90ccff }
 .tier-band.tier-risk { --tier:#ffab97 }
@@ -79,3 +78,39 @@ footer{flex-wrap:wrap;gap:14px}footer small{flex-basis:100%;font-size:.8rem}
 .tier-band>.manual-grid {padding:14px;align-items:start}
 .tier-band .champ-head { flex-wrap:wrap }
 .tier-tag { margin-left:auto;padding:4px 6px;border:1px solid color-mix(in srgb,var(--tier) 45%,transparent);color:var(--tier);font-size:.78rem }
+.detail:has(.banner-support) {
+  --role-ink:#281436; --role-accent:#d8acff;
+  --cover:url("champions/Thresh-banner.webp"); --focus:64% 34%;
+}
+.detail:has(.banner-mid) {
+  --role-ink:#511528; --role-accent:#ffc0d0;
+  --cover:url("champions/Briar-banner.webp"); --focus:66% 34%;
+}
+.detail:has(.banner-jungler) {
+  --role-ink:#4b1012; --role-accent:#ff8d86;
+  --cover:url("champions/Khazix-banner.webp"); --focus:64% 38%;
+}
+.detail:has(.banner-coach) {
+  --role-ink:#262a30; --role-accent:#ffffff;
+  --cover:url("champions/Masked-Shaco-banner.webp"); --focus:65% 31%;
+}
+.detail:has(:is(.banner-support,.banner-mid,.banner-jungler,.banner-coach)) {
+  --lime:var(--role-accent);
+}
+:is(.banner-support,.banner-mid,.banner-jungler,.banner-coach) {
+  min-height:clamp(245px,24vw,355px);
+  background-color:var(--role-ink);
+  background-image:linear-gradient(90deg,var(--role-ink) 1%,color-mix(in srgb,var(--role-ink) 95%,transparent) 26%,color-mix(in srgb,var(--role-ink) 48%,transparent) 52%,transparent 79%),var(--cover);
+  background-position:var(--focus);
+  background-size:cover;
+  border-bottom:3px solid var(--role-accent);
+}
+:is(.banner-support,.banner-mid,.banner-jungler,.banner-coach) .role-emblem {display:none}
+:is(.banner-support,.banner-mid,.banner-jungler,.banner-coach) .intro {color:#f3eef2}
+.detail .role-banner .btn:hover {background:color-mix(in srgb,var(--lime) 78%,white)}
+@media(max-width:600px) {
+  :is(.banner-support,.banner-mid,.banner-jungler,.banner-coach) {
+    min-height:315px;align-items:flex-end;
+    background-image:linear-gradient(0deg,var(--role-ink) 0%,color-mix(in srgb,var(--role-ink) 92%,transparent) 30%,transparent 83%),var(--cover);
+  }
+}
