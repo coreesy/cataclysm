@@ -1,0 +1,63 @@
+:root{
+  --display:'Bangers',Impact,sans-serif;
+  --body:'Space Grotesk','Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',Consolas,monospace;
+  --paper:#f0efdf;--carbon:#101112;
+  font-family:var(--body);
+}
+body{background-color:var(--bg);background-image:radial-gradient(circle,#ffffff0e .8px,transparent 1px);background-size:7px 7px}
+.brand,footer b,.hero h1,.detail h1,.section-title h2,.card h3,.tier-heading,.protocol h3,.metric strong,.champ-head h3{
+  font-family:var(--display);font-weight:400;font-style:normal;letter-spacing:.025em
+}
+.label,.meta,.league,.tier-mark,.tier-tag,.manual-card .rates,.lookup,#stat-count,.topic-nav a,nav a{font-family:var(--mono)}
+.brand{font-size:2.05rem;gap:.45rem}
+header,.bar{background:var(--carbon)}
+header{border-bottom:3px solid var(--lime)}
+.bar{gap:clamp(18px,3.5vw,60px)}
+nav{gap:clamp(8px,1.25vw,20px);align-items:center}
+nav a{font-size:.85rem;font-weight:600;letter-spacing:.03em;padding:7px 8px}
+nav a[aria-current]{color:var(--carbon);background:var(--lime);border:0;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.hero{isolation:isolate;display:flex;min-height:clamp(330px,31vw,510px);background:var(--paper);color:var(--carbon);border-bottom:5px solid var(--carbon)}
+.hero:before{background:radial-gradient(#2224 1px,transparent 1.2px);background-size:6px 6px;mask-image:linear-gradient(135deg,#000,transparent 55%);z-index:-1}
+.hero-copy{padding:36px var(--gutter);width:51%}
+.hero .label,.role-banner .label{display:table;line-height:1.6;letter-spacing:.11em;background:var(--lime);color:#101211;padding:2px 10px;transform:rotate(-2deg);box-shadow:3px 3px 0 #101211}
+.hero .label:before,.role-banner .label:before{display:none}
+.hero h1{font-size:clamp(4rem,8.9vw,10rem);line-height:.94;letter-spacing:.005em;margin:.2em 0 .11em;text-shadow:3px 3px 0 var(--lime)}
+.hero p{color:#30322e;font-weight:550}
+.btn{font-family:var(--body);border-radius:0;box-shadow:4px 4px 0 var(--carbon);border:2px solid var(--carbon);font-weight:700}
+.hero .btn{background:var(--carbon);color:var(--paper);box-shadow:4px 4px 0 #829957}
+.team-art{position:absolute;inset:0 -4% 0 50%;display:flex;gap:5px;transform:skewX(-11deg);background:var(--carbon);border-left:5px solid var(--carbon);overflow:hidden}
+.team-art span{position:relative;flex:1;overflow:hidden;background:#161718}
+.team-art span:before{content:"";position:absolute;inset:0 -35%;transform:skewX(11deg) scale(1.04);background-image:var(--art);background-position:var(--pos) center;background-size:cover;filter:saturate(.7) contrast(1.12)}
+.team-art span:after,.role-banner:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#090b0d80 .9px,transparent 1.3px);background-size:4px 4px;mask-image:linear-gradient(10deg,black,transparent 74%)}
+.art-briar{--art:url('champions/Briar-banner.webp');--pos:58%}.art-thresh{--art:url('champions/Thresh-banner.webp');--pos:66%}.art-shaco{--art:url('champions/Masked-Shaco-banner.webp');--pos:88%}
+.section-title h2,.protocol h3{font-size:clamp(1.9rem,3vw,2.9rem);line-height:1.1}
+.section-title:after{height:7px;background:repeating-linear-gradient(120deg,var(--line) 0 3px,transparent 3px 8px);border-bottom:1px solid var(--line)}
+.grid{gap:18px}.card[data-role]{isolation:isolate;border:2px solid var(--line);border-bottom:4px solid var(--lime);border-radius:0;padding:22px;min-height:170px}
+.card[data-role]:before{content:"";position:absolute;z-index:-1;inset:0 0 0 52%;clip-path:polygon(31% 0,100% 0,100% 100%,0 100%);background:linear-gradient(90deg,var(--panel),transparent),var(--cover,url('rift.svg')) center 33%/cover;filter:grayscale(.85);opacity:.47}
+.card[data-role="adc"]{--cover:url('champions/Xayah-banner.webp')}
+.card .meta{background:var(--bg);padding:2px 6px}.card h3{font-size:2.6rem;line-height:1;margin-top:13px}.card p{color:var(--ink);text-shadow:0 1px 3px #000}
+.detail .role-banner{position:relative;isolation:isolate;padding-inline:clamp(20px,5vw,95px);border-bottom:5px solid var(--lime)}
+.role-banner:after{content:"";position:absolute;inset:auto 0 0;height:15px;pointer-events:none;background:repeating-linear-gradient(120deg,var(--lime) 0 5px,transparent 5px 13px);mask-image:linear-gradient(90deg,black,transparent 55%)}
+.role-banner>div{position:relative;z-index:1;background:linear-gradient(100deg,#090a10b8,transparent);padding:1rem 1rem 1rem 0}
+.detail h1{font-size:clamp(4.6rem,12.5vw,14rem);line-height:.98;letter-spacing:.025em;color:var(--paper);margin:.08em 0;text-shadow:3px 3px 0 #101112,6px 6px 0 var(--role-accent,var(--lime))}
+.role-banner .intro{color:#f3f2e9;text-shadow:0 1px 3px #000;font-size:clamp(1rem,1.3vw,1.25rem)}
+.role-banner.banner-top{background-image:linear-gradient(90deg,#101412 10%,#101412dd 41%,#10141242),url('rift.svg');background-size:cover,auto 95%;background-repeat:no-repeat;background-position:center,right center}
+.banner-top .role-emblem{visibility:hidden}
+.topic-nav a,.study-check,.manual-card,.prep-card,.source-note,.tier-band,.tier-tag,.tier-mark{border-radius:0}
+.topic-nav a{font-size:.9rem}.topic-nav a[aria-current]{box-shadow:3px 3px 0 var(--line)}
+.manual-card,.prep-card{border-width:2px;box-shadow:3px 3px 0 #0005}
+.manual-card h3,.action-card h4{line-height:1.22}
+.champ-head h3{font-size:2rem}.champ-head .portrait{border:2px solid var(--lime);border-radius:0}
+.coach-detail summary{letter-spacing:.01em}
+.table-scroll table{font-variant-numeric:tabular-nums}.table-scroll :is(td:not(:last-child),thead th){font-family:var(--mono);font-size:.9rem}
+.metric strong{font-size:3rem}.tier-heading{font-size:1.9rem;line-height:1.15}
+footer b{font-size:1.4rem}footer{border-top:2px solid var(--line)}
+@media(max-width:950px){.bar{gap:10px}.league{display:none}}
+@media(max-width:800px){.bar{gap:5px}nav{gap:3px 8px}nav a{padding:8px 5px}}
+@media(max-width:650px){
+  .hero{display:block;min-height:0}.hero-copy{width:100%;padding:24px var(--gutter)}
+  .hero h1{font-size:clamp(3.75rem,15vw,6.7rem)}.team-art{position:relative;inset:auto;width:110%;margin-left:-5%;height:clamp(135px,30vw,190px);border-top:4px solid var(--carbon)}
+  .detail h1{font-size:clamp(4.2rem,18vw,7.3rem)}
+  .card[data-role]{min-height:150px}.section-title h2{font-size:2rem}
+}
