@@ -9,7 +9,7 @@ const roles = [
 const book='M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2z M12 6v15';
 const main=document.querySelector('main');
 function icon(path,cls='icon'){return '<svg aria-hidden="true" class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'}
-function home(){return '<section class="hero"><div class="hero-copy"><div class="label">Bacheca di squadra</div><h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p><a class="btn" href="#adc">'+icon(book,'small-icon')+' Prepara la partita · ADC</a></div><img src="rift.svg" alt="Mappa tattica isometrica delle tre corsie"></section><div class="section-title"><h2>Aree di ruolo</h2></div><div class="grid">'+roles.map(([id,name,tag,desc,path])=>'<a class="card '+(id==='adc'?'active':'')+'" href="#'+id+'"><div class="card-head">'+icon(path)+'<span class="meta">'+(id==='adc'?'Manuale disponibile':tag)+'</span></div><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
+function home(){return '<section class="hero"><div class="hero-copy"><div class="label">Bacheca di squadra</div><h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p><a class="btn" href="#adc">'+icon(book,'small-icon')+' Prepara la partita · ADC</a></div><img src="rift.svg" alt="Mappa tattica isometrica delle tre corsie"></section><div class="section-title"><h2>Aree di ruolo</h2></div><div class="grid">'+roles.map(([id,name,tag,desc,path])=>'<a data-role="'+id+'" class="card '+(id==='adc'?'active':'')+'" href="#'+id+'"><div class="card-head">'+icon(path)+'<span class="meta">'+(id==='adc'?'Manuale disponibile':tag)+'</span></div><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
 function read(i){try{return localStorage.getItem('ctl-adc-26.23-'+i)==='1'}catch{return false}}
 function progress(){const el=document.querySelector('#progress');if(el){el.style.marginBottom='14px';el.textContent=document.querySelectorAll("[data-study]:checked").length+' di 4 argomenti studiati · Su questo dispositivo'}}
 function rolePage([id,name,lane,description,path,notes],topic) {
@@ -22,12 +22,13 @@ function rolePage([id,name,lane,description,path,notes],topic) {
     <div class="prep-grid">${notes.map(text=>`<p class="prep-card">${text}</p>`).join('')}</div></section>`;
   return `<div class="detail"><section class="role-banner banner-${id}"><div>
     <div class="label">${isBotlane?'Botlane · Patch 26.23':lane}</div>
-    <h1>${name}</h1><p class="intro">${description}</p><div class="cover-actions"><button class="btn" type="button" data-open-role>Vai ai contenuti</button>${action}</div></div>
+    <h1>${name}</h1><p class="intro">${description}</p>${action}</div>
     ${icon(path,'role-emblem')}</section><div id="role-content" tabindex="-1">${content}</div></div>`;
 }
 function render() {
   const [roleId,topic] = location.hash.slice(1).split('/');
   const role = roles.find(r => r[0] === roleId);
+  document.body.dataset.role = role?.[0] || 'home';
   main.innerHTML = role ? rolePage(role,topic) : home();
   document.title = (role ? role[1] : 'Bacheca') + ' · CATACLYSM';
   const active = role ? '#' + role[0] : '#home';
@@ -51,9 +52,7 @@ function openRoleContent() {
   content.focus({preventScroll:true});
   content.scrollIntoView({block:'start'});
 }
-main.addEventListener('click', event => {
-  if (event.target.closest('[data-open-role]')) openRoleContent();
-});
+
 function showRoute() {
   render();
   if (location.hash.includes('/') && document.getElementById('role-content')) {
