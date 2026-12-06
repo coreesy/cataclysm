@@ -210,7 +210,8 @@ const manualData = {
       "50.89% Emerald+ | 51.60% Master+",
       [
         "Perché funziona in competitive: Domina i primi 15 minuti di gioco. La passiva della E (Lacerazione) garantisce un secondo Smite sugli obiettivi neutrali.",
-        "Condizioni di pick: Richiede comunicazione vocale impeccabile e un support melee/engage (Renata Glasc, Nautilus, Rell, Alistar) per massimizzare i trade nei primi livelli."
+        "Condizioni di pick: Richiede comunicazione vocale impeccabile e un support melee/engage (Renata Glasc, Nautilus, Rell, Alistar) per massimizzare i trade nei primi livelli.",
+        "In coppia con Rakan: la R di Kalista lancia Rakan nel team nemico per concatenare due knock-up."
       ]
     ],
     [
@@ -308,7 +309,7 @@ const manualData = {
       "1. Farming: Almeno 8.0 CS al Minuto (CS/min) Raggiungere e mantenere una media pari o superiore a 8.0 CS/min garantisce il completamento dei power spike (2 e 3 oggetti) senza dipendere esclusivamente dalle uccisioni.",
       [
         "Fase di corsia (Minuti 0–14): Puntare ad almeno 80–85 CS al minuto 10. Non perdere minion sotto torre imparando le soglie di danno (torre + auto-attacco sui melee; auto-attacco + torre + auto-attacco sui caster prima del primo oggetto).",
-        "Transizione Mid-Game (Minuto 14→): Appena cade la prima torre (bot o top), ruotare immediatamente in Midlane per raccogliere le wave corte in sicurezza, lasciando la sidelane al Midlaner/Toplaner con Teleport.",
+        "Transizione Mid-Game (dal minuto 14): Appena cade la prima torre (bot o top), ruotare immediatamente in Midlane per raccogliere le wave corte in sicurezza, lasciando la sidelane al Midlaner/Toplaner con Teleport.",
         "Raccolta delle sidelane senza over-extend: Raccogliere le wave laterali solo quando superano il fiume verso la propria metà mappa; una volta spinta la wave oltre la metà corsia, ruotare subito verso il centro o i campi della giungla alleata (Krugs/Gromp) se il jungler è sul lato opposto.",
         "Zero tempo morto: Evitare di stazionare in midlane in 4 o 5 giocatori (\"ARAM mid\") senza un obiettivo imminente: se non c'è un fight immediato, farmare la corsia libera o i campi disponibili."
       ]
@@ -334,7 +335,7 @@ const manualData = {
     [
       "4. Gestione del Baron Nashor Il Baron è il principale strumento di chiusura delle partite o di ribaltamento, ma rappresenta anche la causa numero uno di throw in competitivo.",
       [
-        "Setup Preventivo (Minuto 19:00→): Spingere sempre la wave della Midlane prima di iniziare il Baron e stabilire controllo visione nel pit e negli ingressi della giungla nemica (Control Ward nel pit e nei cespugli posteriori).",
+        "Setup Preventivo (dalle 19:00 di gioco): Spingere sempre la wave della Midlane prima di iniziare il Baron e stabilire controllo visione nel pit e negli ingressi della giungla nemica (Control Ward nel pit e nei cespugli posteriori).",
         "Ruolo dell'ADC sul Baron: L'ADC è la fonte principale di DPS costante sull'obiettivo. Posizionarsi sempre all'interno del pit (o al massimo al limite della gittata) evitando di prendere aggro diretto se c'è un tank alleato, e non smettere mai di colpire a meno che non venga chiamato uno stop esplicito (\"Turn\" o \"Peel\").",
         "Gestione del \"50/50\" vs \"Turn\": Se il jungler avversario è vivo e si avvicina al pit con controllo visione, chiamare immediatamente lo stop al 25–30% di vita del Baron per ingaggiare il team nemico chiuso nei chokepoint invece di rischiare uno Smite 50/50.",
         "Post-Baron Reset: Appena preso il Baron, non forzare fight inutili con poca vita/mana. Resettare insieme per spendere l'oro, acquistare elisir/oggetti e impostare un push sincronizzato su due corsie (1–3–1 o 4–1)."
@@ -386,7 +387,7 @@ const manualData = {
       "Versatilità, Controllo & Lanterna",
       "Aphelios, Jinx, Kalista, Lucian, Varus.",
       [
-        "Abilitazione degli ADC senza mobilità: Campioni ad altissimo danno ma privi di dash come Aphelios e Jinx possono spingere o posizionarsi in modo più aggressivo grazie al Passaggio Oscuro (W -Lanterna) come via di fuga garantita.",
+        "Abilitazione degli ADC senza mobilità: Campioni ad altissimo danno ma privi di dash come Aphelios e Jinx possono spingere o posizionarsi in modo più aggressivo grazie al Passaggio Oscuro (W, Lanterna) come via di fuga garantita.",
         "Lanterna offensiva: Oltre al salvataggio, usare la Lanterna per trasportare l'ADC dentro il fight o per seguire un gank del jungler da fuori visione.",
         "Setup di gank: Thresh è il miglior support per impostare gank per il jungler alleato (Flash + E + Q). L'ADC deve preparare la wave in freeze o slow-push verso la propria torre prima dell'arrivo del jungler."
       ]
@@ -414,4 +415,3 @@ const manualData = {
   ],
   "editorial": "DA CONTINUARE x QUEL TROLL GAY DI ZANZARA PODCASTER"
 };
-

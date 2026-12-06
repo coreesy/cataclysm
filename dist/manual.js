@@ -54,17 +54,32 @@ function draftPage(solo){
 }
 const targets = ['Almeno 8 CS al minuto','Meno di 6 morti a partita','Focus e rotazioni','Controllo dell’obiettivo','Finestre di recall'];
 function protocolPage(){
-  return title('Protocolli per scrim e partite ufficiali')+manualData.protocols.map(([lead,steps],i)=>`<section class="protocol"><h3>${protoNames[i]} · ${targets[i]}</h3><p>${esc(lead.slice(lead.indexOf(['Raggiungere','Ogni morte','In ambiente','Il Baron','Arrivare'][i])))}</p>
+  return title('Protocolli per scrim e partite ufficiali')+'<p>Il coach richiede questi indicatori di prestazione in ogni scrim e partita ufficiale. Per l’ADC, i limiti sono almeno 8 CS al minuto e al massimo 5 morti a partita.</p>'+manualData.protocols.map(([lead,steps],i)=>`<section class="protocol"><h3>${protoNames[i]} · ${targets[i]}</h3><p>${esc(lead.slice(lead.indexOf(['Raggiungere','Ogni morte','In ambiente','Il Baron','Arrivare'][i])))}</p>
     ${cardGrid(steps.map(line=>'<div class="manual-card">'+instructions([line])+'</div>'))}</section>`).join('');
 }
 function poolCards(role){
   return title('Scegli la coppia di botlane')+cardGrid(manualData.pool.map(([name],i)=>`<a class="manual-card champ-link" href="#${role}/${name.toLowerCase()}"><span class="meta">${pairGuide[i][0]}</span><h3>${name}</h3><p class="pick">${pairGuide[i][1]}</p><p>${pairGuide[i][2]}</p></a>`));
 }
+const duoWinRates = {
+  Rakan: 'Xayah + Rakan · 54,3% di vittorie in coppia',
+  Lulu: 'Kog’Maw + Lulu · 55,6% di vittorie in coppia'
+};
 function champPage(index,role){
   const [name,identity,ideal,steps]=manualData.pool[index];
   return `<a class="textlink" href="#${role}/${role==='adc'?'botlane':'pool'}">Tutte le coppie</a>`+title(name+' · '+identity)
-    +`<section class="manual-card"><h3>ADC compatibili</h3><p class="pick">${pairGuide[index][1]}</p><p>${pairGuide[index][2]}</p><p><strong>Pick ideali per il piano di corsia.</strong> ${ideal}</p></section>`
+    +`<section class="manual-card"><h3>ADC compatibili</h3><p class="pick">${pairGuide[index][1]}</p>${duoWinRates[name] ? `<p class="rates">${duoWinRates[name]} · Patch 26.23</p>` : ''}<p>${pairGuide[index][2]}</p><p><strong>Pick ideali per il piano di corsia.</strong> ${ideal}</p></section>`
     +title('Come giocarla insieme')+cardGrid(steps.map(step=>'<div class="manual-card">'+instructions([step])+'</div>'));
+}
+function supportDraft(){
+  const pairings = [
+    ['Xayah','Rakan o un support da ingaggio','Blind pick quasi in ogni rotazione. Contro assassini e bruiser mobili, sfrutta il suo self-peel e il controllo degli spazi stretti.'],
+    ['Kalista','Renata Glasc, Nautilus, Rell o Alistar','Coordina in vocale i trade dei primi livelli. Con Rakan puoi concatenare due knock-up usando la R di Kalista.'],
+    ['Ashe','Seraphine, Milio o Braum','Se mid, top e jungler hanno già danno, scegli utility e visione. La E rivela il percorso del jungler e la R globale apre il fight.'],
+    ['Zeri','Yuumi, Lulu o Milio','Sceglila con un enchanter e una frontline solida per i 5v5 prolungati sugli obiettivi.'],
+    ['Kog’Maw','Lulu, Janna o Milio','In Solo Queue privilegia la protezione del carry. Con Lulu il coach riporta il 55,6% di vittorie in coppia.'],
+    ['Jhin','Engage, mage o enchanter','Può giocare con tutti e tre gli archetipi. La W segue il pick da lunga distanza, il quarto colpo dà burst e le trappole E controllano i fianchi.']
+  ];
+  return title('Checklist di draft per la botlane')+decisions(duoPlans)+title('Se l’ADC ha già scelto')+decisions(pairings);
 }
 function supportCoord(){
   const p=manualData.protocols;
@@ -89,7 +104,7 @@ function manualPage(role,topic){
     case 'protocolli': content=protocolPage();break;
     case 'botlane': content=title('Checklist di draft per la botlane')+decisions(duoPlans)+poolCards(role);break;
     case 'pool': content=poolCards(role);break;
-    case 'draft': content=title('Checklist di draft per la botlane')+decisions(duoPlans);break;
+    case 'draft': content=supportDraft();break;
     case 'coordinazione': content=supportCoord();break;
     default: content=summaryPage();
   }
