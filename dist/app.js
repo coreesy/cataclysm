@@ -9,6 +9,8 @@ const roles = [
 const main=document.querySelector('main');
 function icon(path,cls='icon'){return '<svg aria-hidden="true" class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'}
 const teamCovers = {
+  top: ['Riven','Riven'],
+  adc: ['Kai’Sa','Kaisa'],
   coach: ['Masked Shaco','Masked-Shaco'],
   mid: ['Briar','Briar'],
   support: ['Thresh','Thresh'],
