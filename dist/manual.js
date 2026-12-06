@@ -41,9 +41,13 @@ function summaryPage(){
     +title('Scegli il pick in base al piano di squadra')+decisions(strategies)
     +title('Studio personale')+'<div class="study-tracker">'+['Meta e statistiche','Draft e Solo Queue','Protocolli di esecuzione','Sinergie di botlane'].map((v,i)=>study(i,v)).join('')+'</div><p id="progress" aria-live="polite"></p><details class="source-note"><summary>Nota finale del coach</summary><blockquote>'+esc(manualData.editorial)+'</blockquote></details>';
 }
+const rankedStats = [...manualData.stats].sort((left, right) =>
+  Number.parseFloat(right[1]) - Number.parseFloat(left[1]) ||
+  Number.parseFloat(right[2]) - Number.parseFloat(left[2])
+);
 function statRows(rows){return rows.map(([name,...vals])=>'<tr><th scope="row">'+portrait(name)+esc(name)+'</th>'+vals.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')}
 function statistics(){
-  return title('Statistiche dei campioni')+'<p>Partite classificate Emerald+ e Master+ sui server principali, con EUW come riferimento per il team. Dati della patch 26.23 riportati dal coach da Lolalytics e Riot API.</p><label class="lookup">Cerca un campione <input id="champ-search" type="search" placeholder="Es. Xayah"></label><span id="stat-count" role="status">23 campioni</span><div class="table-scroll" tabindex="0" role="region" aria-label="Statistiche dei campioni, tabella scorrevole"><table><thead><tr>'+['Campione','Win rate Emerald+','Win rate Master+','Pick rate Emerald+','Ban rate','Archetipo'].map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody id="stat-body">'+statRows(manualData.stats)+'</tbody></table></div>'+title('Pick AP fuori ruolo')+'<div class="manual-card">'+esc(manualData.ap)+'</div>';
+  return title('Statistiche dei campioni')+'<p>Partite classificate Emerald+ e Master+ sui server principali, con EUW come riferimento per il team. Dati della patch 26.23 riportati dal coach da Lolalytics e Riot API.</p><label class="lookup">Cerca un campione <input id="champ-search" type="search" placeholder="Es. Xayah"></label><span id="stat-count" role="status">23 campioni</span><div class="table-scroll" tabindex="0" role="region" aria-label="Statistiche dei campioni, tabella scorrevole"><table><thead><tr>'+['Campione','Win rate Emerald+','Win rate Master+','Pick rate Emerald+','Ban rate','Archetipo'].map(v=>v==='Win rate Emerald+' ? '<th scope="col" aria-sort="descending">'+v+' ↓</th>' : '<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody id="stat-body">'+statRows(rankedStats)+'</tbody></table></div>'+title('Pick AP fuori ruolo')+'<div class="manual-card">'+esc(manualData.ap)+'</div>';
 }
 function picksGroup(tier, label, picks) {
   const badge = tier === 'risk' ? 'Basso ritorno' : 'Tier ' + tier;
@@ -122,7 +126,7 @@ function manualPage(role,topic){
 document.addEventListener('input',event=>{
   if(event.target.id!=='champ-search')return;
   const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-  const rows=manualData.stats.filter(([name])=>norm(name).includes(norm(event.target.value)));
+  const rows=rankedStats.filter(([name])=>norm(name).includes(norm(event.target.value)));
   document.getElementById('stat-body').innerHTML=statRows(rows);
   document.getElementById('stat-count').textContent=rows.length===0?'Nessun campione trovato':rows.length===1?'1 campione':rows.length+' campioni';
 });
