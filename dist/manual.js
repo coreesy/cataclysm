@@ -1,0 +1,105 @@
+const adcTopics = [
+  ['partita','Piano partita'], ['statistiche','Statistiche'], ['competitive','Draft competitivo'],
+  ['soloq','Solo Queue'], ['protocolli','Protocolli'], ['botlane','Duo botlane']
+];
+const supportTopics = [['pool','Pool di Smesh'],['draft','Draft di coppia'],['coordinazione','Coordinazione']];
+const strategies = [
+  ['Blind pick sicuro','Xayah, Jhin, Ashe','Autosufficienza, utility e resistenza ai dive.'],
+  ['Pressione iniziale e obiettivi','Kalista, Varus, Draven','In 5v5, sfrutta pressione di corsia e rotazioni per controllare gli obiettivi neutrali.'],
+  ['Scaling e teamfight','Zeri, Jinx, Aphelios, Kog’Maw','In 5v5, gioca front-to-back e prepara la protezione del carry.'],
+  ['Climb e allenamento individuale','Jinx, Miss Fortune, Jhin, Smolder','Punisci gli errori avversari e allena la costanza meccanica.']
+];
+const duoPlans = [
+  ['Serve un blind pick sicuro?','Xayah + Rakan','Oppure Varus con Karma o Thresh.'],
+  ['Frontline solida e piano late game?','Jinx, Kog’Maw o Zeri','Abbina il carry a Lulu o Milio.'],
+  ['Serve snowball nei primi 15 minuti?','Draven, Miss Fortune o Kai’Sa','Scegli Blitzcrank o Thresh per cercare pressione e kill.'],
+  ['Botlane immobile da punire?','Varus, Ashe o Caitlyn + Karma','Converti la pressione in placche e Drago.']
+];
+const pairGuide = [
+  ['Enchanter · Peel e gittata',"Jinx, Kog'Maw, Ashe, Zeri, Lucian",'Estendi la gittata con W e rimuovi i controlli con R per scalare in sicurezza.'],
+  ['Enchanter · Protezione hypercarry',"Kog'Maw, Jinx, Zeri, Twitch, Vayne",'Proteggi un singolo carry e potenzia velocità d’attacco e di movimento.'],
+  ['Engage · Follow-up mobile',"Xayah, Kai'Sa, Zeri, Kalista",'Cerca l’ingaggio esplosivo in 2v2 e sfrutta la mobilità nei teamfight.'],
+  ['Playmaker · Pick e Lanterna','Aphelios, Jinx, Kalista, Lucian, Varus','Controlla lo spazio, cerca pick in corsia e prepara il salvataggio con la Lanterna.'],
+  ['Hook · All-in',"Draven, Miss Fortune, Kai'Sa, Tristana, Jhin",'Minaccia kill immediate sui bersagli immobili per avviare lo snowball.'],
+  ['Poke · Priorità di corsia','Ezreal, Caitlyn, Varus, Jhin, Ashe','Domina i livelli 1–6 con push costante per prendere placche e obiettivi.']
+];
+const protoNames = ['Farming','Sopravvivenza','Comunicazione','Baron Nashor','Reset per gli obiettivi'];
+const shortCalls = [['≥ 8 CS/min','Farming','80–85 CS al minuto 10'],['≤ 5 morti','Sopravvivenza','Obiettivo ideale: 1–3'],['50–60 s','Recall','Prima dello spawn'],['25–30 s','Visione','Prima dello spawn']];
+function esc(text) { return String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+function title(text) { return '<div class="section-title"><h2>'+esc(text)+'</h2></div>'; }
+function cardGrid(cards) {return '<div class="manual-grid">'+cards.join('')+'</div>'}
+function decisions(rows) {return cardGrid(rows.map(([question,choice,why])=>`<section class="manual-card"><h3>${question}</h3><p class="pick">${choice}</p><p>${why}</p></section>`))}
+function instructions(lines) {
+  return lines.map(line=>{
+    const cut=line.indexOf(': ');
+    return cut>0 && cut<90 ? `<div class="instruction"><strong>${esc(line.slice(0,cut))}</strong><p>${esc(line.slice(cut+2))}</p></div>` : `<p class="instruction">${esc(line)}</p>`;
+  }).join('');
+}
+function study(i,label){return `<label class="study-check"><input type="checkbox" data-study="${i}" ${read(i)?'checked':''}> ${label}</label>`;}
+function summaryPage(){
+  return title('Obiettivi per la prossima partita')+cardGrid(shortCalls.map(([num,kpi,hint])=>`<a class="manual-card metric" href="#adc/protocolli"><span class="meta">${kpi}</span><strong>${num}</strong><span>${hint}</span></a>`))
+    +title('Scegli il pick in base al piano di squadra')+decisions(strategies)
+    +title('Studio personale')+'<div class="study-tracker">'+['Meta e statistiche','Draft e Solo Queue','Protocolli di esecuzione','Sinergie di botlane'].map((v,i)=>study(i,v)).join('')+'</div><p id="progress" aria-live="polite"></p><details class="source-note"><summary>Nota finale del coach</summary><blockquote>'+esc(manualData.editorial)+'</blockquote></details>';
+}
+function statRows(rows){return rows.map(([name,...vals])=>'<tr><th scope="row">'+esc(name)+'</th>'+vals.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')}
+function statistics(){
+  return title('Statistiche dei campioni')+'<p>Partite classificate Emerald+ e Master+ sui server principali, con EUW come riferimento per il team. Dati della patch 26.23 riportati dal coach da Lolalytics e Riot API.</p><label class="lookup">Cerca un campione <input id="champ-search" type="search" placeholder="Es. Xayah"></label><span id="stat-count" role="status">23 campioni</span><div class="table-scroll" tabindex="0" role="region" aria-label="Statistiche dei campioni, tabella scorrevole"><table><thead><tr>'+['Campione','Win rate Emerald+','Win rate Master+','Pick rate Emerald+','Ban rate','Archetipo'].map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody id="stat-body">'+statRows(manualData.stats)+'</tbody></table></div>'+title('Pick AP fuori ruolo')+'<div class="manual-card">'+esc(manualData.ap)+'</div>';
+}
+function picksGroup(label,picks){
+  return title(label)+cardGrid(picks.map(([name,rates,lines])=>`<section class="manual-card"><h3>${esc(name)}</h3><p class="rates">${esc(rates)}</p>${instructions(lines)}</section>`));
+}
+function draftPage(solo){
+  return solo ? title('Allenamento individuale e climb')+'<p>'+manualData.soloIntro+'</p>'+picksGroup('Tier S · Scelte per scalare',manualData.soloS)+picksGroup('Pick a basso ritorno in Solo Queue',manualData.soloRisk)
+    : title('Decisioni per il 5v5')+'<p>'+manualData.competitiveIntro+'</p>'+picksGroup('Tier S · Priorità assoluta in draft',manualData.competitiveS)+picksGroup('Tier A · Scelte situazionali',manualData.competitiveA);
+}
+const targets = ['Almeno 8 CS al minuto','Meno di 6 morti a partita','Focus e rotazioni','Controllo dell’obiettivo','Finestre di recall'];
+function protocolPage(){
+  return title('Protocolli per scrim e partite ufficiali')+manualData.protocols.map(([lead,steps],i)=>`<section class="protocol"><h3>${protoNames[i]} · ${targets[i]}</h3><p>${esc(lead.slice(lead.indexOf(['Raggiungere','Ogni morte','In ambiente','Il Baron','Arrivare'][i])))}</p>
+    ${cardGrid(steps.map(line=>'<div class="manual-card">'+instructions([line])+'</div>'))}</section>`).join('');
+}
+function poolCards(role){
+  return title('Scegli la coppia di botlane')+cardGrid(manualData.pool.map(([name],i)=>`<a class="manual-card champ-link" href="#${role}/${name.toLowerCase()}"><span class="meta">${pairGuide[i][0]}</span><h3>${name}</h3><p class="pick">${pairGuide[i][1]}</p><p>${pairGuide[i][2]}</p></a>`));
+}
+function champPage(index,role){
+  const [name,identity,ideal,steps]=manualData.pool[index];
+  return `<a class="textlink" href="#${role}/${role==='adc'?'botlane':'pool'}">Tutte le coppie</a>`+title(name+' · '+identity)
+    +`<section class="manual-card"><h3>ADC compatibili</h3><p class="pick">${pairGuide[index][1]}</p><p>${pairGuide[index][2]}</p><p><strong>Pick ideali per il piano di corsia.</strong> ${ideal}</p></section>`
+    +title('Come giocarla insieme')+cardGrid(steps.map(step=>'<div class="manual-card">'+instructions([step])+'</div>'));
+}
+function supportCoord(){
+  const p=manualData.protocols;
+  const groups=[
+    ['Corsia e protezione',[p[1][1][0],p[1][1][1],p[1][1][2],p[1][1][3]]],
+    ['Chiamate con ADC e jungler',p[2][1]],
+    ['Recall, visione e obiettivi',[...p[4][1],...p[3][1]]]
+  ];
+  return groups.map(([name,steps])=>title(name)+cardGrid(steps.map(line=>'<div class="manual-card">'+instructions([line])+'</div>'))).join('');
+}
+function manualPage(role,topic){
+  const adc=role==='adc', topics=adc?adcTopics:supportTopics;
+  const index=manualData.pool.findIndex(([name])=>name.toLowerCase()===topic);
+  const active=index>=0?(adc?'botlane':'pool'):topics.some(([key])=>key===topic)?topic:topics[0][0];
+  const links=topics.map(([key,label])=>`<a href="#${role}/${key}" ${active===key?'aria-current="page"':''}>${label}</a>`).join('');
+  let content;
+  if(index>=0)content=champPage(index,role);
+  else switch(active){
+    case 'statistiche': content=statistics();break;
+    case 'competitive': content=draftPage(false);break;
+    case 'soloq': content=draftPage(true);break;
+    case 'protocolli': content=protocolPage();break;
+    case 'botlane': content=title('Checklist di draft per la botlane')+decisions(duoPlans)+poolCards(role);break;
+    case 'pool': content=poolCards(role);break;
+    case 'draft': content=title('Checklist di draft per la botlane')+decisions(duoPlans);break;
+    case 'coordinazione': content=supportCoord();break;
+    default: content=summaryPage();
+  }
+  return `<div class="workspace manual"><div class="topic-nav" role="navigation" aria-label="Argomenti ${role.toUpperCase()}">${links}</div>${content}</div>`;
+}
+document.addEventListener('input',event=>{
+  if(event.target.id!=='champ-search')return;
+  const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const rows=manualData.stats.filter(([name])=>norm(name).includes(norm(event.target.value)));
+  document.getElementById('stat-body').innerHTML=statRows(rows);
+  document.getElementById('stat-count').textContent=rows.length===0?'Nessun campione trovato':rows.length===1?'1 campione':rows.length+' campioni';
+});
+
