@@ -89,7 +89,8 @@ body[data-role]:not([data-role="home"]) {background-color:#111214}
 #role-content .metric .signal {font:inherit}
 
 
-#role-content .topic-nav {--button-tone:var(--role-accent);--button-fill:color-mix(in srgb,var(--button-tone) 8%,var(--panel));background:var(--bg);display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;padding:20px var(--gutter) 0;margin:0;border:0}
+#role-content {--button-tone:var(--role-accent);--button-fill:color-mix(in srgb,var(--button-tone) 8%,var(--panel))}
+#role-content .topic-nav {background:var(--bg);display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;padding:20px var(--gutter) 0;margin:0;border:0}
 #role-content .topic-nav a {display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 12px;font:650 1rem/1.2 var(--body);color:var(--muted);background:var(--button-fill);border:1px solid var(--line);box-shadow:none}
 #role-content .topic-nav a:hover,#role-content .topic-nav a:focus-visible {color:var(--ink);background:color-mix(in srgb,var(--button-tone) 14%,var(--panel))}
 #role-content .topic-nav a:focus-visible {outline:2px solid currentColor;outline-offset:-3px}
@@ -139,12 +140,12 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
 
 #role-content details > summary {
   display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:8px 16px;
-  background:#24262a;color:var(--ink);border:1px solid #656970;border-radius:0;
+  background:var(--button-fill);color:var(--ink);border:1px solid var(--line);border-radius:0;
   font:600 1rem/1.4 var(--body);letter-spacing:normal;list-style:none;cursor:pointer
 }
 #role-content details > summary::-webkit-details-marker {display:none}
-#role-content details[open] > summary {background:#303237}
-#role-content details > summary:hover {border-color:var(--ink)}
+#role-content details > summary:hover {background:color-mix(in srgb,var(--button-tone) 14%,var(--panel))}
+#role-content details[open] > summary {background:color-mix(in srgb,var(--button-tone) 18%,var(--panel));box-shadow:inset 0 -2px var(--button-tone)}
 #role-content details > summary:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
 .action-card .coach-detail .instruction {margin-top:2px;padding:4px 0 4px 14px;border-left:2px solid var(--line)}
 .detail-context {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
