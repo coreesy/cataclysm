@@ -10,11 +10,18 @@ const strategies = [
   ['Climb e allenamento individuale','Jinx, Miss Fortune, Jhin, Smolder','Punisci gli errori avversari e allena la costanza meccanica.']
 ];
 const duoPlans = [
-  ['Serve un blind pick sicuro?','Xayah + Rakan','Oppure Varus con Karma o Thresh.'],
-  ['Frontline solida e piano late game?','Jinx, Kog’Maw o Zeri','Abbina il carry a Lulu o Milio.'],
-  ['Serve snowball nei primi 15 minuti?','Draven, Miss Fortune o Kai’Sa','Scegli Blitzcrank o Thresh per cercare pressione e kill.'],
-  ['Botlane immobile da punire?','Varus, Ashe o Caitlyn + Karma','Converti la pressione in placche e Drago.']
+  {question:'Serve un blind pick sicuro?', pairs:[['Xayah','Rakan'],['Varus','Karma, Thresh']]},
+  {question:'Frontline solida e piano late game?', pairs:[["Jinx, Kog'Maw, Zeri",'Lulu, Milio']]},
+  {question:'Serve snowball nei primi 15 minuti?', pairs:[["Draven, Miss Fortune, Kai'Sa",'Blitzcrank, Thresh']], focus:'Cerca pressione e kill nei primi livelli.'},
+  {question:'Botlane immobile da punire?', pairs:[['Varus, Ashe, Caitlyn','Karma']], focus:'Converti la pressione in placche e Drago.'}
 ];
+function draftChecklist() {
+  const cards = duoPlans.map(({question,pairs,focus}) => {
+    const options = pairs.map(([adc,support]) => `<div class="duo-option"><div><span class="meta">ADC</span>${champTags(adc)}</div><div><span class="meta">Support</span>${champTags(support)}</div></div>`);
+    return `<section class="manual-card duo-card"><h3>${question}</h3>${options.join('<p class="duo-alternative">Oppure</p>')}${focus ? '<p>'+focus+'</p>' : ''}</section>`;
+  });
+  return '<div class="duo-grid">'+cards.join('')+'</div>';
+}
 const pairGuide = [
   ['Enchanter · Peel e gittata',"Jinx, Kog'Maw, Ashe, Zeri, Lucian",'Estendi la gittata con W e rimuovi i controlli con R per scalare in sicurezza.'],
   ['Enchanter · Protezione hypercarry',"Kog'Maw, Jinx, Zeri, Twitch, Vayne",'Proteggi un singolo carry e potenzia velocità d’attacco e di movimento.'],
@@ -91,7 +98,7 @@ function supportDraft(){
     ['Kog’Maw','Lulu, Janna o Milio','In Solo Queue privilegia la protezione del carry. Con Lulu il coach riporta il 55,6% di vittorie in coppia.'],
     ['Jhin','Engage, mage o enchanter','Può giocare con tutti e tre gli archetipi. La W segue il pick da lunga distanza, il quarto colpo dà burst e le trappole E controllano i fianchi.']
   ];
-  return title('Checklist di draft per la botlane')+decisions(duoPlans)+title('Se l’ADC ha già scelto')+decisions(pairings);
+  return title('Checklist di draft per la botlane')+draftChecklist()+title('Se l’ADC ha già scelto')+decisions(pairings);
 }
 function supportCoord(){
   const p=manualData.protocols;
@@ -125,7 +132,7 @@ function manualPage(role,topic){
     case 'competitive': content=draftPage(false);break;
     case 'soloq': content=draftPage(true);break;
     case 'protocolli': content=protocolPage();break;
-    case 'botlane': content=title('Checklist di draft per la botlane')+decisions(duoPlans)+poolCards(role);break;
+    case 'botlane': content=title('Checklist di draft per la botlane')+draftChecklist()+poolCards(role);break;
     case 'pool': content=poolCards(role);break;
     case 'draft': content=supportDraft();break;
     case 'coordinazione': content=supportCoord();break;

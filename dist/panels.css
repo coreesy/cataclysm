@@ -108,3 +108,21 @@ body[data-role="mid"] :is(.role-banner .label, nav a[aria-current]) {
 [data-role="support"] {--badge-bg:#7434a1;--badge-text:#fff}
 body[data-role="mid"] .detail h1 {text-shadow:3px 3px 0 #101112,6px 6px 0 var(--role-wine)}
 .card[data-role="mid"] {border-bottom-color:var(--role-wine)}
+
+:root {--section-space:clamp(32px,4vw,68px);--card-gap:clamp(16px,1.7vw,30px);--card-pad:clamp(20px,2vw,36px)}
+main>.section-title,.workspace .section-title {margin-block:var(--section-space) clamp(16px,1.7vw,28px)}
+.manual-grid,.prep-grid,.grid {gap:var(--card-gap)}
+.manual-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.manual-card,.prep-card,.card[data-role] {padding:var(--card-pad)}
+.protocol {margin-top:var(--section-space)}
+.protocol>.manual-grid,.champ-tags {margin-top:16px}
+.manual-card p,.prep-card {line-height:1.65}
+.detail .workspace {padding-bottom:var(--section-space)}
+.duo-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--card-gap)}
+.duo-card {display:grid;align-content:start;gap:20px}
+.duo-option {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px 24px}
+.duo-option .champ-tags {margin:8px 0 0;gap:7px}
+.duo-option .portrait {width:30px;height:30px}
+.duo-alternative {display:flex;align-items:center;gap:12px;font-size:.9rem}
+.duo-alternative:after {content:"";flex:1;border-top:1px solid var(--line)}
+@media(max-width:740px){.duo-grid{grid-template-columns:1fr}.duo-card{gap:16px}}
