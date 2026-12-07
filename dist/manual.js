@@ -18,12 +18,14 @@ const duoPlans = [
 function readingPanel(group,label,body) {
   return `<details class="reading-panel" name="${group}"><summary>${esc(label)}</summary><div class="reading-body">${body}</div></details>`;
 }
-function draftChecklist() {
+function draftChecklist({collapsible = true} = {}) {
   const cards = duoPlans.map(({question,pairs,focus}) => {
     const options = pairs.map(([adc,support]) => `<div class="duo-option"><div><span class="meta">ADC</span>${champTags(adc)}</div><div><span class="meta">Support</span>${champTags(support)}</div></div>`);
-    return readingPanel('draft-situation',question,options.join('<p class="duo-alternative">Oppure</p>')+(focus ? '<p>'+focus+'</p>' : ''));
+    const body = options.join('<p class="duo-alternative">Oppure</p>')+(focus ? '<p>'+focus+'</p>' : '');
+    if (collapsible) return readingPanel('draft-situation',question,body);
+    return `<section class="manual-card duo-card"><h3>${esc(question)}</h3>${body}</section>`;
   });
-  return '<div class="reading-list">'+cards.join('')+'</div>';
+  return `<div class="${collapsible ? 'reading-list' : 'duo-grid'}">${cards.join('')}</div>`;
 }
 const pairGuide = [
   ['Enchanter · Peel e gittata',"Jinx, Kog'Maw, Ashe, Zeri, Lucian",'Estendi la gittata con W e rimuovi i controlli con R per scalare in sicurezza.'],
@@ -47,7 +49,7 @@ function instructions(lines) {
 }
 function summaryPage(){
   return title('Obiettivi per la prossima partita')+cardGrid(shortCalls.map(([num,kpi,hint])=>`<a class="manual-card metric" href="#adc/protocolli"><span class="meta">${kpi}</span><strong>${signalText(num)}</strong><span>${hint}</span></a>`))
-    +readingPanel('match-plan','Scegli il pick in base al piano di squadra',decisions(strategies))
+    +title('Scegli il pick in base al piano di squadra')+decisions(strategies)
     +'<details class="source-note"><summary>Nota finale del coach</summary><blockquote>'+esc(manualData.editorial)+'</blockquote></details>';
 }
 const rankedStats = [...manualData.stats].sort((left, right) =>
@@ -135,7 +137,7 @@ function manualPage(role,topic){
     case 'competitive': content=draftPage(false);break;
     case 'soloq': content=draftPage(true);break;
     case 'protocolli': content=protocolPage();break;
-    case 'botlane': content=title('Checklist di draft per la botlane')+draftChecklist()+readingPanel('draft-extra','Abbinamenti per support',poolCards(role));break;
+    case 'botlane': content=title('Checklist di draft per la botlane')+draftChecklist({collapsible:false})+poolCards(role);break;
     case 'pool': content=poolCards(role);break;
     case 'draft': content=supportDraft();break;
     case 'coordinazione': content=supportCoord();break;
