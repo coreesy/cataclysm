@@ -87,11 +87,11 @@ footer{flex-wrap:wrap;gap:14px}footer small{flex-basis:100%;font-size:.8rem}
   --cover:url("champions/Thresh-banner.webp"); --focus:64% 34%;
 }
 [data-role="mid"] {
-  --role-ink:#57091e; --role-wine:#800020; --role-accent:#df677e;
+  --role-ink:#430a20; --role-wine:#680d2b; --role-accent:#d76789;
   --cover:url("champions/Briar-banner.webp"); --focus:66% 34%;
 }
 [data-role="jungler"] {
-  --role-ink:#4b1012; --role-accent:#ff8d86;
+  --role-ink:#580909; --role-accent:#ff5050;
   --cover:url("champions/Khazix-banner.webp"); --focus:64% 38%;
 }
 [data-role="coach"] {
