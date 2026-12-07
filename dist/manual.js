@@ -12,8 +12,8 @@ const strategies = [
 const duoPlans = [
   {question:'Serve un blind pick sicuro?', pairs:[['Xayah','Rakan'],['Varus','Karma, Thresh']]},
   {question:'Frontline solida e piano late game?', pairs:[["Jinx, Kog'Maw, Zeri",'Lulu, Milio']]},
-  {question:'Serve snowball nei primi 15 minuti?', pairs:[["Draven, Miss Fortune, Kai'Sa",'Blitzcrank, Thresh']], focus:'Cerca pressione e kill nei primi livelli.'},
-  {question:'Botlane immobile da punire?', pairs:[['Varus, Ashe, Caitlyn','Karma']], focus:'Converti la pressione in placche e Drago.'}
+  {question:'Serve snowball nei primi 15 minuti?', pairs:[["Draven, Miss Fortune, Kai'Sa",'Blitzcrank, Thresh']], focus:'Cerca [[pick|pressione e kill]] nei primi livelli.'},
+  {question:'Botlane immobile da punire?', pairs:[['Varus, Ashe, Caitlyn','Karma']], focus:'Converti la pressione in [[pick|placche e Drago]].'}
 ];
 function readingPanel(group,label,body,symbol="") {
   return `<details class="reading-panel" name="${group}"><summary>${symbol}${esc(label)}</summary><div class="reading-body">${body}</div></details>`;
@@ -21,19 +21,19 @@ function readingPanel(group,label,body,symbol="") {
 function draftChecklist({collapsible = true} = {}) {
   const cards = duoPlans.map(({question,pairs,focus}) => {
     const options = pairs.map(([adc,support]) => `<div class="duo-option"><div><span class="meta">ADC</span>${champTags(adc)}</div><div><span class="meta">Support</span>${champTags(support)}</div></div>`);
-    const body = options.join('<p class="duo-alternative">Oppure</p>')+(focus ? '<p>'+focus+'</p>' : '');
+    const body = options.join('<p class="duo-alternative">Oppure</p>')+(focus ? '<p class="quick-call">'+signalText(focus)+'</p>' : '');
     if (collapsible) return readingPanel('draft-situation',question,body);
     return `<section class="manual-card duo-card"><h3>${esc(question)}</h3>${body}</section>`;
   });
   return `<div class="${collapsible ? 'reading-list' : 'duo-grid'}">${cards.join('')}</div>`;
 }
 const pairGuide = [
-  ['Enchanter · Peel e gittata',"Jinx, Kog'Maw, Ashe, Zeri, Lucian",'Estendi la gittata con W e rimuovi i controlli con R per scalare in sicurezza.'],
-  ['Enchanter · Protezione hypercarry',"Kog'Maw, Jinx, Zeri, Twitch, Vayne",'Proteggi un singolo carry e potenzia velocità d’attacco e di movimento.'],
-  ['Engage · Follow-up mobile',"Xayah, Kai'Sa, Zeri, Kalista",'Cerca l’ingaggio esplosivo in 2v2 e sfrutta la mobilità nei teamfight.'],
-  ['Playmaker · Pick e Lanterna','Aphelios, Jinx, Kalista, Lucian, Varus','Controlla lo spazio, cerca pick in corsia e prepara il salvataggio con la Lanterna.'],
-  ['Hook · All-in',"Draven, Miss Fortune, Kai'Sa, Tristana, Jhin",'Minaccia kill immediate sui bersagli immobili per avviare lo snowball.'],
-  ['Poke · Priorità di corsia','Ezreal, Caitlyn, Varus, Jhin, Ashe','Domina i livelli 1–6 con push costante per prendere placche e obiettivi.']
+  ['Enchanter · Peel e gittata',"Jinx, Kog'Maw, Ashe, Zeri, Lucian",'Estendi la gittata con W e [[pick|rimuovi i controlli]] con R per scalare in sicurezza.'],
+  ['Enchanter · Protezione hypercarry',"Kog'Maw, Jinx, Zeri, Twitch, Vayne",'[[pick|Proteggi un singolo carry]] e potenzia velocità d’attacco e di movimento.'],
+  ['Engage · Follow-up mobile',"Xayah, Kai'Sa, Zeri, Kalista",'Cerca l’[[pick|ingaggio esplosivo in 2v2]] e sfrutta la mobilità nei teamfight.'],
+  ['Playmaker · Pick e Lanterna','Aphelios, Jinx, Kalista, Lucian, Varus','Controlla lo spazio, cerca pick in corsia e prepara il [[pick|salvataggio con la Lanterna]].'],
+  ['Hook · All-in',"Draven, Miss Fortune, Kai'Sa, Tristana, Jhin",'Minaccia kill immediate sui [[pick|bersagli immobili]] per avviare lo snowball.'],
+  ['Poke · Priorità di corsia','Ezreal, Caitlyn, Varus, Jhin, Ashe','Domina i [[pick|livelli 1–6]] con push costante per prendere placche e obiettivi.']
 ];
 const protoNames = ['Farming','Sopravvivenza','Comunicazione','Baron Nashor','Reset per gli obiettivi'];
 const shortCalls = [['≥ 8 CS/min','Farming','80–85 CS al minuto 10'],['≤ 5 morti','Sopravvivenza','Obiettivo ideale: 1–3'],['[[time|50–60 s]]','Recall','Prima dello spawn'],['[[time|25–30 s]]','Visione','Prima dello spawn']];
@@ -89,7 +89,7 @@ function protocolPage(){
     ${cardGrid(steps.map(actionCard))}`,icon(protocolIcons[i],"decision-icon"))).join('');
 }
 function poolCards(role){
-  return title('Scegli la coppia di botlane')+cardGrid(manualData.pool.map(([name],i)=>`<a class="manual-card champ-link" href="#${role}/${name.toLowerCase()}"><div class="champ-head">${portrait(name)}<div><span class="meta">${pairGuide[i][0]}</span><h3>${name}</h3></div></div>${champTags(pairGuide[i][1])}<p>${pairGuide[i][2]}</p></a>`));
+  return title('Scegli la coppia di botlane')+cardGrid(manualData.pool.map(([name],i)=>`<a class="manual-card champ-link" href="#${role}/${name.toLowerCase()}"><div class="champ-head">${portrait(name)}<div><span class="meta">${pairGuide[i][0]}</span><h3>${name}</h3></div></div>${champTags(pairGuide[i][1])}<p class="quick-call">${signalText(pairGuide[i][2])}</p></a>`));
 }
 const duoWinRates = {
   Rakan: 'Xayah + Rakan · 54,3% di vittorie in coppia',
@@ -98,7 +98,7 @@ const duoWinRates = {
 function champPage(index,role){
   const [name,identity,ideal,steps]=manualData.pool[index];
   return `<a class="textlink" href="#${role}/${role==='adc'?'botlane':'pool'}">Tutte le coppie</a>`+title(name+' · '+identity)
-    +`<section class="manual-card"><h3>ADC compatibili</h3>${champTags(pairGuide[index][1])}${duoWinRates[name] ? `<p class="rates">${duoWinRates[name]} · Patch 26.23</p>` : ''}<p>${pairGuide[index][2]}</p><p><strong>Pick ideali per il piano di corsia.</strong> ${ideal}</p></section>`
+    +`<section class="manual-card"><h3>ADC compatibili</h3>${champTags(pairGuide[index][1])}${duoWinRates[name] ? `<p class="rates">${duoWinRates[name]} · Patch 26.23</p>` : ''}<p class="quick-call">${signalText(pairGuide[index][2])}</p><p><strong>Pick ideali per il piano di corsia.</strong> ${ideal}</p></section>`
     +title('Come giocarla insieme')+cardGrid(steps.map(actionCard));
 }
 function supportDraft(){
