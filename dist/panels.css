@@ -186,19 +186,4 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
 .replay-games a {display:inline-flex;align-items:center;min-height:42px;padding:4px 10px;border:1px solid var(--line);color:var(--ink)}
 .replay-games a:hover,.replay-games a:focus-visible {border-color:var(--lime);color:var(--lime)}
 
-.banner-coach.role-banner {
-  background-image:linear-gradient(102deg,#fff 0 49%,transparent 49.1%),var(--cover);
-}
-.banner-coach.role-banner::before {content:none}
-.detail .banner-coach h1,.banner-coach .intro {color:#101112;text-shadow:none}
-.banner-coach > div {max-width:44%}
-.detail .banner-coach :is(.label,.btn) {background:#101112;color:#fff}
-.detail .banner-coach .btn:hover {background:#fff;color:#101112}
-.card[data-role="coach"] {background:#fff;color:#101112;border-color:#fff}
-.card[data-role="coach"]::before {opacity:.16;filter:none}
-.card[data-role="coach"] :is(h3,p,.icon) {color:#101112;text-shadow:none}
-.card[data-role="coach"] .meta {background:#101112;color:#fff}
-@media(max-width:740px){
-  .banner-coach.role-banner {align-items:flex-end;background-image:linear-gradient(0deg,#fff 0 49%,transparent 49.2%),var(--cover)}
-  .banner-coach > div {max-width:100%;background:#fff;box-shadow:-20px 0 #fff,20px 0 #fff}
-}
+.detail .banner-coach h1 {color:var(--role-accent)}
