@@ -21,7 +21,24 @@ function rosterPanel([id,name,,,path]) {
   const art = cover ? `<img src="champions/${cover[1]}-banner.webp" alt="">` : icon(path,'roster-placeholder');
   return `<figure data-role="${id}" class="roster-panel">${art}<figcaption><b>${name}</b><span>${cover ? cover[0] : 'Da definire'}</span></figcaption></figure>`;
 }
-function home(){return '<section class="hero"><div class="hero-copy"><div class="label">Bacheca di squadra</div><h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p></div><div class="roster">'+roles.map(rosterPanel).join('')+'</div></section><div class="section-title"><h2>Aree di ruolo</h2></div><div class="grid">'+roles.map(([id,name,tag,desc,path])=>'<a data-role="'+id+'" class="card '+(id==='adc'?'active':'')+'" href="#'+id+'"><div class="card-head">'+icon(path)+'<span class="meta">'+(id==='adc'?'Manuale disponibile':tag)+'</span></div><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
+const teamRecordings = [
+  ['Semifinale · RYNeSports','CATACLYSM vs BBR',[['Game 1','ggad5QK_OxE'],['Game 2','wxdpP9ONpbY']]],
+  ['Torneo · RYNeSports','CATACLYSM vs Obsydian',[['Game 1','NfvgrMoskQM'],['Game 2','n1EVrk6fvhU']]],
+  ['Torneo · RYNeSports','CATACLYSM vs Elysium',[['Game 1','RyX0v0ujzyk'],['Game 2','MExv2fzIuo0']]],
+  ['Scrim','CATACLYSM vs Bikini Bottom',[['Game 1','U3gCp5Bqnj0'],['Game 2','5G3G4npfZnA'],['Game 3','tDmikeDz8Oc']]],
+  ['Allenamento','Preparazione al torneo',[['Day 1 · Game 1','1CcXTRPk7dc'],['Day 1 · Game 2','kEzqP5latZA'],['Day 2','-KJ_sajHQZY']]]
+];
+function replaySection() {
+  const channel='https://www.youtube.com/@scude98LoL';
+  const watch='https://www.youtube.com/watch?v=';
+  const cards=teamRecordings.map(([kind,title,games])=>{
+    const [label,id]=games[0];
+    const links=games.map(([game,video])=>`<a href="${watch}${video}" aria-label="${title} · ${game}">${game}</a>`).join('');
+    return `<article class="replay-card"><a class="replay-thumb" href="${watch}${id}" aria-label="Guarda ${title} · ${label}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span aria-hidden="true">▶</span></a><div class="replay-info"><span class="meta">${kind}</span><h3>${title}</h3><div class="replay-games">${links}</div></div></article>`;
+  });
+  return `<section class="replays" aria-labelledby="replay-title"><div class="section-title"><h2 id="replay-title">Partite del team</h2><a class="textlink" href="${channel}">Canale YouTube di Scude98LoL</a></div><div class="replay-grid">${cards.join('')}</div></section>`;
+}
+function home(){return '<section class="hero"><div class="hero-copy"><div class="label">Bacheca di squadra</div><h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p></div><div class="roster">'+roles.map(rosterPanel).join('')+'</div></section>'+replaySection()+'<div class="section-title"><h2>Aree di ruolo</h2></div><div class="grid">'+roles.map(([id,name,tag,desc,path])=>'<a data-role="'+id+'" class="card '+(id==='adc'?'active':'')+'" href="#'+id+'"><div class="card-head">'+icon(path)+'<span class="meta">'+(id==='adc'?'Manuale disponibile':tag)+'</span></div><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
 function rolePage([id,name,lane,description,path,notes],topic) {
   const adc = id === 'adc';
   const isBotlane = adc || id === 'support';
