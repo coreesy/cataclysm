@@ -13,15 +13,15 @@ const duoPlans = [
   {question:'Serve un blind pick sicuro?', pairs:[['Xayah','Rakan'],['Varus','Karma, Thresh']]},
   {question:'Frontline solida e piano late game?', pairs:[["Jinx, Kog'Maw, Zeri",'Lulu, Milio']]},
   {question:'Serve snowball nei primi 15 minuti?', pairs:[["Draven, Miss Fortune, Kai'Sa",'Blitzcrank, Thresh']], focus:'Cerca [[pick|pressione e kill]] nei primi livelli.'},
-  {question:'Botlane immobile da punire?', pairs:[['Varus, Ashe, Caitlyn','Karma']], focus:'Converti la pressione in [[pick|placche e Drago]].'}
+  {question:'Botlane immobile da punire?', pairs:[['Varus, Ashe, Caitlyn','Karma']], objective:'dragon', focus:'Converti la pressione in [[pick|placche e Drago]].'}
 ];
 function readingPanel(group,label,body,symbol="") {
   return `<details class="reading-panel" name="${group}"><summary>${symbol}${esc(label)}</summary><div class="reading-body">${body}</div></details>`;
 }
 function draftChecklist({collapsible = true} = {}) {
-  const cards = duoPlans.map(({question,pairs,focus}) => {
+  const cards = duoPlans.map(({question,pairs,focus,objective}) => {
     const options = pairs.map(([adc,support]) => `<div class="duo-option"><div><span class="meta">ADC</span>${champTags(adc)}</div><div><span class="meta">Support</span>${champTags(support)}</div></div>`);
-    const body = options.join('<p class="duo-alternative">Oppure</p>')+(focus ? '<p class="quick-call">'+signalText(focus)+'</p>' : '');
+    const body = options.join('<p class="duo-alternative">Oppure</p>')+(focus ? '<p class="quick-call">'+(objective ? objectiveImage(objective) : '')+signalText(focus)+'</p>' : '');
     if (collapsible) return readingPanel('draft-situation',question,body);
     return `<section class="manual-card duo-card"><h3>${esc(question)}</h3>${body}</section>`;
   });
@@ -48,7 +48,7 @@ function instructions(lines) {
   }).join('');
 }
 function summaryPage(){
-  return title('Obiettivi per la prossima partita')+cardGrid(shortCalls.map(([num,kpi,hint])=>`<a class="manual-card metric" href="#adc/protocolli"><span class="meta">${kpi}</span><strong>${signalText(num)}</strong><span>${hint}</span></a>`))
+  return title('Obiettivi per la prossima partita')+cardGrid(shortCalls.map(([num,kpi,hint])=>`<a class="manual-card metric" href="#adc/protocolli"><span class="meta">${kpi==='Farming'?objectiveImage('minion'):kpi==='Visione'?objectiveImage('ward'):''}${kpi}</span><strong>${signalText(num)}</strong><span>${hint}</span></a>`))
     +title('Scegli il pick in base al piano di squadra')+decisions(strategies)
     +'<details class="source-note"><summary>Nota finale del coach</summary><blockquote>'+esc(manualData.editorial)+'</blockquote></details>';
 }
@@ -77,16 +77,21 @@ function draftPage(solo){
     : title('Decisioni per il 5v5')+'<p>'+manualData.competitiveIntro+'</p>'+picksGroup('S', 'Priorità assoluta in draft',manualData.competitiveS)+picksGroup('A', 'Scelte situazionali',manualData.competitiveA);
 }
 const targets = ['Almeno 8 CS al minuto','Meno di 6 morti a partita','Focus e rotazioni','Controllo dell’obiettivo','Finestre di recall'];
-const protocolIcons = [
-  'M4 18h16 M6 15l4-4 3 2 5-7 M14 6h4v4',
-  'M12 3l8 3v5c0 5-4 8-8 10-4-2-8-5-8-10V6z',
-  'M3 5h18v12H9l-5 4v-4H3z M7 10h10',
-  'M12 2l7 9-7 11-7-11z M9 11l3 4 3-4',
-  'M5 8a8 8 0 1 1-1 7 M4 3v6h6 M12 7v5l3 2'
-];
+function protocolIcon(index) {
+  return [
+  objectiveImage("minion"),
+  icon('M12 3l8 3v5c0 5-4 8-8 10-4-2-8-5-8-10V6z','decision-icon'),
+  icon('M3 5h18v12H9l-5 4v-4H3z M7 10h10','decision-icon'),
+  objectiveImage("baron"),
+  objectiveImage("dragon")
+  ][index];
+}
+function objectiveImage(name) {
+  return `<img class="objective-icon" src="objectives/${name}.png" width="36" height="36" alt="">`;
+}
 function protocolPage(){
   return title('Protocolli per scrim e partite ufficiali')+'<p>Il coach richiede questi indicatori di prestazione in ogni scrim e partita ufficiale. Per l’ADC, i limiti sono almeno 8 CS al minuto e al massimo 5 morti a partita.</p>'+manualData.protocols.map(([lead,steps],i)=>readingPanel('adc-protocol',protoNames[i]+' · '+targets[i],`<p>${esc(lead.slice(lead.indexOf(['Raggiungere','Ogni morte','In ambiente','Il Baron','Arrivare'][i])))}</p>
-    ${cardGrid(steps.map(actionCard))}`,icon(protocolIcons[i],"decision-icon"))).join('');
+    ${cardGrid(steps.map(actionCard))}`,protocolIcon(i))).join('');
 }
 function poolCards(role){
   return title('Scegli la coppia di botlane')+cardGrid(manualData.pool.map(([name],i)=>`<a class="manual-card champ-link" href="#${role}/${name.toLowerCase()}"><div class="champ-head">${portrait(name)}<div><span class="meta">${pairGuide[i][0]}</span><h3>${name}</h3></div></div>${champTags(pairGuide[i][1])}<p class="quick-call">${signalText(pairGuide[i][2])}</p></a>`));

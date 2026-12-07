@@ -164,3 +164,6 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
 .decision-icon {width:1.2em;height:1.2em;vertical-align:-.22em;margin-inline-end:.65em;color:var(--role-accent)}
 .manual-card h3 > .portrait {vertical-align:middle;margin-right:.6em}
 .skill-key {display:inline-block;padding:0 .3em;border:1px solid #71757d;background:#292b30;color:#fff;font:700 .88em/1.35 var(--mono,monospace)}
+
+.objective-icon {display:inline-block;width:36px;height:36px;object-fit:contain;vertical-align:middle;margin-inline-end:.65rem;border-radius:3px}
+.metric .objective-icon,.quick-call .objective-icon {width:28px;height:28px}
