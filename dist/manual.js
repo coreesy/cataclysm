@@ -15,12 +15,15 @@ const duoPlans = [
   {question:'Serve snowball nei primi 15 minuti?', pairs:[["Draven, Miss Fortune, Kai'Sa",'Blitzcrank, Thresh']], focus:'Cerca pressione e kill nei primi livelli.'},
   {question:'Botlane immobile da punire?', pairs:[['Varus, Ashe, Caitlyn','Karma']], focus:'Converti la pressione in placche e Drago.'}
 ];
+function readingPanel(group,label,body) {
+  return `<details class="reading-panel" name="${group}"><summary>${esc(label)}</summary><div class="reading-body">${body}</div></details>`;
+}
 function draftChecklist() {
   const cards = duoPlans.map(({question,pairs,focus}) => {
     const options = pairs.map(([adc,support]) => `<div class="duo-option"><div><span class="meta">ADC</span>${champTags(adc)}</div><div><span class="meta">Support</span>${champTags(support)}</div></div>`);
-    return `<section class="manual-card duo-card"><h3>${question}</h3>${options.join('<p class="duo-alternative">Oppure</p>')}${focus ? '<p>'+focus+'</p>' : ''}</section>`;
+    return readingPanel('draft-situation',question,options.join('<p class="duo-alternative">Oppure</p>')+(focus ? '<p>'+focus+'</p>' : ''));
   });
-  return '<div class="duo-grid">'+cards.join('')+'</div>';
+  return '<div class="reading-list">'+cards.join('')+'</div>';
 }
 const pairGuide = [
   ['Enchanter · Peel e gittata',"Jinx, Kog'Maw, Ashe, Zeri, Lucian",'Estendi la gittata con W e rimuovi i controlli con R per scalare in sicurezza.'],
@@ -44,7 +47,7 @@ function instructions(lines) {
 }
 function summaryPage(){
   return title('Obiettivi per la prossima partita')+cardGrid(shortCalls.map(([num,kpi,hint])=>`<a class="manual-card metric" href="#adc/protocolli"><span class="meta">${kpi}</span><strong>${signalText(num)}</strong><span>${hint}</span></a>`))
-    +title('Scegli il pick in base al piano di squadra')+decisions(strategies)
+    +readingPanel('match-plan','Scegli il pick in base al piano di squadra',decisions(strategies))
     +'<details class="source-note"><summary>Nota finale del coach</summary><blockquote>'+esc(manualData.editorial)+'</blockquote></details>';
 }
 const rankedStats = [...manualData.stats].sort((left, right) =>
@@ -73,8 +76,8 @@ function draftPage(solo){
 }
 const targets = ['Almeno 8 CS al minuto','Meno di 6 morti a partita','Focus e rotazioni','Controllo dell’obiettivo','Finestre di recall'];
 function protocolPage(){
-  return title('Protocolli per scrim e partite ufficiali')+'<p>Il coach richiede questi indicatori di prestazione in ogni scrim e partita ufficiale. Per l’ADC, i limiti sono almeno 8 CS al minuto e al massimo 5 morti a partita.</p>'+manualData.protocols.map(([lead,steps],i)=>`<section class="protocol"><h3>${protoNames[i]} · ${targets[i]}</h3><p>${esc(lead.slice(lead.indexOf(['Raggiungere','Ogni morte','In ambiente','Il Baron','Arrivare'][i])))}</p>
-    ${cardGrid(steps.map(actionCard))}</section>`).join('');
+  return title('Protocolli per scrim e partite ufficiali')+'<p>Il coach richiede questi indicatori di prestazione in ogni scrim e partita ufficiale. Per l’ADC, i limiti sono almeno 8 CS al minuto e al massimo 5 morti a partita.</p>'+manualData.protocols.map(([lead,steps],i)=>readingPanel('adc-protocol',protoNames[i]+' · '+targets[i],`<p>${esc(lead.slice(lead.indexOf(['Raggiungere','Ogni morte','In ambiente','Il Baron','Arrivare'][i])))}</p>
+    ${cardGrid(steps.map(actionCard))}`)).join('');
 }
 function poolCards(role){
   return title('Scegli la coppia di botlane')+cardGrid(manualData.pool.map(([name],i)=>`<a class="manual-card champ-link" href="#${role}/${name.toLowerCase()}"><div class="champ-head">${portrait(name)}<div><span class="meta">${pairGuide[i][0]}</span><h3>${name}</h3></div></div>${champTags(pairGuide[i][1])}<p>${pairGuide[i][2]}</p></a>`));
@@ -98,7 +101,7 @@ function supportDraft(){
     ['Kog’Maw','Lulu, Janna o Milio','In Solo Queue privilegia la protezione del carry. Con Lulu il coach riporta il 55,6% di vittorie in coppia.'],
     ['Jhin','Engage, mage o enchanter','Può giocare con tutti e tre gli archetipi. La W segue il pick da lunga distanza, il quarto colpo dà burst e le trappole E controllano i fianchi.']
   ];
-  return title('Checklist di draft per la botlane')+draftChecklist()+title('Se l’ADC ha già scelto')+decisions(pairings);
+  return title('Checklist di draft per la botlane')+draftChecklist()+readingPanel('draft-extra','Se l’ADC ha già scelto',decisions(pairings));
 }
 function supportCoord(){
   const p=manualData.protocols;
@@ -107,7 +110,7 @@ function supportCoord(){
     ['Chiamate con ADC e jungler',p[2][1]],
     ['Recall, visione e obiettivi',[...p[4][1],...p[3][1]]]
   ];
-  return groups.map(([name,steps])=>title(name)+cardGrid(steps.map(actionCard))).join('');
+  return title('Coordinazione con l’ADC')+groups.map(([name,steps])=>readingPanel('support-coordination',name,cardGrid(steps.map(actionCard)))).join('');
 }
 const topicSymbols = {
   partita:'M3 4h18v16H3z M12 4v16 M7 10l2 2-2 2 M15 12h3',
@@ -132,7 +135,7 @@ function manualPage(role,topic){
     case 'competitive': content=draftPage(false);break;
     case 'soloq': content=draftPage(true);break;
     case 'protocolli': content=protocolPage();break;
-    case 'botlane': content=title('Checklist di draft per la botlane')+draftChecklist()+poolCards(role);break;
+    case 'botlane': content=title('Checklist di draft per la botlane')+draftChecklist()+readingPanel('draft-extra','Abbinamenti per support',poolCards(role));break;
     case 'pool': content=poolCards(role);break;
     case 'draft': content=supportDraft();break;
     case 'coordinazione': content=supportCoord();break;

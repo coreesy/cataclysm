@@ -126,3 +126,14 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
 .duo-alternative {display:flex;align-items:center;gap:12px;font-size:.9rem}
 .duo-alternative:after {content:"";flex:1;border-top:1px solid var(--line)}
 @media(max-width:740px){.duo-grid{grid-template-columns:1fr}.duo-card{gap:16px}}
+
+:root {--section-space:clamp(44px,5vw,88px);--card-gap:clamp(20px,2vw,36px)}
+.workspace.manual > p,.reading-body > p {max-width:74ch;line-height:1.75}
+.workspace .reading-panel {margin:14px 0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:0}
+.workspace .reading-panel > summary {padding:clamp(17px,1.8vw,28px) var(--card-pad);font:650 clamp(1rem,1.3vw,1.25rem)/1.4 var(--body);color:var(--ink)}
+.workspace .reading-panel > summary::marker {color:var(--lime)}
+.workspace .reading-panel[open] > summary {color:var(--lime)}
+.reading-body {display:grid;gap:24px;padding:0 var(--card-pad) var(--card-pad)}
+.reading-list + .reading-panel,.manual-grid + .reading-panel {margin-top:var(--section-space)}
+.reading-body .manual-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:740px){.reading-body .manual-grid{grid-template-columns:1fr}.reading-body{gap:16px}}
