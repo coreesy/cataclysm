@@ -64,7 +64,7 @@ function picksGroup(tier, label, picks) {
   const badge = tier === 'risk' ? 'Basso ritorno' : 'Tier ' + tier;
   const cards = picks.map(([name, rates, lines]) => `
     <article class="manual-card draft-card">
-      <div class="champ-head">${portrait(name)}<h3>${esc(name)}</h3><span class="tier-tag">${badge}</span></div>
+      <div class="champ-head">${portrait(name)}<h3>${esc(name)}</h3></div>
       <p class="cue">${signalText(draftCues[name])}</p><p class="rates">${esc(rates)}</p>
       <details class="coach-detail"><summary>Analisi del pick</summary>${instructions(lines)}</details>
     </article>`);
