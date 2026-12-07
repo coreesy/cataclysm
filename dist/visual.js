@@ -32,7 +32,7 @@ function registerCues(groups, cues, stepIndex) {
 registerCues(manualData.protocols,actionCues,1);
 registerCues(manualData.pool,duoCues,3);
 function actionCard(line) {
-  return `<section class="manual-card action-card"><span class="meta">${esc(line.split(': ')[0])}</span><h4>${signalText(quickNotes.get(line))}</h4><details class="coach-detail"><summary>Indicazioni del coach</summary>${instructions([line])}</details></section>`;
+  return `<section class="manual-card action-card"><span class="meta">${esc(line.split(': ')[0])}</span><h4>${signalText(quickNotes.get(line))}</h4><details class="coach-detail"><summary>Dettagli<span class="detail-context"> del coach · ${esc(line.split(': ')[0])}</span></summary>${instructions([line])}</details></section>`;
 }
 const draftCues = {
   Xayah:'Blind pick contro dive e assassini mobili.', Varus:'Priorità dal livello 1 per Drago o Voidgrubs.', Kalista:'Pressione nei [[time|primi 15 minuti]] con support da ingaggio.', Ashe:'Visione sul jungler e ingaggio globale.',

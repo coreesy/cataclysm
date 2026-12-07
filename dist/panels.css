@@ -137,3 +137,18 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
 .reading-list + .reading-panel,.manual-grid + .reading-panel {margin-top:var(--section-space)}
 .reading-body .manual-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:740px){.reading-body .manual-grid{grid-template-columns:1fr}.reading-body{gap:16px}}
+
+.action-card .coach-detail {border:0;margin-top:6px}
+#role-content .action-card .coach-detail > summary {
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;
+  padding:4px 6px 4px 0;color:var(--muted);font:550 .9rem/1.4 var(--body);list-style:none
+}
+.action-card .coach-detail > summary::-webkit-details-marker {display:none}
+.action-card .coach-detail > summary::after {
+  content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg) translateY(-2px)
+}
+.action-card .coach-detail[open] > summary::after {transform:rotate(225deg)}
+#role-content .action-card .coach-detail > summary:is(:hover,:focus-visible) {color:var(--ink);text-decoration:underline}
+.action-card .coach-detail .instruction {margin-top:2px;padding:4px 0 4px 14px;border-left:2px solid var(--line)}
+.detail-context {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
