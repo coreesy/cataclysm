@@ -15,8 +15,8 @@ const duoPlans = [
   {question:'Serve snowball nei primi 15 minuti?', pairs:[["Draven, Miss Fortune, Kai'Sa",'Blitzcrank, Thresh']], focus:'Cerca pressione e kill nei primi livelli.'},
   {question:'Botlane immobile da punire?', pairs:[['Varus, Ashe, Caitlyn','Karma']], focus:'Converti la pressione in placche e Drago.'}
 ];
-function readingPanel(group,label,body) {
-  return `<details class="reading-panel" name="${group}"><summary>${esc(label)}</summary><div class="reading-body">${body}</div></details>`;
+function readingPanel(group,label,body,symbol="") {
+  return `<details class="reading-panel" name="${group}"><summary>${symbol}${esc(label)}</summary><div class="reading-body">${body}</div></details>`;
 }
 function draftChecklist({collapsible = true} = {}) {
   const cards = duoPlans.map(({question,pairs,focus}) => {
@@ -40,7 +40,7 @@ const shortCalls = [['≥ 8 CS/min','Farming','80–85 CS al minuto 10'],['≤ 5
 function esc(text) { return String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
 function title(text) { return '<div class="section-title"><h2>'+esc(text)+'</h2></div>'; }
 function cardGrid(cards) {return '<div class="manual-grid">'+cards.join('')+'</div>'}
-function decisions(rows) {return cardGrid(rows.map(([question,choice,why])=>`<section class="manual-card"><h3>${question}</h3>${rows===strategies ? champTags(choice.replaceAll('’',"'")) : `<p class="pick">${choice}</p>`}<p>${why}</p></section>`))}
+function decisions(rows) {return cardGrid(rows.map(([question,choice,why])=>`<section class="manual-card"><h3>${rows===strategies ? '' : portrait(question.replaceAll("’","'"))}${esc(question)}</h3>${rows===strategies ? champTags(choice.replaceAll('’',"'")) : `<p class="pick">${choice}</p>`}<p>${why}</p></section>`))}
 function instructions(lines) {
   return lines.map(line=>{
     const cut=line.indexOf(': ');
@@ -77,9 +77,16 @@ function draftPage(solo){
     : title('Decisioni per il 5v5')+'<p>'+manualData.competitiveIntro+'</p>'+picksGroup('S', 'Priorità assoluta in draft',manualData.competitiveS)+picksGroup('A', 'Scelte situazionali',manualData.competitiveA);
 }
 const targets = ['Almeno 8 CS al minuto','Meno di 6 morti a partita','Focus e rotazioni','Controllo dell’obiettivo','Finestre di recall'];
+const protocolIcons = [
+  'M4 18h16 M6 15l4-4 3 2 5-7 M14 6h4v4',
+  'M12 3l8 3v5c0 5-4 8-8 10-4-2-8-5-8-10V6z',
+  'M3 5h18v12H9l-5 4v-4H3z M7 10h10',
+  'M12 2l7 9-7 11-7-11z M9 11l3 4 3-4',
+  'M5 8a8 8 0 1 1-1 7 M4 3v6h6 M12 7v5l3 2'
+];
 function protocolPage(){
   return title('Protocolli per scrim e partite ufficiali')+'<p>Il coach richiede questi indicatori di prestazione in ogni scrim e partita ufficiale. Per l’ADC, i limiti sono almeno 8 CS al minuto e al massimo 5 morti a partita.</p>'+manualData.protocols.map(([lead,steps],i)=>readingPanel('adc-protocol',protoNames[i]+' · '+targets[i],`<p>${esc(lead.slice(lead.indexOf(['Raggiungere','Ogni morte','In ambiente','Il Baron','Arrivare'][i])))}</p>
-    ${cardGrid(steps.map(actionCard))}`)).join('');
+    ${cardGrid(steps.map(actionCard))}`,icon(protocolIcons[i],"decision-icon"))).join('');
 }
 function poolCards(role){
   return title('Scegli la coppia di botlane')+cardGrid(manualData.pool.map(([name],i)=>`<a class="manual-card champ-link" href="#${role}/${name.toLowerCase()}"><div class="champ-head">${portrait(name)}<div><span class="meta">${pairGuide[i][0]}</span><h3>${name}</h3></div></div>${champTags(pairGuide[i][1])}<p>${pairGuide[i][2]}</p></a>`));
@@ -103,7 +110,7 @@ function supportDraft(){
     ['Kog’Maw','Lulu, Janna o Milio','In Solo Queue privilegia la protezione del carry. Con Lulu il coach riporta il 55,6% di vittorie in coppia.'],
     ['Jhin','Engage, mage o enchanter','Può giocare con tutti e tre gli archetipi. La W segue il pick da lunga distanza, il quarto colpo dà burst e le trappole E controllano i fianchi.']
   ];
-  return title('Checklist di draft per la botlane')+draftChecklist()+readingPanel('draft-extra','Se l’ADC ha già scelto',decisions(pairings));
+  return title('Checklist di draft per la botlane')+draftChecklist({collapsible:false})+readingPanel('draft-extra','Se l’ADC ha già scelto',decisions(pairings));
 }
 function supportCoord(){
   const p=manualData.protocols;

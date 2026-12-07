@@ -159,3 +159,8 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
 #role-content details:where(:not([name="adc-protocol"])) > summary:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
 .action-card .coach-detail .instruction {margin-top:2px;padding:4px 0 4px 14px;border-left:2px solid var(--line)}
 .detail-context {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+#role-content .signal-pick {background:#303b35;color:#ebf7ee;padding:0 .2em;font-weight:700;box-decoration-break:clone}
+.decision-icon {width:1.2em;height:1.2em;vertical-align:-.22em;margin-inline-end:.65em;color:var(--role-accent)}
+.manual-card h3 > .portrait {vertical-align:middle;margin-right:.6em}
+.skill-key {display:inline-block;padding:0 .3em;border:1px solid #71757d;background:#292b30;color:#fff;font:700 .88em/1.35 var(--mono,monospace)}
