@@ -132,20 +132,30 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
 .workspace.manual > p,.reading-body > p {max-width:74ch;line-height:1.75}
 .workspace .reading-panel {margin:14px 0;padding:0;background:transparent;border:0}
 .reading-body {display:grid;gap:24px;padding:var(--card-pad) 0}
+#role-content .reading-panel[name="adc-protocol"] {
+  background:var(--panel);border:1px solid var(--line);border-radius:0
+}
+#role-content .reading-panel[name="adc-protocol"] > summary {
+  padding:clamp(17px,1.8vw,28px) var(--card-pad);
+  font:650 clamp(1rem,1.3vw,1.25rem)/1.4 var(--body);color:var(--ink)
+}
+#role-content .reading-panel[name="adc-protocol"] > summary::marker,
+#role-content .reading-panel[name="adc-protocol"][open] > summary {color:var(--lime)}
+.reading-panel[name="adc-protocol"] > .reading-body {padding:0 var(--card-pad) var(--card-pad)}
 .reading-list + .reading-panel,.manual-grid + .reading-panel {margin-top:var(--section-space)}
 .reading-body .manual-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:740px){.reading-body .manual-grid{grid-template-columns:1fr}.reading-body{gap:16px}}
 
 .action-card .coach-detail {border:0;margin-top:6px}
 
-#role-content details > summary {
+#role-content details:where(:not([name="adc-protocol"])) > summary {
   display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:8px 16px;
   background:var(--button-fill);color:var(--ink);border:1px solid var(--line);border-radius:0;
   font:600 1rem/1.4 var(--body);letter-spacing:normal;list-style:none;cursor:pointer
 }
-#role-content details > summary::-webkit-details-marker {display:none}
-#role-content details > summary:hover {background:color-mix(in srgb,var(--button-tone) 14%,var(--panel))}
-#role-content details[open] > summary {background:color-mix(in srgb,var(--button-tone) 18%,var(--panel));box-shadow:inset 0 -2px var(--button-tone)}
-#role-content details > summary:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+#role-content details:where(:not([name="adc-protocol"])) > summary::-webkit-details-marker {display:none}
+#role-content details:where(:not([name="adc-protocol"])) > summary:hover {background:color-mix(in srgb,var(--button-tone) 14%,var(--panel))}
+#role-content details:where(:not([name="adc-protocol"]))[open] > summary {background:color-mix(in srgb,var(--button-tone) 18%,var(--panel));box-shadow:inset 0 -2px var(--button-tone)}
+#role-content details:where(:not([name="adc-protocol"])) > summary:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
 .action-card .coach-detail .instruction {margin-top:2px;padding:4px 0 4px 14px;border-left:2px solid var(--line)}
 .detail-context {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
