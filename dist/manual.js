@@ -399,7 +399,7 @@ function manualPage(role,topic){
     case 'resoconto': content=monthlyReport(role);break;
     case 'partita': content=adc?summaryPage():'';break;
   }
-  return {nav: `<div class="topic-nav" role="navigation" aria-label="Argomenti ${role.toUpperCase()}">${links}</div>`, content: `<div class="workspace manual${active==='botlane'||!adc||index>=0?' duo-workspace':''}">${content}</div>`};
+  return {nav: `<div class="topic-nav" role="navigation" aria-label="Argomenti ${role.toUpperCase()}">${links}</div>`, content: `<div class="workspace manual${active==='botlane'?' duo-workspace':''}">${content}</div>`};
 }
 document.addEventListener('input',event=>{
   if(event.target.id!=='champ-search')return;
