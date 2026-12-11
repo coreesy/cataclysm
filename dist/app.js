@@ -43,11 +43,11 @@ function replaySection() {
   return `<section class="replays" aria-labelledby="replay-title"><div class="section-title"><h2 id="replay-title">Partite del team</h2><a class="textlink" href="${channel}">Canale YouTube di Scude98LoL</a></div><div class="replay-grid">${cards.join('')}</div></section>`;
 }
 function home(){return '<section class="hero"><div class="hero-copy"><div class="label">Bacheca di squadra</div><h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p></div><div class="roster">'+roles.map(rosterPanel).join('')+'</div></section>'+replaySection()+'<div class="section-title"><h2>Aree di ruolo</h2></div><div class="grid">'+roles.map(([id,name,tag,desc,path])=>'<a data-role="'+id+'" class="card '+(id==='adc'?'active':'')+'" href="#'+id+'"><div class="card-head">'+icon(path)+'<span class="meta">'+(id==='adc'?'Manuale disponibile':tag)+'</span></div><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
-// OP.GG, 11 dicembre 2026. Rango: tier, divisione, LP, vittorie, sconfitte.
+// OP.GG, 12 dicembre 2026. Rango: tier, divisione, LP, vittorie, sconfitte.
 // Campioni nelle classificate S2026: nome, partite, percentuale di vittorie mostrata da OP.GG.
 const players = {
-  top: {riotId:'CTL Anelli#mp3', solo:['platinum','IV',7,399,402], flex:['emerald','IV',45,41,44],
-    champions:[['Garen',85,55],['Riven',76,54],['K’Sante',49,43]]},
+  top: {riotId:'CTL Anelli#mp3', solo:['platinum','III',1,404,404], flex:['emerald','IV',45,41,44],
+    champions:[['Garen',85,55],['Riven',76,54],['K’Sante',54,46]]},
   jungler: {riotId:'kinshasa#55555', solo:['emerald','IV',42,365,353], flex:['platinum','I',50,109,98],
     champions:[['Viego',80,59],['Wukong',47,51],['Lee Sin',45,38]]},
   mid: {riotId:'ObboloRevenge#666', solo:['gold','III',42,568,575], flex:['platinum','II',67,158,146],
@@ -91,7 +91,7 @@ function playerProfile(role) {
     <p><strong>${games}</strong> partite <span> / </span> <strong>${rate}%</strong> vittorie</p></div></article>
     <div class="player-ranks">${rankedSummary('Solo/Duo',solo)}${rankedSummary('Flex',flex)}</div>
     <div class="player-pool"><h3>Altri pick più giocati</h3><ul>${pool}</ul></div></div>
-    <small class="profile-date">Classificate S2026 · Dati OP.GG verificati l’11 dicembre 2026</small></section>`;
+    <small class="profile-date">Classificate S2026 · Dati OP.GG verificati il 12 dicembre 2026</small></section>`;
 }
 
 function comparisonChart(heading,rows,max,percent=max===100) {
