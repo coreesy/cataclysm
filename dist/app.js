@@ -1,10 +1,10 @@
 const roles = [
- ['coach','Coach','Staff tecnico','Draft, piano partita e review di squadra.','M4 6h16v11H4z M8 21l4-4 4 4 M7 13l4-4 3 3 3-3',['Concorda una condizione di vittoria e un obiettivo di allenamento prima dello scrim.','In review, scegli una decisione da rivedere con la squadra e una correzione da provare nella partita successiva.']],
- ['top','Top','Corsia superiore','Matchup, gestione delle wave e sidelane.','M3 20V3h17l-5 5H8v7z M12 17l5-5v5z',['Definisci con il jungler dove vuoi tenere la wave nei primi minuti.','Prima di andare in sidelane, comunica la disponibilità del Teletrasporto e il prossimo obiettivo.']],
- ['mid','Mid','Corsia centrale','Priorità centrale, rotazioni e controllo mappa.','M3 16L16 3h5v5L8 21H3z M4 9V4h5 M15 20h5v-5',['Avvisa il team quando il mid avversario lascia la corsia e indica il lato verso cui si muove.','Alla caduta della torre bot, concorda lo scambio di corsia con l’ADC.']],
- ['adc','ADC','Botlane','Meta, obiettivi di ruolo e sinergie botlane.','M3 21h18V3l-5 5v8H8z M4 4h8l-8 8z',[]],
- ['support','Support','Botlane','Visione, ingaggi e coordinazione con l’ADC.','M2 6l8 3 2 5-7-3z M22 6l-8 3-2 5 7-3z M9 15l3 6 3-6 M10 4l2-2 2 2-2 3z',['Concorda con l’ADC se la coppia punta a pressione, ingaggio o protezione.','Prima di lasciare la corsia per piazzare visione, avvisa l’ADC e valuta la posizione della wave.']],
- ['jungler','Jungler','Giungla','Percorsi, pressione in corsia e obiettivi.','M12 21Q3 17 3 5l7 8Q8 7 10 2q4 5 4 12l6-9q1 10-8 16z',['Comunica il lato della mappa su cui terminerai il primo percorso.','Prima di chiamare un obiettivo, verifica la priorità delle corsie vicine e concorda chi controlla gli ingressi.']]
+  ["coach","Coach","Staff tecnico","Draft, piano partita e review di squadra.","M4 6h16v11H4z M8 21l4-4 4 4 M7 13l4-4 3 3 3-3",["Lavoro sulla comunicazione   2/10","Lavoro sulla champion pool  6/10","Lavoro sulle calls  4/10","Lavoro sui game fuori allenamento tra teammates  5/10","Lavoro sulla gestione emotiva in allenamento  1/10","Lavoro sul climbing in solo q  1/10"]],
+  ["top","Top","Corsia superiore","Matchup, gestione delle wave e sidelane.","M3 20V3h17l-5 5H8v7z M12 17l5-5v5z",["Gestione del vantaggio, macro in lane, movimenti in mappa, comunicazione, gameplans","Communication skills + gestione del vantaggio"]],
+  ["mid","Mid","Corsia centrale","Priorità centrale, rotazioni e controllo mappa.","M3 16L16 3h5v5L8 21H3z M4 9V4h5 M15 20h5v-5",["Confidence / morti sotto il 7 di kda","Ampliare champ pool"]],
+  ["adc","ADC","Botlane","Meta, obiettivi di ruolo e sinergie botlane.","M3 21h18V3l-5 5v8H8z M4 4h8l-8 8z",["Comunicazione, gestione della macro (waves), safe spots (quando muoversi a molla con il support), trade patterns","Communication skills + gestione del proprio support vocalmente + last hits minions (basso cs x minute) + movimenti in mappa (rotations on obj.)"]],
+  ["support","Support","Botlane","Visione, ingaggi e coordinazione con l’ADC.","M2 6l8 3 2 5-7-3z M22 6l-8 3-2 5 7-3z M9 15l3 6 3-6 M10 4l2-2 2 2-2 3z",["Comunicazione, gestione della macro e dei blind spots (punti dove avere visione), gestione della vision generale, gestione delle calls, gestione dei movimenti, macro overall del ruolo","Communication skills + gestione vocale delle proprie azioni + azioni prese in lane + vision points"]],
+  ["jungler","Jungler","Giungla","Percorsi, pressione in corsia e obiettivi.","M12 21Q3 17 3 5l7 8Q8 7 10 2q4 5 4 12l6-9q1 10-8 16z",["Confidence / clearing camps/ calls / gameplans","Communication skills"]]
 ];
 const main=document.querySelector('main');
 function icon(path,cls='icon'){return '<svg aria-hidden="true" class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'}
@@ -19,7 +19,11 @@ const teamCovers = {
 function rosterPanel([id,name,,,path]) {
   const cover = teamCovers[id];
   const art = cover ? `<img src="champions/${cover[1]}-banner.webp" alt="">` : icon(path,'roster-placeholder');
-  return `<figure data-role="${id}" class="roster-panel">${art}<figcaption><b>${name}</b><span>${cover ? cover[0] : 'Da definire'}</span></figcaption></figure>`;
+  const riotId = players[id]?.riotId;
+  const solo = players[id]?.solo;
+  const medal = solo ? `<span class="roster-rank"><img src="ranks/${solo[0]}.png" alt="">Solo/Duo · ${tierNames[solo[0]]} ${solo[1]}</span>` : '';
+  const link = riotId ? `<a href="${opggUrl(riotId)}" target="_blank" rel="noopener">${esc(riotId.split('#')[0])} · OP.GG ↗</a>` : '';
+  return `<figure data-role="${id}" class="roster-panel">${art}${medal}<figcaption><b>${name}</b>${link}</figcaption></figure>`;
 }
 const teamRecordings = [
   ['Semifinale · RYNeSports','CATACLYSM vs BBR',[['Game 1','ggad5QK_OxE'],['Game 2','wxdpP9ONpbY']]],
@@ -39,25 +43,153 @@ function replaySection() {
   return `<section class="replays" aria-labelledby="replay-title"><div class="section-title"><h2 id="replay-title">Partite del team</h2><a class="textlink" href="${channel}">Canale YouTube di Scude98LoL</a></div><div class="replay-grid">${cards.join('')}</div></section>`;
 }
 function home(){return '<section class="hero"><div class="hero-copy"><div class="label">Bacheca di squadra</div><h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p></div><div class="roster">'+roles.map(rosterPanel).join('')+'</div></section>'+replaySection()+'<div class="section-title"><h2>Aree di ruolo</h2></div><div class="grid">'+roles.map(([id,name,tag,desc,path])=>'<a data-role="'+id+'" class="card '+(id==='adc'?'active':'')+'" href="#'+id+'"><div class="card-head">'+icon(path)+'<span class="meta">'+(id==='adc'?'Manuale disponibile':tag)+'</span></div><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
+// OP.GG, 11 dicembre 2026. Rango: tier, divisione, LP, vittorie, sconfitte.
+// Campioni nelle classificate S2026: nome, partite, percentuale di vittorie mostrata da OP.GG.
+const players = {
+  top: {riotId:'CTL Anelli#mp3', solo:['platinum','IV',7,399,402], flex:['emerald','IV',45,41,44],
+    champions:[['Garen',85,55],['Riven',76,54],['K’Sante',49,43]]},
+  jungler: {riotId:'kinshasa#55555', solo:['emerald','IV',42,365,353], flex:['platinum','I',50,109,98],
+    champions:[['Viego',80,59],['Wukong',47,51],['Lee Sin',45,38]]},
+  mid: {riotId:'ObboloRevenge#666', solo:['gold','III',42,568,575], flex:['platinum','II',67,158,146],
+    champions:[['Briar',135,60],['Qiyana',105,52],['Sylas',60,55]]},
+  adc: {riotId:'GiuseppeCruciani#ZANZ', solo:['platinum','II',85,605,602], flex:['platinum','II',19,44,43],
+    champions:[['Jinx',222,57],['Kai’Sa',98,51],['Caitlyn',89,47]]},
+  support: {riotId:'Smesh#YOLO', solo:['emerald','III',56,275,273], flex:['emerald','II',23,41,37],
+    champions:[['Thresh',141,52],['Blitzcrank',66,52],['Milio',62,56]]}
+};
+
+function winRate(wins, losses) {
+  return Math.round(100 * wins / (wins + losses)) + '%';
+}
+
+const tierNames = {gold:'Oro', platinum:'Platino', emerald:'Smeraldo'};
+function rankedSummary(queue, [tier, division, lp, wins, losses]) {
+  const rate = winRate(wins, losses);
+  return `<section class="rank-summary"><img src="ranks/${tier}.png" alt="" width="92" height="92">
+    <div><h3>${queue}</h3><strong>${tierNames[tier]} ${division}</strong> <span>${lp} LP</span>
+    <div class="win-meter" aria-hidden="true" style="--rate:${rate}"></div>
+    <small>${wins}V · ${losses}S · ${rate} vittorie</small></div></section>`;
+}
+
+function opggUrl(riotId) {
+  return 'https://op.gg/it/lol/summoners/euw/' + riotId.split('#').map(encodeURIComponent).join('-');
+}
+
+function playerProfile(role) {
+  const player = players[role];
+  if (!player) return '';
+  const {riotId, solo, flex, champions} = player;
+  const [nickname, tag] = riotId.split('#');
+  const [[featured,games,rate], ...others] = champions;
+  const pool = others.map(([name,played,percent]) => `<li><b>${name}</b><small>${played} partite · ${percent}% vittorie</small></li>`).join('');
+  return `<section class="player-profile" id="player-profile" aria-labelledby="player-name" tabindex="-1" hidden>
+    <div class="player-heading"><div><span class="meta">Cataclysm / EUW</span><h2 id="player-name">${nickname}<small>#${tag}</small></h2></div>
+    <a class="profile-link" href="${opggUrl(riotId)}" target="_blank" rel="noopener">Profilo OP.GG ↗</a></div>
+    <div class="player-stats"><article class="featured-pick">
+    <img class="pick-art" src="champions/${featured}-feature.webp" loading="lazy" alt="">
+    <div><span class="meta">Campione più giocato</span><h3>${featured}</h3>
+    <p><strong>${games}</strong> partite <span> / </span> <strong>${rate}%</strong> vittorie</p></div></article>
+    <div class="player-ranks">${rankedSummary('Solo/Duo',solo)}${rankedSummary('Flex',flex)}</div>
+    <div class="player-pool"><h3>Altri pick più giocati</h3><ul>${pool}</ul></div></div>
+    <small class="profile-date">Classificate S2026 · Dati OP.GG verificati l’11 dicembre 2026</small></section>`;
+}
+
+function comparisonChart(heading,rows,max,percent=max===100) {
+  const limit=Math.max(1,...rows.map(([,a,b])=>Math.ceil(Math.abs(Math.round((b-a)*10)/10))));
+  const fmt=value=>value.toLocaleString('it-IT',{minimumFractionDigits:percent?1:0,maximumFractionDigits:1});
+  const scale=percent?'%':'/10';
+  const items=rows.map(([label,first,second])=>{
+    const diff=Math.round((second-first)*10)/10;
+    const bars=[first,second].map((value,i)=>`<div class="report-bar month-${i+1}"><span class="report-track" aria-hidden="true"><i style="width:${100*value/max}%"></i></span><span><span class="detail-context">Mese ${i+1}: </span>${fmt(value)}${scale}</span></div>`).join('');
+    const delta=`<span class="report-delta" data-trend="${diff>0?'up':diff<0?'down':'flat'}"><span class="delta-track" aria-hidden="true"><i style="left:${diff<0?50-50*Math.abs(diff)/limit:50}%;width:${50*Math.abs(diff)/limit}%"></i></span><span><span class="detail-context">Variazione: </span>${diff>0?'+':''}${fmt(diff)} ${percent?'p.p.':'pt'}</span></span>`;
+    return `<div class="report-metric"><div class="report-metric-title"><strong>${esc(label)}</strong>${delta}</div>${bars}</div>`;
+  }).join('');
+  return `<figure class="report-chart"><figcaption>${esc(heading)}</figcaption><div class="report-key"><span>Primo mese</span><span>Secondo mese</span></div>${items}<small>Scala della variazione: da −${fmt(limit)} a +${fmt(limit)} ${percent?'punti percentuali':'punti'}. Zero al centro.</small></figure>`;
+}
+function matchBalance(months) {
+  const [first,second]=months;
+  const pct=n=>n.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+  const row=(label,values)=>`<tr><th scope="row">${label}</th>${values.map(v=>`<td>${v}</td>`).join('')}</tr>`;
+  const total=r=>r.wins+r.losses;
+  const values=months.map(m=>m.record);
+  let highlight='';
+  if(first.record && second.record){
+    const wins=second.record.wins-first.record.wins,losses=second.record.losses-first.record.losses;
+    const count=wins+losses;
+    if(wins>=0 && losses>=0 && count>0){
+      highlight=`<div class="match-interval"><h4>Tra i due rilevamenti</h4><p><strong>${pct(100*wins/count)}</strong> di vittorie su ${count} partite aggiunte</p>
+        <div class="match-split" aria-hidden="true"><i style="width:${100*wins/count}%"></i></div><div class="match-outcomes"><b>${wins} vittorie</b><b>${losses} sconfitte</b></div></div>`;
+    }
+  }
+  const observations=months.flatMap((m,i)=>m.observations.map(note=>`<p><b>Nota del coach · Mese ${i+1}</b><br>${esc(note)}</p>`)).join('');
+  const samples=['/mid','/overall'].map((prefix,i)=>{
+    const counts=months.map(m=>m.details.find(line=>line.startsWith(prefix+' ') && line.endsWith(' games'))?.match(/(\d+) games$/)?.[1]);
+    return counts.some(Boolean)?row(i?'Campione overall':'Campione Mid',counts.map(n=>n?n+' partite':'—')):'';
+  }).join('');
+  return `<section class="report-balance"><div><h3>Bilancio delle partite</h3>${highlight}
+    ${!first.record || !second.record?'<p>Il confronto tra vittorie e sconfitte richiede i conteggi di entrambi i mesi. Il trattino indica un dato assente nel resoconto.</p>':''}</div>
+    <div><table><caption>Valori nei resoconti del coach</caption><thead><tr><th scope="col">Indicatore</th><th scope="col">Primo mese</th><th scope="col">Secondo mese</th></tr></thead><tbody>
+      ${row('Vittorie',values.map(r=>r?.wins??'—'))}${row('Sconfitte',values.map(r=>r?.losses??'—'))}
+      ${row('Partite (V + S)',values.map(r=>r?total(r):'—'))}${samples}</tbody></table>
+      ${observations}</div></section>`;
+}
+function reportName(role) {
+  return role==='coach' ? 'Resoconto del team' : sectionNames.report;
+}
+function monthlyReport(role) {
+  const heading=title(reportName(role)+' · Primo e secondo mese');
+  const [first,second]=reportMonths;
+  if(role==='coach'){
+    const ratings=Object.keys(first.ratings).map(label=>[label,first.ratings[label],second.ratings[label]]);
+    const laneRates=roles.filter(([id])=>id!=='coach').map(([id,label])=>[label,first.roles[id].lane,second.roles[id].lane]);
+    const totals=reportMonths.map(m=>parseFloat(m.teamDelta[1]));
+    ratings.push(['Voto generale del team',...reportMonths.map(m=>parseFloat(m.teamDelta[2]))]);
+    return heading+`<div class="report-layout">${comparisonChart('Valutazioni del coach · Scala 0–10',ratings,10)}${comparisonChart('Win rate nel ruolo · Valori approssimativi',laneRates,100)}${comparisonChart('Delta generale del team',[['Valore riportato dal coach',...totals]],100)}</div>`;
+  }
+  const months=reportMonths.map(m=>m.roles[role]);
+  const rows=[['Nel ruolo','lane'],[role==='adc'?'Overall (jungle)':'Overall','overall']].map(([label,key])=>[label,...months.map(m=>m[key])]);
+  const notes=months.map((m,i)=>`<details class="report-month" name="goals-${role}" ${i===1?'open':''}><summary>${i===0?'Primo':'Secondo'} mese</summary><ul>${m.goals.map(text=>'<li>'+esc(text)+'</li>').join('')}</ul>
+    ${m.emotional?`<h4>Gestione emotiva</h4><p>${esc(m.emotional)}</p>`:''}</details>`).join('');
+  const dtMax=Math.max(5,...reportMonths.flatMap(m=>Object.values(m.roles).map(r=>Math.ceil(r.dt))));
+  return heading+matchBalance(months)+`<div class="report-layout"><div class="role-report-charts">${comparisonChart('Win rate · Valori approssimativi',rows,100)}${comparisonChart('D.T. · Scala 0–'+dtMax+'%',[['D.T. del ruolo',...months.map(m=>m.dt)]],dtMax,true)}</div><section class="report-goals"><h3>Goals e progettualità</h3>${notes}</section></div>`;
+}
+
 function rolePage([id,name,lane,description,path,notes],topic) {
   const adc = id === 'adc';
   const isBotlane = adc || id === 'support';
   const action = isBotlane
     ? '<a class="btn" target="_blank" rel="noopener" href="manuale-adc.pdf">consulta documento originale</a>'
     : id === 'coach' ? '<a class="btn" href="#adc">Consulta il manuale ADC</a>' : '';
-  const manual = isBotlane ? manualPage(id,topic) : null;
-  const content = manual ? manual.content : `<section class="workspace"><div class="section-title"><h2>Preparazione allo scrim</h2></div>
-    <div class="prep-grid">${notes.map(text=>`<p class="prep-card">${text}</p>`).join('')}</div></section>`;
-  return `<div class="detail"><section class="role-banner banner-${id}"><div>
-    <div class="label">${isBotlane?'Botlane · Patch 26.23':lane}</div>
-    <h1>${name}</h1><p class="intro">${description}</p>${action}</div>
-    ${icon(path,'role-emblem')}</section><div id="role-content" tabindex="-1">${manual ? manual.nav : ''}${content}</div></div>`;
+  const manual = id === 'coach' ? null : manualPage(id,topic);
+  const profileButton = players[id] ? '<button class="btn profile-toggle" type="button" aria-expanded="false" aria-controls="player-profile">Scheda giocatore</button>' : '';
+  const content = manual ? manual.content : `<section class="workspace monthly-report">${monthlyReport(id)}</section>`;
+  return `<div class="detail"><section class="role-banner banner-${id}"><span class="banner-art" aria-hidden="true"></span><div>
+    <div class="label">${manual && topic==='statistiche'?statLanes[id][0]+' · Patch 26.24':topic==='resoconto'?reportName(id)+' · Mesi 1 e 2':isBotlane?'Botlane · Patch 26.23':lane}</div>
+    <h1>${name}</h1><p class="intro">${description}</p><div class="cover-actions">${profileButton}${action}</div></div>
+    ${icon(path,'role-emblem')}</section>${playerProfile(id)}<div id="role-content" tabindex="-1">${manual ? manual.nav : ''}${content}</div></div>`;
 }
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const sectionObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    sectionObserver.unobserve(entry.target);
+    if (!reducedMotion.matches) {
+      entry.target.classList.add(entry.target.matches('.report-metric') ? 'metric-enter' : 'section-enter');
+    }
+  }
+}, {threshold:0}) : null;
+
 function render() {
+  sectionObserver?.disconnect();
   const [roleId,topic] = location.hash.slice(1).split('/');
   const role = roles.find(r => r[0] === roleId);
   document.body.dataset.role = role?.[0] || 'home';
   main.innerHTML = role ? rolePage(role,topic) : home();
+  decorateGameMentions(main);
+  if (role) enableProfileParallax(main);
+  if (sectionObserver && !reducedMotion.matches) {
+    main.querySelectorAll('.hero-copy,.role-banner > div,.player-heading,.player-stats,.section-title,.replay-card,.card[data-role],.tier-heading,.report-metric').forEach(section => sectionObserver.observe(section));
+  }
   document.title = (role ? role[1] : 'Bacheca') + ' · CATACLYSM';
   const active = role ? '#' + role[0] : '#home';
   for (const link of document.querySelectorAll('nav a')) {
@@ -73,6 +205,17 @@ function measureHeader() {
 measureHeader();
 new ResizeObserver(measureHeader).observe(header);
 main.addEventListener('click',event=>{
+  const toggle = event.target.closest('.profile-toggle');
+  if (toggle) {
+    const profile = document.getElementById(toggle.getAttribute('aria-controls'));
+    profile.hidden = !profile.hidden;
+    toggle.setAttribute('aria-expanded',String(!profile.hidden));
+    if (!profile.hidden) {
+      profile.focus({preventScroll:true});
+      profile.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
+    }
+    return;
+  }
   const link=event.target.closest('.topic-nav a');
   if(link && link.hash===location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey){
     event.preventDefault();
@@ -82,6 +225,21 @@ main.addEventListener('click',event=>{
 function openRoleContent() {
   const content = document.getElementById('role-content');
   if (!content) return;
+  const [role,topic,protocol] = location.hash.slice(1).split('/');
+  if (role==='support' && topic==='pool') {
+    const choice=content.querySelector('#choose-adc-0');
+    if(choice){
+      choice.focus({preventScroll:true});
+      choice.closest('.duo-selector').scrollIntoView({block:'start'});
+      return;
+    }
+  }
+  const panel = topic==='protocolli' && protocol && document.getElementById('protocol-'+protocol);
+  if (panel) {
+    panel.focus({preventScroll:true});
+    panel.scrollIntoView({block:'start'});
+    return;
+  }
   content.focus({preventScroll:true});
   content.scrollIntoView({block:'start'});
 }
@@ -95,7 +253,18 @@ function showRoute() {
     window.scrollTo(0,0);
   }
 }
-window.addEventListener('hashchange',showRoute);
+let routeTransition;
+window.addEventListener('hashchange', () => {
+  routeTransition?.skipTransition();
+  if (!document.startViewTransition || reducedMotion.matches) {
+    showRoute();
+    return;
+  }
+  routeTransition = document.startViewTransition(showRoute);
+});
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) routeTransition?.skipTransition();
+});
 render();
 if (location.hash.includes('/')) openRoleContent();
 
