@@ -1,6 +1,7 @@
 const sectionNames = {duo:'Duo botlane',pool:'Pool di Smesh',report:'Resoconto individuale'};
 const manualWinRateLabel = 'Win rate · Manuale 26.23';
-const playerTopics = [['partita','Piano partita'],['statistiche','Statistiche']];
+const statsTopic = ['statistiche','Statistiche'];
+const playerTopics = [['partita','Piano partita'],statsTopic];
 const reportTopic = ['resoconto',sectionNames.report];
 const adcTopics = [
   ...playerTopics, ['competitive','Draft competitivo'],
@@ -382,8 +383,9 @@ const topicSymbols = {
   resoconto:'M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5',
   coordinazione:'M3 4h15v10H9l-4 4v-4H3z M19 8h2v11h-3v2l-3-2h-4'
 };
-function manualPage(role,topic){
-  const adc=role==='adc', support=role==='support', topics=adc?adcTopics:support?supportTopics:[...playerTopics,reportTopic];
+function manualPage(role,topic,primaryRole=role){
+  const adc=role==='adc', support=role==='support';
+  const topics=role!==primaryRole?[statsTopic]:adc?adcTopics:support?supportTopics:[...playerTopics,reportTopic];
   const index=adc||support?manualData.pool.findIndex(([name])=>name.toLowerCase()===topic):-1;
   const legacyDuo=support && (topic==='pool'||topic==='draft');
   const active=index>=0||legacyDuo?'botlane':support&&topic==='coordinazione'?'protocolli':topics.some(([key])=>key===topic)?topic:topics[0][0];
@@ -391,7 +393,7 @@ function manualPage(role,topic){
   let content;
   if(index>=0)content=champPage(index,role);
   else switch(active){
-    case 'statistiche': content=statistics(role);break;
+    case 'statistiche': content=statistics(primaryRole);break;
     case 'competitive': content=draftPage(false);break;
     case 'soloq': content=draftPage(true);break;
     case 'protocolli': content=protocolPage(role);break;

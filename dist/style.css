@@ -94,6 +94,10 @@ footer{flex-wrap:wrap;gap:14px}footer small{flex-basis:100%;font-size:.8rem}
   --role-ink:#580909; --role-accent:#ff5050;
   --cover:url("champions/Khazix-banner.webp"); --focus:64% 38%;
 }
+[data-role="sub"] {
+  --role-ink:#061c48; --role-accent:#64b1ff;
+  --cover:url("champions/Kayn-banner.jpg"); --focus:50% 44%;
+}
 [data-role="coach"] {
   --role-ink:#262a30; --role-accent:#ffffff;
   --cover:url("champions/Masked-Shaco-banner.webp"); --focus:65% 31%;

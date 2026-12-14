@@ -1,7 +1,7 @@
 const portraitIds = {"Kog'Maw":"KogMaw","Kai'Sa":"Kaisa","Miss Fortune":"MissFortune",
   "Kha'Zix":"Khazix","K'Sante":"KSante","Lee Sin":"LeeSin","Wukong":"MonkeyKing",
-  "Renata Glasc":"Renata","Masked Shaco":"Shaco","Vel'Koz":"Velkoz"};
-const pngPortraits = new Set('Alistar Braum Briar Camille Garen Hwei Janna Karthus Khazix KSante LeeSin Leona Malphite MonkeyKing Nautilus Nocturne Qiyana Rell Renata Renekton Riven Sejuani Seraphine Shaco Swain Sylas Velkoz Vi Viego Yuumi Zed'.split(' '));
+  "Renata Glasc":"Renata","Masked Shaco":"Shaco","Vel'Koz":"Velkoz","Bel'Veth":"Belveth"};
+const pngPortraits = new Set('Alistar Belveth Braum Briar Camille Garen Hwei Janna Karthus Kayn Khazix KSante LeeSin Leona Malphite MonkeyKing Nautilus Nocturne Qiyana Rell Renata Renekton Riven Sejuani Seraphine Shaco Swain Sylas Velkoz Vi Viego Yuumi Zed'.split(' '));
 const championNames = [
   ...Object.keys(portraitIds), ...pngPortraits,
   ...manualData.apStats.map(([name])=>name), ...manualData.stats.map(([name])=>name), ...manualData.pool.map(([name])=>name)
@@ -48,7 +48,7 @@ function decorateGameMentions(root) {
   const mentions = [];
   while (walker.nextNode()) {
     const node = walker.currentNode;
-    if (node.parentElement.closest('script,style,textarea,svg,.champ-mention,[data-game-term]')) continue;
+    if (node.parentElement.closest('script,style,textarea,svg,.champ-mention,[data-game-term],#player-name,.roster-player')) continue;
     const hasPortrait = node.parentElement.closest('.champ-head,.champ-tags,.solo-choices label,.pick-identity,.pick-comparison h5') ||
       node.previousSibling?.matches?.('img.portrait');
     const matches = [...node.data.matchAll(mentionPattern)].filter(match=>{
