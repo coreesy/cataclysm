@@ -353,7 +353,7 @@ function adcPool(){
     const goals=strategies.filter(([, ,picks])=>picks.replaceAll('’',"'").split(', ').includes(name)).map(([,plan])=>plan);
     const summary=`${goals.length?`<p class="duo-goal">${esc(goals.join(' · '))}</p>`:''}<h4>Pick ideali</h4><p class="duo-pick-line">${esc(guides.map(([support])=>support).join(', '))}</p>
       ${rates?`<p class="rates">${esc(rates)} · Patch 26.23</p>`:''}
-      ${stats?`<p class="rates">${stats[1]} partite · ${stats[2]}% vittorie · OP.GG S2026</p>`:''}`;
+      ${stats?`<p class="rates">${stats[1]} partite · ${stats[2]}% vittorie · OP.GG S2026 · ${profilesVerified}</p>`:''}`;
     const advice=guides.map(([support,,,steps])=>{
       const passage=steps[duoAdviceIndex(support,name)];
       return instructions([support+' · '+passage]);

@@ -17,13 +17,13 @@ header{border-bottom:3px solid var(--lime)}
 nav{gap:clamp(8px,1.25vw,20px);align-items:center}
 nav a{font-size:.85rem;font-weight:600;letter-spacing:.03em;padding:7px 8px}
 nav a[aria-current]{color:var(--carbon);background:var(--lime);border:0;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
-.hero{isolation:isolate;display:flex;background:#181c1b;color:var(--paper);border-bottom:5px solid var(--carbon)}
-.hero:before{background:radial-gradient(#b8d1bb28 1px,transparent 1.2px);background-size:6px 6px;mask-image:linear-gradient(135deg,#000,transparent 55%);z-index:-1}
-.hero-copy{padding:36px var(--gutter);width:51%}
+.hero{isolation:isolate;background:var(--carbon);color:var(--paper);border-bottom:4px solid var(--carbon)}
+.hero:before{content:none}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(14px,1.8vw,36px);background:radial-gradient(#b8d1bb18 1px,transparent 1.2px) 0 0/6px 6px,#181c1b}
 .hero .label,.role-banner .label{display:table;line-height:1.6;letter-spacing:.11em;background:var(--lime);color:#101211;padding:2px 10px;transform:rotate(-2deg);box-shadow:3px 3px 0 #101211}
 .hero .label:before,.role-banner .label:before{display:none}
-.hero h1{font-size:clamp(4rem,8.9vw,10rem);line-height:.94;letter-spacing:.005em;margin:.2em 0 .11em;text-shadow:2px 2px 0 var(--carbon),4px 4px 0 #73934c}
-.hero p{color:#c6cdc5;font-weight:550}
+.hero h1{align-self:stretch;font-size:min(5.4vw,9rem);line-height:1.1;letter-spacing:.005em;margin:.12em 0 .08em;text-shadow:2px 2px 0 var(--carbon),4px 4px 0 #73934c}
+.hero p{color:#c6cdc5;font-weight:550;text-wrap:balance}
 .btn{font-family:var(--body);border-radius:0;box-shadow:4px 4px 0 var(--carbon);border:2px solid var(--carbon);font-weight:700}
 .role-banner:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#090b0d80 .9px,transparent 1.3px);background-size:4px 4px;mask-image:linear-gradient(10deg,black,transparent 74%)}
 .section-title h2,.protocol h3{font-size:clamp(1.9rem,3vw,2.9rem);line-height:1.1}
@@ -48,30 +48,61 @@ footer b{font-size:1.4rem}footer{border-top:2px solid var(--line)}
 @media(max-width:950px){.bar{gap:10px}.league{display:none}}
 @media(max-width:800px){.bar{gap:5px}nav{gap:3px 8px}nav a{padding:8px 5px}}
 @media(max-width:650px){
-  .hero{display:block;min-height:0}.hero-copy{width:100%;padding:24px var(--gutter)}
-  .hero h1{font-size:clamp(3.75rem,15vw,6.7rem)}
   .detail h1{font-size:clamp(4.2rem,18vw,7.3rem)}
   .card[data-role]{min-height:150px}.section-title h2{font-size:2rem}
 }
-.hero {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:stretch;min-height:calc(100vh - var(--header-height,74px));min-height:calc(100dvh - var(--header-height,74px))}
-.hero-copy {width:auto;align-self:center}
-.hero h1 {font-size:clamp(3.4rem,7.2vw,9rem)}
-.roster {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(140px,1fr)) minmax(120px,.55fr);gap:4px;background:var(--carbon);border-left:4px solid var(--carbon)}
+/* Titolo e coach nella prima colonna, sei giocatori nelle altre tre. */
+.roster,.role-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch}
+.roster {min-height:calc(100dvh - var(--header-height,74px));grid-auto-rows:minmax(14rem,1fr);gap:4px}
+.role-grid {margin-top:var(--section-space)}
+.role-grid .section-title {margin:0}
+.role-grid .card-head {gap:6px;text-align:right}
+.role-grid .card-head .icon {flex:none}
+@media(min-width:851px){
+  :is(.roster,.role-grid) > [data-role="coach"] {grid-area:2/1}
+}
 .roster-panel {position:relative;isolation:isolate;overflow:hidden;min-width:0;margin:0;display:flex;align-items:end;background:repeating-linear-gradient(125deg,#222a24 0 5px,#191e1b 5px 9px)}
+.roster-panel[data-role="top"] {--focus:78% 28%}
+.roster-panel[data-role="adc"] {--focus:58% 18%}
+.roster-panel[data-role="support"] {--focus:61% 25%}
+.roster-panel[data-role="jungler"] {--focus:74% 38%}
 .hero .roster-panel > img {position:absolute;inset:0;height:100%;width:100%;max-height:none;object-fit:cover;object-position:var(--focus,center);z-index:-2}
-.roster-panel:after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#08090af2,transparent 68%)}
-.roster-panel figcaption {padding:8px 12px;color:#fff;display:grid;gap:2px}
+.roster-panel:after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#08090af7,#08090a99 20%,transparent 62%)}
+.roster-panel figcaption {padding:clamp(8px,1.1vw,22px);color:#fff;display:grid;gap:4px;min-width:0;width:100%}
 .roster-badge {font:400 1.55rem/1 var(--display);letter-spacing:.05em;width:fit-content;padding:2px 7px;background:var(--badge-bg,var(--role-accent));color:var(--badge-text,#111315)}
 .roster-badge::after {content:"";position:absolute;inset:0}
 .roster-badge:focus-visible::after {outline:3px solid #fff;outline-offset:-4px}
-.roster-player {position:relative;font:400 .8rem/1.3 var(--mono);overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:2px;padding-block:4px}
-.roster-panel[data-role="sub"],.card[data-role="sub"] {grid-column:1/-1}
-.roster-panel[data-role="sub"]:after {background:linear-gradient(90deg,var(--role-ink),transparent 46%,transparent 54%,var(--role-ink))}
+.roster-player,.roster-staff {display:flex;align-items:center;justify-content:space-between;gap:6px;font:650 clamp(.94rem,1.25vw,1.3rem)/1.25 var(--body);padding-block:4px;overflow-wrap:anywhere}
+.roster-player {position:relative}
+.roster-player span {font:400 .78rem var(--mono);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.roster-player:is(:hover,:focus-visible) span {color:var(--role-accent)}
 .roster-placeholder {position:absolute;right:12%;top:12%;height:48%;color:var(--lime);opacity:.65}
-@media(max-width:740px){
- .hero {grid-template-columns:1fr;grid-template-rows:auto 1fr}.hero-copy {padding:24px var(--gutter)}.hero h1 {font-size:clamp(3.7rem,13vw,6rem)}
- .roster {border-left:0;border-top:4px solid var(--carbon);grid-template-rows:repeat(2,minmax(9rem,1fr)) 8rem}
- .roster-panel figcaption {padding:6px 8px}.roster-badge{font-size:1.3rem}
+@media(max-width:1100px){
+ .hero .label {font-size:.68rem;letter-spacing:.05em}
+ .hero p {font-size:.9rem}
+ .role-grid .card-head .meta {font-size:.68rem;letter-spacing:.04em;padding-inline:3px}
+}
+@media(min-width:851px) and (max-width:1100px){
+ .role-grid {--card-pad:16px}
+ .role-grid .card-head .icon {width:36px;height:36px;padding:6px}
+ .role-grid .card h3 {font-size:2.3rem}
+}
+@media(max-width:850px){
+ .roster,.role-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .roster {grid-auto-rows:minmax(10rem,1fr)}
+ .hero h1 {font-size:10.5vw}
+ .hero-copy {padding:clamp(10px,3vw,24px)}
+}
+@media(max-width:600px){
+ .role-grid {grid-template-columns:1fr;grid-template-rows:auto}
+ .hero .label {font-size:clamp(.56rem,2.5vw,.72rem);letter-spacing:.03em;padding-inline:5px}
+ .hero h1 {font-size:10.2vw}
+ .hero p {font-size:clamp(.76rem,3.25vw,.95rem);line-height:1.35}
+ .roster-panel figcaption {padding:6px 8px;gap:2px}
+ .roster-badge{font-size:1.3rem}
+}
+@media(max-width:480px),(min-width:851px) and (max-width:940px){
+ .roster-player,.roster-staff {flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;min-height:44px;font-size:.92rem}
 }
 /* Reading surfaces share one neutral palette across all six roles. */
 body[data-role]:not([data-role="home"]) {background-color:#111214}
@@ -250,7 +281,13 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
 .hero .roster-rank img {position:static;width:26px;height:26px;object-fit:contain}
 @media(max-width:760px){
   .player-stats {grid-template-columns:1fr}.featured-pick {min-height:240px;grid-row:auto}
-  .rank-summary img {width:62px}.roster-rank {top:4px;right:4px;font-size:.6rem;gap:2px;padding:2px 3px}.hero .roster-rank img {width:18px;height:18px}
+  .rank-summary img {width:62px}
+}
+@media(max-width:940px){
+  .roster-rank {top:4px;right:4px;font-size:.6rem;gap:2px;padding:2px 3px}.hero .roster-rank img {width:18px;height:18px}
+}
+@media(max-width:480px){
+  .roster-queue {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 }
 
 @keyframes ctl-section-enter {
@@ -660,7 +697,6 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
 /* Tablet: keep related controls and content side by side when both fit. */
 @media (max-width:1024px) {
   .detail .role-banner {min-height:clamp(17rem,48svh,30rem)}
-  .hero {min-height:clamp(21rem,52svh,34rem)}
   #role-content .topic-nav {grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
   #role-content .topic-nav a {min-height:52px}
   .draft-selector.plan-chosen {grid-template-columns:minmax(11rem,1fr) minmax(0,3fr)}
@@ -675,9 +711,6 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
   .table-scroll tbody tr:nth-child(even) > th:first-child {background:var(--panel)}
 }
 @media (min-width:701px) and (max-width:1024px) {
-  .hero {grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto}
-  .hero h1 {font-size:clamp(3.1rem,6.9vw,4.75rem)}
-  .roster {border:0;border-left:4px solid var(--carbon)}
   .solo-workspace {grid-template-columns:minmax(12rem,1fr) minmax(0,2fr)}
   .protocol-workspace {grid-template-columns:minmax(12rem,1fr) minmax(0,2.5fr)}
 }
@@ -687,8 +720,6 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
   .bar {flex-wrap:wrap;gap:2px;padding-block:8px}
   .bar nav {display:flex;flex-wrap:wrap;width:100%;gap:0 4px}
   .bar nav a {min-height:44px;padding-inline:8px}
-  .hero {grid-template-columns:1fr;grid-template-rows:auto auto;min-height:0}
-  .roster {grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(9rem,1fr)}
   .detail .role-banner {min-height:clamp(15rem,42svh,21rem)}
   .cover-actions {gap:8px;margin-top:16px}
   .cover-actions .btn {margin-top:0;min-height:44px}
@@ -715,8 +746,6 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
   .bar nav a {text-align:center;padding-inline:3px}
 }
 @media (max-width:480px) {
-  .roster {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
-  .roster-player {min-height:44px;display:flex;align-items:center}
   .replay-grid {grid-template-columns:minmax(0,1fr)}
   .detail .role-banner {padding-inline:var(--gutter)}
   .role-banner > div {padding-right:0}

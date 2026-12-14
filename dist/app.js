@@ -24,8 +24,8 @@ function rosterPanel([id,name,tag,,path]) {
   const cover = teamCovers[id];
   const art = cover ? `<img src="${bannerUrl(cover)}" alt="">` : icon(path,'roster-placeholder');
   const {riotId,solo} = players[id] || {};
-  const medal = solo ? `<span class="roster-rank"><img src="ranks/${solo[0]}.png" alt="">Solo/Duo · ${tierLabel(solo)}</span>` : '';
-  const link = riotId ? `<a class="roster-player" href="${opggUrl(riotId)}" target="_blank" rel="noopener">${esc(riotId.split('#')[0])} · OP.GG&nbsp;↗</a>` : '';
+  const medal = solo ? `<span class="roster-rank" title="Solo/Duo"><img src="ranks/${solo[0]}.png" alt=""><span><span class="roster-queue">Solo/Duo · </span>${tierLabel(solo)}</span></span>` : '';
+  const link = riotId ? `<a class="roster-player" href="${opggUrl(riotId)}" target="_blank" rel="noopener">${esc(riotId.split('#')[0])} <span>OP.GG ↗</span></a>` : `<span class="roster-staff">${tag}</span>`;
   return `<figure data-role="${id}" class="roster-panel">${art}${medal}<figcaption><a class="roster-badge" href="#${id}">${id==='sub'?tag:name}</a>${link}</figcaption></figure>`;
 }
 const teamRecordings = [
@@ -47,29 +47,31 @@ function replaySection() {
 }
 function home(){
   const cards = roster.map(([id,name,tag,desc,path])=>`
-    <a data-role="${id}" class="card${id==='adc'?' active':''}" href="#${id}">
+    <a data-role="${id}" class="card" href="#${id}">
       <div class="card-head">${icon(path)}<span class="meta">${id==='adc'?'Manuale disponibile':tag}</span></div>
       <h3>${name}</h3><p>${desc}</p>
     </a>`);
-  return `<section class="hero"><div class="hero-copy"><div class="label">Bacheca di squadra</div>
+  return `<section class="hero roster"><div class="hero-copy"><div class="label">Bacheca di squadra</div>
     <h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p></div>
-    <div class="roster">${roster.map(rosterPanel).join('')}</div></section>
-    ${replaySection()}<div class="section-title"><h2>Aree di ruolo</h2></div><div class="grid">${cards.join('')}</div>`;
+    ${roster.map(rosterPanel).join('')}</section>
+    ${replaySection()}<section class="grid role-grid" aria-labelledby="roles-title">
+      <div class="section-title"><h2 id="roles-title">Aree di ruolo</h2></div>${cards.join('')}</section>`;
 }
 // OP.GG. Rango: tier, divisione, LP, vittorie, sconfitte.
 // Classificate S2026: nome, partite, percentuale di vittorie, eventuale immagine alternativa.
+const profilesVerified = '14 dicembre 2026';
 const players = {
-  top: {riotId:'CTL Anelli#mp3', solo:['platinum','III',1,404,404], flex:['emerald','IV',45,41,44],
-    champions:[['Garen',85,55],['Riven',76,54],['K’Sante',54,46]]},
-  jungler: {riotId:'kinshasa#55555', solo:['emerald','IV',42,365,353], flex:['platinum','I',50,109,98],
+  top: {riotId:'CTL Anelli#mp3', solo:['platinum','III',1,410,411], flex:['emerald','IV',45,42,45],
+    champions:[['Garen',85,55],['Riven',76,54],['K’Sante',61,48]]},
+  jungler: {riotId:'kinshasa#55555', solo:['emerald','IV',22,365,354], flex:['platinum','I',28,109,99],
     champions:[['Viego',80,59],['Wukong',47,51],['Lee Sin',45,38]]},
-  mid: {riotId:'ObboloRevenge#666', solo:['gold','III',42,568,575], flex:['platinum','II',67,158,146],
+  mid: {riotId:'ObboloRevenge#666', solo:['gold','III',42,568,575], flex:['platinum','II',68,159,147],
     champions:[['Briar',135,60],['Qiyana',105,52],['Sylas',60,55]]},
-  adc: {riotId:'GiuseppeCruciani#ZANZ', solo:['platinum','II',85,605,602], flex:['platinum','II',19,44,43],
-    champions:[['Jinx',222,57],['Kai’Sa',98,51],['Caitlyn',89,47]]},
-  support: {riotId:'Smesh#YOLO', solo:['emerald','III',56,275,273], flex:['emerald','II',23,41,37],
-    champions:[['Thresh',141,52],['Blitzcrank',66,52],['Milio',62,56]]},
-  sub: {riotId:'TLeaf#Kayn', primaryRole:'jungler', verified:'14 dicembre 2026',
+  adc: {riotId:'GiuseppeCruciani#ZANZ', solo:['platinum','I',85,614,605], flex:['platinum','II',39,45,44],
+    champions:[['Jinx',223,57],['Kai’Sa',98,51],['Caitlyn',93,49]]},
+  support: {riotId:'Smesh#YOLO', solo:['emerald','III',72,291,288], flex:['emerald','II',27,42,38],
+    champions:[['Thresh',147,52],['Blitzcrank',68,51],['Milio',63,57]]},
+  sub: {riotId:'TLeaf#Kayn', primaryRole:'jungler',
     solo:['master','',8,849,835], flex:['gold','II',21,63,42],
     champions:[['Kayn',1003,55,bannerUrl(teamCovers.sub)],['Bel’Veth',324,54],['Sejuani',52,52]]}
 };
@@ -103,7 +105,7 @@ function opggUrl(riotId) {
 function playerProfile(role) {
   const player = players[role];
   if (!player) return '';
-  const {riotId, solo, flex, champions, verified='12 dicembre 2026'} = player;
+  const {riotId, solo, flex, champions} = player;
   const [nickname, tag] = riotId.split('#');
   const [[featured,games,rate,art=`champions/${featured}-feature.webp`], ...others] = champions;
   const pool = others.map(([name,played,percent]) => `<li><b>${name}</b><small>${played} partite · ${percent}% vittorie</small></li>`).join('');
@@ -116,7 +118,7 @@ function playerProfile(role) {
     <p><strong>${games.toLocaleString('it-IT',{useGrouping:'always'})}</strong> partite <span> / </span> <strong>${rate}%</strong> vittorie</p></div></article>
     <div class="player-ranks">${rankedSummary('Solo/Duo',solo)}${rankedSummary('Flex',flex)}</div>
     <div class="player-pool"><h3>Altri pick più giocati</h3><ul>${pool}</ul></div></div>
-    <small class="profile-date">Classificate S2026 · Dati OP.GG verificati il ${verified}</small></section>`;
+    <small class="profile-date">Classificate S2026 · Dati OP.GG verificati il ${profilesVerified}</small></section>`;
 }
 
 function comparisonChart(heading,rows,max,percent=max===100) {
