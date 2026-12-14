@@ -76,7 +76,7 @@ footer{flex-wrap:wrap;gap:14px}footer small{flex-basis:100%;font-size:.8rem}
 .tier-tag { margin-left:auto;padding:4px 6px;border:1px solid color-mix(in srgb,var(--tier) 45%,transparent);color:var(--tier);font-size:.78rem }
 [data-role="top"] {
   --role-ink:#462508; --role-accent:#ffa536;
-  --cover:url("champions/Riven-banner.webp"); --focus:65% 37%;
+  --cover:url("champions/KSante-banner.jpg"); --focus:0% 6%;
 }
 [data-role="adc"] {
   --role-ink:#0d3322; --role-accent:#7ce699;

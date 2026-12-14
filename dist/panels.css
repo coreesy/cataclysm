@@ -62,7 +62,8 @@ footer b{font-size:1.4rem}footer{border-top:2px solid var(--line)}
   :is(.roster,.role-grid) > [data-role="coach"] {grid-area:2/1}
 }
 .roster-panel {position:relative;isolation:isolate;overflow:hidden;min-width:0;margin:0;display:flex;align-items:end;background:repeating-linear-gradient(125deg,#222a24 0 5px,#191e1b 5px 9px)}
-.roster-panel[data-role="top"] {--focus:78% 28%}
+.roster-panel[data-role="top"] {--focus:23% 6%}
+.card[data-role="top"]:before {background-position:center,var(--focus)}
 .roster-panel[data-role="adc"] {--focus:58% 18%}
 .roster-panel[data-role="support"] {--focus:61% 25%}
 .roster-panel[data-role="jungler"] {--focus:74% 38%}
@@ -244,6 +245,13 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
   }
 }
 .banner-art {position:absolute;pointer-events:none}
+@media(min-width:601px) {
+  .detail .banner-top {overflow:hidden;background-image:none}
+  .banner-top .banner-art {
+    inset:-5% -5% -5% 25%;z-index:-2;background:var(--cover) var(--focus)/cover no-repeat;
+    mask-image:linear-gradient(90deg,transparent,#000 40%);
+  }
+}
 
 .champ-mention {white-space:nowrap}
 .champ-mention > img.portrait {display:inline-block;width:1.45em;height:1.45em;margin-right:.28em;vertical-align:-.35em;border-radius:3px;object-fit:cover}
@@ -740,6 +748,9 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
   .table-scroll th[scope="row"] {max-width:9rem;white-space:normal}
   .table-scroll .portrait {width:26px;height:26px;margin-right:4px}
   footer {flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+}
+@media (max-width:600px) {
+  .detail .banner-top {min-height:25rem}
 }
 @media (max-width:520px) {
   .bar nav {display:grid;grid-template-columns:repeat(4,1fr)}
