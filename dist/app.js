@@ -20,9 +20,6 @@ const teamCovers = {
 function bannerUrl([,file,extension='webp']) {
   return `champions/${file}-banner.${extension}`;
 }
-function favoriteChampion(id) {
-  return `Campione preferito · ${teamCovers[id][0]}`;
-}
 function rosterPanel([id,name,tag,,path]) {
   const cover = teamCovers[id];
   const art = cover ? `<img src="${bannerUrl(cover)}" alt="">` : icon(path,'roster-placeholder');
@@ -82,7 +79,7 @@ const players = {
 // Il sub condivide le statistiche del ruolo, ma non i resoconti del titolare.
 const subRole = roles.find(([id])=>id===players.sub.primaryRole);
 const roster = [...roles, ['sub',players.sub.riotId.split('#')[0],`Sub · ${subRole[1]}`,
-  favoriteChampion('sub'),subRole[4]]];
+  subRole[3],subRole[4]]];
 
 function winRate(wins, losses) {
   return Math.round(100 * wins / (wins + losses)) + '%';
@@ -196,7 +193,7 @@ function rolePage([id,name,lane,description,path,notes],topic) {
   const content = manual ? manual.content : `<section class="workspace monthly-report">${monthlyReport(id)}</section>`;
   return `<div class="detail"><section class="role-banner banner-${id}"><span class="banner-art" aria-hidden="true"></span><div>
     <div class="label">${manual && topic==='statistiche'?statLanes[primaryRole][0]+' · Patch 26.24':topic==='resoconto' && id===primaryRole?reportName(id)+' · Mesi 1 e 2':isBotlane?'Botlane · Patch 26.23':lane}</div>
-    <h1>${name}</h1><p class="intro">${description}${id==='top'?'<br>'+favoriteChampion(id):''}</p><div class="cover-actions">${profileButton}${action}</div></div>
+    <h1>${name}</h1><p class="intro">${description}</p><div class="cover-actions">${profileButton}${action}</div></div>
     ${icon(path,'role-emblem')}</section>${playerProfile(id)}<div id="role-content" tabindex="-1">${manual ? manual.nav : ''}${content}</div></div>`;
 }
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
