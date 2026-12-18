@@ -35,6 +35,14 @@
 .clip-controls button,.clip-help button,.clip-unavailable button{background:var(--panel);border:1px solid var(--line);color:var(--ink);font:inherit;padding:8px 12px}
 .clip-unavailable button{display:block;margin-top:12px;color:var(--lime)}
 .clip-controls button:hover,.clip-help a,.clip-help button:hover{color:var(--lime)}
+.clip-volume{display:flex;gap:8px;align-items:center}
+.clip-volume button{display:grid;place-items:center;padding:8px}
+.clip-volume input{width:clamp(92px,10vw,150px);height:36px;margin:0;accent-color:var(--lime);cursor:pointer}
+.clip-volume span{width:4ch;text-align:right;font:600 .82rem var(--mono)}
+@media(max-width:680px){
+  .clip-volume{order:-1;width:100%}
+  .clip-volume input{flex:1}
+}
 .clip-help button{display:block;margin-top:10px}
 .clip-help summary{cursor:pointer;color:var(--muted);font-size:.9rem}
 .clip-switch{background:none;border:0;padding:12px 0;color:var(--muted);font:inherit;font-size:.9rem;text-align:left}

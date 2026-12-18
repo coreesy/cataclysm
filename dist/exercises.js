@@ -106,6 +106,15 @@ const exercisesPage = (() => {
     });
     return apiReady;
   }
+  const audioKey='cataclysm.clip.audio';
+  let volume=35,muted=false;
+  try{
+    const saved=JSON.parse(localStorage.getItem(audioKey));
+    if(Number.isInteger(saved?.volume)&&saved.volume>0&&saved.volume<=100){
+      volume=saved.volume;
+      muted=saved.muted===true;
+    }
+  }catch{}
   function setupMatch(root,m){
     let index=0,dispose=()=>{};
     let questions=m.questions;
@@ -126,6 +135,15 @@ const exercisesPage = (() => {
       root.innerHTML=heading()+`<div class="pro-round decision"><div>
         <div class="clip-screen"></div>
         <div class="clip-controls"><button class="clip-replay">↺ Rivedi la situazione</button>
+        <div class="clip-volume">
+          <button type="button" aria-label="Disattiva audio">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="sound-waves"/>
+            </svg>
+          </button>
+          <input type="range" min="0" max="100" aria-label="Volume della clip">
+          <span></span>
+        </div>
         <span role="status">Pausa automatica a ${time(q.stop)}</span></div>
         <details class="clip-help"><summary>Problemi con il video?</summary>
           <p>${link(['Apri la clip su YouTube',url(q.start)])} e fermala a ${time(q.stop)}.</p>
@@ -153,6 +171,30 @@ const exercisesPage = (() => {
       try{field.value=sessionStorage.getItem(key)||''}catch{}
       field.oninput=()=>{try{sessionStorage.setItem(key,field.value)}catch{}};
       let player,ready=false,manual=false,phase='watch',timer,disposed=false;
+      const audio=get('.clip-volume'),slider=audio.querySelector('input'),mute=audio.querySelector('button');
+      function syncVolume(save=false){
+        const level=muted?0:volume;
+        slider.value=level;
+        slider.setAttribute('aria-valuetext',level+'%');
+        audio.querySelector('span').textContent=level+'%';
+        mute.title=muted?'Riattiva audio':'Disattiva audio';
+        mute.setAttribute('aria-label',mute.title);
+        mute.querySelector('.sound-waves').setAttribute('d',muted?'M16 9l6 6m0-6-6 6':
+          level<50?'M16 9q3 3 0 6':'M16 9q3 3 0 6M19 6q6 6 0 12');
+        if(ready){
+          player.setVolume(volume);
+          if(muted)player.mute();
+          else player.unMute();
+        }
+        if(save)try{localStorage.setItem(audioKey,JSON.stringify({volume,muted}))}catch{}
+      }
+      slider.oninput=()=>{
+        muted=slider.valueAsNumber===0;
+        if(!muted)volume=slider.valueAsNumber;
+        syncVolume(true);
+      };
+      mute.onclick=()=>{muted=!muted;syncVolume(true)};
+      syncVolume();
       function fallback(){
         if(disposed)return;
         help.open=true;
@@ -168,6 +210,7 @@ const exercisesPage = (() => {
         player?.destroy?.();
         player=null;
         screen.classList.add('clip-unavailable');
+        audio.hidden=true;
         screen.textContent=message;
         if(location.protocol==='http:'||location.protocol==='https:'){
           const retry=document.createElement('button');
@@ -266,6 +309,7 @@ const exercisesPage = (() => {
             onReady:()=>{
               if(disposed)return;
               ready=true;clearTimeout(timeout);
+              syncVolume();
               timer=setInterval(()=>{
                 if(disposed||!screen.isConnected||!ready||manual)return;
                 const t=player.getCurrentTime();
