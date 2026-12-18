@@ -20,12 +20,16 @@ const teamCovers = {
 function bannerUrl([,file,extension='webp']) {
   return `champions/${file}-banner.${extension}`;
 }
+const displayNames = {
+  coach:'Hyko', top:'Anelli', jungler:'Kinshasa', mid:'Obbolo',
+  adc:'Scude', support:'Smesh', sub:'TLeaf'
+};
 function rosterPanel([id,name,tag,,path]) {
   const cover = teamCovers[id];
   const art = cover ? `<img src="${bannerUrl(cover)}" alt="">` : icon(path,'roster-placeholder');
   const {riotId,solo} = players[id] || {};
   const medal = solo ? `<span class="roster-rank" title="Solo/Duo"><img src="ranks/${solo[0]}.png" alt=""><span><span class="roster-queue">Solo/Duo · </span>${tierLabel(solo)}</span></span>` : '';
-  const link = riotId ? `<a class="roster-player" href="${opggUrl(riotId)}" target="_blank" rel="noopener">${esc(riotId.split('#')[0])} <span>OP.GG ↗</span></a>` : `<span class="roster-staff">${tag}</span>`;
+  const link = riotId ? `<a class="roster-player" href="${opggUrl(riotId)}" target="_blank" rel="noopener">${esc(displayNames[id])} <span>OP.GG ↗</span></a>` : `<span class="roster-staff">${esc(displayNames[id])}</span>`;
   return `<figure data-role="${id}" class="roster-panel">${art}${medal}<figcaption><a class="roster-badge" href="#${id}">${id==='sub'?tag:name}</a>${link}</figcaption></figure>`;
 }
 const teamRecordings = [
@@ -79,7 +83,7 @@ const players = {
 
 // Il sub condivide le statistiche del ruolo, ma non i resoconti del titolare.
 const subRole = roles.find(([id])=>id===players.sub.primaryRole);
-const roster = [...roles, ['sub',players.sub.riotId.split('#')[0],`Sub · ${subRole[1]}`,
+const roster = [...roles, ['sub',displayNames.sub,`Sub · ${subRole[1]}`,
   subRole[3],subRole[4]]];
 
 function winRate(wins, losses) {
@@ -111,7 +115,7 @@ function playerProfile(role) {
   const [[featured,games,rate,art=`champions/${featured}-feature.webp`], ...others] = champions;
   const pool = others.map(([name,played,percent]) => `<li><b>${name}</b><small>${played} partite · ${percent}% vittorie</small></li>`).join('');
   return `<section class="player-profile" id="player-profile" aria-labelledby="player-name" tabindex="-1" hidden>
-    <div class="player-heading"><div><span class="meta">Cataclysm / EUW</span><h2 id="player-name">${nickname}<small>#${tag}</small></h2></div>
+    <div class="player-heading"><div><span class="meta">Cataclysm / EUW</span><h2 id="player-name">${esc(displayNames[role])}</h2></div>
     <a class="profile-link" href="${opggUrl(riotId)}" target="_blank" rel="noopener">Profilo OP.GG ↗</a></div>
     <div class="player-stats"><article class="featured-pick">
     <img class="pick-art" src="${art}" loading="lazy" alt="">
