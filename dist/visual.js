@@ -57,6 +57,8 @@ function decorateGameMentions(root) {
       node.previousSibling?.matches?.('img.portrait');
     const matches = [...node.data.matchAll(inDraft?draftPattern:mentionPattern)].filter(match=>{
       const category = termType(match[0]);
+      // In «Vi manca» e «Vi mancano», Vi è un pronome.
+      if (match[0]==='Vi' && /^\s+manca(?:no)?\b/i.test(node.data.slice(match.index+2))) return false;
       if (category === 'champion') return !hasPortrait;
       return category || isAbilityKey(match[0],node.data,match.index);
     });

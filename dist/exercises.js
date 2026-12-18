@@ -39,6 +39,108 @@ const exercisesPage = (() => {
   }
   const replay=m=>`<a href="https://www.youtube.com/watch?v=${m.video}" target="_blank" rel="noopener">Rivedi la partita ↗</a>`;
   const matches={
+    'mondiali-2025-gara-4':{
+      event:'Mondiali 2025 · Finale · Gara 4',teams:'T1 vs KT Rolster',patch:'15.20',video:'w12vkQRx-cc',sides:{T1:'blue',KT:'red'},
+      summary:'Quiz di draft sugli ultimi due pick dei T1 e due clip sull’anima del drago e sull’assedio in mid.',
+      result:'I T1 vincono gara 4 e pareggiano la serie sul 2–2.',
+      sources:[
+        ['Sheep Esports · Valutazioni della redazione','https://www.sheepesports.com/articles/lol-worlds-2025-kt-vs-t1-ratings/en'],
+        ['Games of Legends · Gara 4','https://gol.gg/game/stats/72983/page-game/'],
+        ['Lee Kyung-tak · ChosunBiz','https://biz.chosun.com/en/en-it/2025/11/09/DDSGZVZ37JCAPDNEH3M64F5K2I/'],
+        ['LoL Ninja · Review di Faker, gara 4','https://lolninja.net/2025/11/23/48355/'],
+        ['Faker · Diretta originale su SOOP','https://vod.sooplive.co.kr/player/177961927']
+      ],
+      questions:[
+        {team:'T1',role:'Draft',phase:'Gli ultimi due pick',start:281,stop:300,end:356,
+          draft:{T1:['Kalista','Nocturne','Renata'],KT:['Trundle','Caitlyn','Cassiopeia','TahmKench']},
+          perspective:'Siete al tavolo della draft dei T1. I KT hanno l’ultima scelta.',
+          prompt:'Vi mancano top e mid. Quale coppia scegliete tra i campioni ancora disponibili? Spiegate come giocate contro Cassiopeia e chi può tenere lontani gli avversari da Kalista.',
+          why:'I T1 completano la composizione con Anivia in mid e Gragas in top. La redazione di Sheep Esports identifica Anivia come risposta a Cassiopeia e sottolinea il controllo dello spazio che ha dato ai T1 negli scontri.',
+          review:{
+            title:'Come si tiene Cassiopeia fuori dal combattimento?',sources:[0,1,2],
+            read:'Guardate i due lati dello scontro. Nocturne può raggiungere Caitlyn, ma Kalista deve poter colpire chi le si avvicina. Per contribuire allo stesso ingaggio, Cassiopeia deve trovare un percorso che la porti a distanza utile.',
+            trade:'Il muro di Anivia può separare chi è già entrato dai compagni che lo seguono. Gragas può respingere chi arriva su Kalista. La direzione conta per entrambi. Un avversario spinto oltre il muro può anche finire fuori dalla portata dei T1.',
+            alternative:'I KT hanno ancora il quinto pick. Prima di confermare la coppia, provate a disegnare due ingressi diversi nel fiume. Un solo muro ne chiude uno. Alla vostra top resta il compito di gestire il secondo.',
+            decisionTitle:'La prova per la vostra coppia',
+            check:'Con i vostri due pick, chi limita Cassiopeia e chi resta a proteggere Kalista quando Nocturne parte? Indicate una posizione per ciascuno.'
+          }},
+        {team:'T1',role:'Squadra',phase:'La contesa per l’anima',start:1793,stop:1808,end:1844,
+          perspective:'Decidete per i T1 blu. Vi manca un drago per l’anima.',
+          prompt:'Nocturne è nella fossa, i KT arrivano dal fiume. Chi resta con lui sul drago e chi tiene il passaggio verso la mid? Dove volete che si trovi Kalista?',
+          followUps:[{stop:1828,prompt:'Tahm Kench è fuori. Trundle è ancora vicino al drago e Cassiopeia arriva dall’alto. Continuate a colpire il drago o vi girate? Dividete i compiti fra Nocturne, Kalista e Anivia.'}],
+          why:'I T1 dividono i compiti. Nocturne rimane in posizione per assicurarsi l’anima dell’Oceano. Anivia limita l’accesso dal fiume e Kalista continua a colpire durante lo scontro.',
+          review:{
+            title:'Chi può lasciare il drago per tenere il fiume?',sources:[4,3,2,1],
+            read:'Alla prima pausa seguite la distanza fra Nocturne e Trundle. Alla seconda guardate la parete di ghiaccio. Anivia può rallentare l’arrivo dei rinforzi mentre i compagni nella fossa continuano a fare danno.',
+            trade:'Mandare tutti su Trundle allontana Nocturne dal drago. Restare tutti nella fossa lascia invece a Cassiopeia un gruppo compatto da colpire. La separazione fra fossa e fiume permette ai T1 di minacciare entrambi gli obiettivi.',
+            alternative:'Nella review Faker spiega che, con quelle composizioni, l’anima dell’Oceano e oltre 4.000 oro di vantaggio, considerava la partita già nelle mani dei T1. Quel margine arriva dopo lo scontro. Alla prima pausa il vantaggio è molto più piccolo.',
+            decisionTitle:'Quanto vale l’anima',
+            check:'Nelle vostre due chiamate chi tiene d’occhio Trundle? Quale segnale autorizza Kalista a cambiare bersaglio senza lasciare solo Nocturne?'
+          }},
+        {team:'T1',role:'Squadra',phase:'L’assedio in corsia centrale',start:2164,stop:2179,end:2221,
+          perspective:'Decidete per i T1 blu, in attacco con il Barone.',
+          prompt:'L’ondata avanza in mid e Gragas è sul fianco. Da dove volete entrare? Indicate il passaggio da chiudere e il compagno che deve restare a portata di Kalista.',
+          followUps:[{stop:2189,prompt:'Cassiopeia ha appena colpito tre compagni con la suprema. Chiamate la ritirata o continuate? Chi può ancora intervenire e quali avversari possono raggiungervi subito?'}],
+          why:'I T1 restano nello scontro. Nella review Faker racconta di aver rassicurato i compagni anche dopo la suprema di Cassiopeia su tre giocatori. Il vantaggio accumulato gli dava fiducia nella possibilità di reggere il primo impatto.',
+          review:{
+            title:'Tre giocatori bloccati, ma chi può raggiungerli?',sources:[4,3,2,1],
+            read:'Alla prima pausa confrontate il percorso di Gragas con quello dell’ondata. Alla seconda cercate Caitlyn sul lato destro. Il controllo di Cassiopeia dura pochi istanti e i KT hanno bisogno di danni immediati per sfruttarlo.',
+            trade:'Il muro di Anivia restringe la via di rientro dei KT verso la base, un dettaglio evidenziato da Lee Kyung-tak su ChosunBiz. Restare vicini espone i T1 alla suprema di Cassiopeia, ma permette anche a Renata Glasc di coprire più compagni nello stesso corridoio.',
+            alternative:'Faker distingue questa posizione da una partita in parità. Al momento della seconda pausa i T1 hanno circa 12.000 oro di vantaggio. Per valutare la chiamata, confrontate la salute dei tre bersagli con la distanza che Caitlyn deve ancora percorrere per colpirli.',
+            decisionTitle:'Il margine dei T1',
+            check:'Quale informazione avete comunicato per prima dopo la suprema? Chi poteva vedere la posizione di Caitlyn mentre i compagni erano bloccati?'
+          }}
+      ]
+    },
+    'mondiali-2025':{
+      event:'Mondiali 2025 · Finale · Gara 5',teams:'KT Rolster vs T1',patch:'15.20',video:'bRcCMofbczU',sides:{KT:'blue',T1:'red'},
+      summary:'La torre in mid, lo scontro per Atakhan e la scelta di Galio al drago.',
+      result:'T1 vince la finale per 3–2.',
+      sources:[
+        ['LoL Ninja · Review di Faker, gara 5','https://lolninja.net/2025/11/23/48355/'],
+        ['Games of Legends · Cronologia di gara 5','https://gol.gg/game/stats/72984/page-timeline/'],
+        ['esports.gg · Cronaca della finale','https://esports.gg/news/league-of-legends/kt-t1-worlds-2025-grand-final/'],
+        ['Faker · Diretta originale su SOOP','https://vod.sooplive.co.kr/player/177961927']
+      ],
+      questions:[
+        {team:'T1',role:'Top',phase:'Un altro colpo alla torre?',start:1639,stop:1655,end:1669,
+          perspective:'Sei Camille, la top dei T1.',
+          prompt:'Yorick difende la torre in mid. Guardati intorno prima di colpirla ancora. Resti per finirla o esci subito? Quale parete vuoi raggiungere e chi può chiuderti il passaggio?',
+          why:'Camille resta per abbattere la torre. Nella review Faker spiega che voleva preparare la <span data-game-term="ability" title="Abilità di Camille">Q</span> mentre usava la <span data-game-term="ability" title="Abilità di Camille">E</span> per uscire. Il piano era già quello di allontanarsi durante l’ultimo colpo.',
+          review:{
+            title:'Il muro di Yorick cambia il costo dell’ultimo colpo',sources:[3,0,1],
+            read:'A 27:35 guarda dove si trova Yorick rispetto a Camille e alla parete a sinistra della torre. A 27:40 il recinto è comparso e la torre è ancora in piedi. È qui che il muro di Yorick interrompe la fuga descritta da Faker.',
+            trade:'I T1 ottengono la torre, ma la via d’uscita si chiude prima che cada. Camille rimane a portata di Smolder, che la elimina. Il tempo perso nel recinto pesa perché Smolder è già vicino.',
+            decisionTitle:'Come valutare la chiamata',
+            alternative:'Faker considera comprensibile il tentativo di Camille. Per valutare la vostra chiamata, tornate a 27:35. Dire «ho la <span data-game-term="ability" title="Abilità di Camille">E</span>» spiega come volete uscire. Indicare dove Yorick può bloccarvi chiarisce anche il rischio che state accettando per prendere la torre.',
+            check:'Alla pausa avevate già individuato il punto in cui Yorick poteva chiudere il passaggio? Quale informazione vi ha fatto decidere di restare o di uscire?'
+          }},
+        {team:'T1',role:'Squadra',phase:'La contesa di Atakhan',start:1701,stop:1718,end:1751,
+          perspective:'Decidete per i T1, sul lato della bot lane.',
+          prompt:'Atakhan sta perdendo salute. Nautilus si avvicina dalla corsia e Camille è sul fianco. Chi continua a colpire l’obiettivo? A chi affidate l’ingresso dalla corsia?',
+          followUps:[{stop:1727,prompt:'Avete preso Atakhan. Guardate Nautilus, poi cercate Sejuani nel fiume. Uscite verso la vostra torre o vi girate sui KT? Quale bersaglio possono raggiungere subito più compagni?'}],
+          why:'I T1 lasciano Camille sul fianco e mantengono i danni di Miss Fortune su Atakhan. Appena Pantheon prende l’obiettivo, si girano su Nautilus, il bersaglio che più compagni possono colpire insieme.',
+          review:{
+            title:'Il bersaglio cambia appena cade Atakhan',sources:[3,0,1,2],
+            read:'Alla prima pausa guarda chi può entrare dalla corsia e quanto dista Sejuani dalla fossa. Alla seconda riparti dalla posizione di Miss Fortune. Nautilus è già a contatto con i T1, mentre per arrivare a Sejuani bisogna avanzare nel fiume.',
+            trade:'Staccare Miss Fortune da Atakhan per colpire Nautilus dà a Sejuani più tempo per arrivare a portata di Punizione. Preso l’obiettivo, quel rischio sparisce. I T1 possono concentrare i danni su Nautilus senza dividersi. Nella review Faker considera il vantaggio ottenuto con Atakhan e le cinque eliminazioni sufficiente per chiudere la partita.',
+            alternative:'Se Nautilus può raggiungere Miss Fortune prima che Pantheon finisca Atakhan, serve qualcuno fra i due. Se alla seconda pausa Miss Fortune deve ancora arretrare, inseguire Sejuani allunga la distanza fra chi entra e chi può seguirlo con i danni.',
+            check:'Se alla seconda pausa Miss Fortune fosse ancora dal lato della corsia, vi girereste comunque su Nautilus? Chi decide quando interrompere l’inseguimento?'
+          }},
+        {team:'T1',role:'Mid',phase:'Quando deve entrare Galio?',start:2076,stop:2093,end:2119,
+          perspective:'Sei Galio, il mid dei T1.',
+          prompt:'I KT sono raccolti davanti al drago. Camille è sotto la fossa e Miss Fortune arriva dal lato opposto. Dove ti posizioni per poter aiutare entrambe? Su chi pensi di usare la suprema?',
+          followUps:[{stop:2102,prompt:'Camille è entrata fra i KT. Usi subito la suprema su di lei o aspetti? Guarda dove si trova Miss Fortune. Come si muoverebbero i KT vedendo la zona di atterraggio?'}],
+          why:'Galio resta vicino a Miss Fortune e tiene la suprema. Faker spiega che si aspettava che Camille reggesse i primi colpi e che la zona di atterraggio avrebbe fatto arretrare i KT.',
+          review:{
+            title:'Aspettare con Galio lascia a Miss Fortune un angolo di tiro',sources:[3,0,1],
+            read:'Alla prima pausa segui il passaggio tra la fossa e la corsia centrale. Alla seconda guarda la posizione di Ziggs e Nautilus rispetto a Camille. Entrambi sono nel cono che Miss Fortune può coprire con <span data-game-term="ability" title="Abilità di Miss Fortune">Tempesta di proiettili</span>.',
+            trade:'Entrare subito offre protezione a Camille, ma avvisa i KT e dà loro il tempo di allargarsi. Aspettando, Galio lascia che gli avversari si stringano su Camille. Miss Fortune può colpirne diversi insieme, al prezzo di lasciare Camille esposta ai primi danni.',
+            alternative:'Se Miss Fortune è ancora lontana o deve spostarsi per evitare un ingaggio, trattenere la suprema perde valore. In quel caso Galio può entrare prima per dare a Camille il tempo di uscire.',
+            check:'Indicate sul fermo immagine due avversari che potrebbero uscire dal cono di tiro vedendo arrivare Galio. Quale segnale vi farebbe comunque usare subito la suprema?'
+          }}
+      ]
+    },
     'mondiali-2024':{
       event:'Mondiali 2024 · Finale · Gara 5',teams:'T1 vs BLG',patch:'14.18',video:'iARmbtE5-Fw',sides:{BLG:'blue',T1:'red'},
       get summary(){return `Il combattimento in corsia centrale e i rinforzi per ${face('Gragas')}.`},
@@ -199,7 +301,7 @@ const exercisesPage = (() => {
         ['La scelta dei pro',q.why],
         ['Cosa osservare',r.read],
         ['Vantaggi e rischi',r.trade],
-        ['Quando cambiare piano',r.alternative]
+        [r.decisionTitle||'Quando cambiare piano',r.alternative]
       ];
       return `<article class="play-analysis">
         <div class="review-context">
@@ -218,6 +320,9 @@ const exercisesPage = (() => {
           </li>`).join('')}
         </ol>
         <div class="team-question"><h4>Da discutere insieme</h4><p>${q.label?'':`<strong class="clip-perspective">${q.perspective}</strong>`} ${r.check}</p></div>
+        ${r.sources?`<div class="match-sources review-sources"><b>Fonti · Patch ${m.patch}</b>
+          ${link(['Replay della giocata','https://www.youtube.com/watch?v='+m.video+'&t='+q.start+'s'])}
+          ${r.sources.map(i=>link(m.sources[i])).join('')}</div>`:''}
       </article>`;
     }
     function finish(){
@@ -265,13 +370,14 @@ const exercisesPage = (() => {
         ${teamLabel(q)}
         <h2>${q.phase}</h2>
         <strong class="clip-perspective">${q.perspective}</strong>
-        <p class="clip-intro">${q.label?'Tre pause, una sola analisi finale. Iniziate con i BLG blu. Dalla seconda pausa decidete per i T1 rossi.':multiple?'Due pause, una sola analisi finale. Alla seconda pausa potrete rivedere la prima chiamata.':'Avvia la clip. Alla pausa, confrontatevi sulla prossima mossa.'}</p>
+        <p class="clip-intro">${q.draft?'Alla pausa scegliete due campioni. Nel video trovate anche i ban e i campioni esclusi dalle gare precedenti.':q.label?'Tre pause, una sola analisi finale. Iniziate con i BLG blu. Dalla seconda pausa decidete per i T1 rossi.':multiple?'Due pause, una sola analisi finale. Alla seconda pausa potrete rivedere la prima chiamata.':'Avvia la clip. Alla pausa, confrontatevi sulla prossima mossa.'}</p>
         <div class="clip-call" hidden>
+          ${q.draft?Object.entries(q.draft).map(([team,picks])=>`<div class="pro-picks">${teamLabel({team,role:'Squadra'})}<div>${picks.map(face).join(' ')}</div></div>`).join(''):''}
           <div class="meta pause-count" hidden></div>
           <div class="previous-call" hidden></div>
           <p class="clip-prompt"></p>
           <label>La vostra chiamata <span>· facoltativa</span>
-          <textarea rows="3" placeholder="Cosa fate e perché?"></textarea></label>
+          <textarea rows="3" placeholder="${q.draft?'Top, mid e motivo delle scelte':'Cosa fate e perché?'}"></textarea></label>
           <button class="btn show-play">Guarda i pro →</button>
         </div></aside>
         <div class="clip-outcome" hidden tabindex="-1" aria-label="Analisi della giocata">
@@ -415,7 +521,7 @@ const exercisesPage = (() => {
         status.textContent='In pausa · '+time(decisionTime());
         get('.clip-intro').hidden=true;
         call.hidden=false;
-        show.textContent=nextStage()?'Vai alla pausa '+(stageIndex()+2)+' →':'Guarda i pro →';show.hidden=false;
+        show.textContent=nextStage()?'Vai alla pausa '+(stageIndex()+2)+' →':q.draft?'Scopri i pick dei T1 →':'Guarda i pro →';show.hidden=false;
         help.open=false;
         help.querySelector('p').textContent='Riprendi da '+time(decisionTime())+' e fermati a '+time(nextTime())+'.';
         help.querySelector('button').textContent='Guarda la giocata su YouTube ↗';
@@ -542,7 +648,7 @@ const exercisesPage = (() => {
               if(e.data===3&&!manual)timeout=setTimeout(fallback,10000);
               if(e.data!==1)return;
               if(manual)e.target.pauseVideo();
-              else if(multiple&&phase==='call'&&Math.abs(e.target.getCurrentTime()-decisionTime())<1){
+              else if(phase==='call'&&Math.abs(e.target.getCurrentTime()-decisionTime())<1){
                 resumeDecision();
               }
             },

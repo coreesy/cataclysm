@@ -12,6 +12,8 @@
 .sim-options b{margin-top:auto;color:var(--lime)}
 .pro-list article,.pro-round aside{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lime)}
 .pro-list article{display:flex;flex-direction:column}
+.pro-picks{padding:10px 0;border-top:1px solid var(--line)}
+.pro-picks>div{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:.92rem}
 .pro-start{display:block;flex:1;padding:clamp(18px,2vw,30px)}
 .pro-start:hover{background:#c1f8780a}
 .pro-start h3,.pro-round h3{font:400 2.4rem/1.12 var(--display);letter-spacing:.035em;margin:10px 0}
@@ -113,6 +115,9 @@
 .match-summary summary{cursor:pointer;background:var(--panel);padding:14px 18px;font-weight:650}
 .match-summary .play-analysis{padding:clamp(14px,2vw,30px)}
 .match-sources{display:flex;gap:6px 20px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
+.review-sources{margin-top:18px}
+.review-sources a{text-decoration:underline;text-underline-offset:3px}
+.review-sources a:hover{color:var(--lime)}
 @media(max-width:900px){
   .play-reading li,.team-question{grid-template-columns:1fr;gap:8px;padding-block:16px}
   .review-context span:last-child{margin-left:0}
