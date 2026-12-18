@@ -9,7 +9,7 @@ body{background-color:var(--bg);background-image:radial-gradient(circle,#ffffff0
 .brand,footer b,.hero h1,.detail h1,.section-title h2,.card h3,.tier-heading,.protocol h3,.metric strong,.champ-head h3{
   font-family:var(--display);font-weight:400;font-style:normal;letter-spacing:.025em
 }
-.label,.meta,.league,.tier-mark,.tier-tag,.manual-card .rates,.lookup,#stat-count,.topic-nav a,nav a{font-family:var(--mono)}
+.label,.meta,.tier-mark,.tier-tag,.manual-card .rates,.lookup,#stat-count,.topic-nav a,nav a{font-family:var(--mono)}
 .brand{font-size:2.05rem;gap:.45rem}
 header,.bar{background:var(--carbon)}
 header{border-bottom:3px solid var(--lime)}
@@ -45,7 +45,22 @@ nav a[aria-current]{color:var(--carbon);background:var(--lime);border:0;clip-pat
 .table-scroll table{font-variant-numeric:tabular-nums}.table-scroll :is(td:not(:last-child),thead th){font-family:var(--mono);font-size:.9rem}
 .metric strong{font-size:3rem}.tier-heading{font-size:1.9rem;line-height:1.15}
 footer b{font-size:1.4rem}footer{border-top:2px solid var(--line)}
-@media(max-width:950px){.bar{gap:10px}.league{display:none}}
+.bar .exercises-link {
+  margin:0 0 0 auto;min-height:44px;padding:8px 16px;
+  font:600 .9rem var(--mono);letter-spacing:.03em;
+  color:var(--lime);background:transparent;border:2px solid currentColor
+}
+.bar .exercises-link:is(:hover,:focus-visible,[aria-current]) {
+  color:var(--carbon);background:var(--lime);border-color:var(--lime)
+}
+@media(max-width:1024px){
+  .bar{flex-wrap:wrap;gap:4px;padding-block:8px}
+  .bar nav{order:1;width:100%}
+}
+@media(max-width:360px){
+  .brand{font-size:1.75rem}
+  .bar .exercises-link{padding-inline:10px}
+}
 @media(max-width:800px){.bar{gap:5px}nav{gap:3px 8px}nav a{padding:8px 5px}}
 @media(max-width:650px){
   .detail h1{font-size:clamp(4.2rem,18vw,7.3rem)}
@@ -53,7 +68,18 @@ footer b{font-size:1.4rem}footer{border-top:2px solid var(--line)}
 }
 /* Titolo e coach nella prima colonna, sei giocatori nelle altre tre. */
 .roster,.role-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch}
-.roster {min-height:calc(100dvh - var(--header-height,74px));grid-auto-rows:minmax(14rem,1fr);gap:4px}
+main:has(> .roster) {
+  --section-space:clamp(52px,6vw,104px);
+  max-width:1800px;margin-inline:auto;padding-block:var(--gutter) var(--section-space)
+}
+.roster {
+  margin-inline:var(--gutter);gap:clamp(8px,1.15vw,20px);
+  min-height:calc(100dvh - var(--header-height,74px) - 2 * var(--gutter));
+  grid-auto-rows:minmax(14rem,1fr);background:transparent;border:0
+}
+.roster .hero-copy {container-type:inline-size;gap:clamp(6px,.8vw,14px)}
+.roster h1 {font-size:min(23cqi,8rem);margin:0}
+.roster .label {max-width:100%}
 .role-grid {margin-top:var(--section-space)}
 .role-grid .section-title {margin:0}
 .role-grid .card-head {gap:6px;text-align:right}
@@ -69,7 +95,7 @@ footer b{font-size:1.4rem}footer{border-top:2px solid var(--line)}
 .roster-panel[data-role="jungler"] {--focus:74% 38%}
 .hero .roster-panel > img {position:absolute;inset:0;height:100%;width:100%;max-height:none;object-fit:cover;object-position:var(--focus,center);z-index:-2}
 .roster-panel:after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#08090af7,#08090a99 20%,transparent 62%)}
-.roster-panel figcaption {padding:clamp(8px,1.1vw,22px);color:#fff;display:grid;gap:4px;min-width:0;width:100%}
+.roster-panel figcaption {padding:clamp(12px,1.45vw,28px);color:#fff;display:grid;gap:8px;min-width:0;width:100%}
 .roster-badge {font:400 1.55rem/1 var(--display);letter-spacing:.05em;width:fit-content;padding:2px 7px;background:var(--badge-bg,var(--role-accent));color:var(--badge-text,#111315)}
 .roster-badge::after {content:"";position:absolute;inset:0}
 .roster-badge:focus-visible::after {outline:3px solid #fff;outline-offset:-4px}
@@ -91,18 +117,18 @@ footer b{font-size:1.4rem}footer{border-top:2px solid var(--line)}
 @media(max-width:850px){
  .roster,.role-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
  .roster {grid-auto-rows:minmax(10rem,1fr)}
- .hero h1 {font-size:10.5vw}
+ .roster h1 {font-size:23cqi}
  .hero-copy {padding:clamp(10px,3vw,24px)}
 }
 @media(max-width:600px){
  .role-grid {grid-template-columns:1fr;grid-template-rows:auto}
  .hero .label {font-size:clamp(.56rem,2.5vw,.72rem);letter-spacing:.03em;padding-inline:5px}
- .hero h1 {font-size:10.2vw}
+ .roster .hero-copy {padding:10px}
  .hero p {font-size:clamp(.76rem,3.25vw,.95rem);line-height:1.35}
- .roster-panel figcaption {padding:6px 8px;gap:2px}
+ .roster-panel figcaption {padding:10px 8px;gap:4px}
  .roster-badge{font-size:1.3rem}
 }
-@media(max-width:480px),(min-width:851px) and (max-width:940px){
+@media(max-width:520px),(min-width:851px) and (max-width:1050px){
  .roster-player,.roster-staff {flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;min-height:44px;font-size:.92rem}
 }
 /* Reading surfaces share one neutral palette across all six roles. */
@@ -214,13 +240,14 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
 @media(max-width:640px){
   .replays .section-title {align-items:flex-start;flex-direction:column;gap:2px}
 }
-.replay-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.replay-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--card-gap)}
+@media(max-width:980px){.replay-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .replay-card {background:var(--panel);border:1px solid var(--line);min-width:0}
 .replay-thumb {position:relative;display:block;aspect-ratio:16/9;background:#181a1e;overflow:hidden}
 .replay-thumb img {display:block;width:100%;height:100%;object-fit:cover}
 .replay-thumb span {position:absolute;bottom:8px;left:8px;background:#121317eb;color:white;padding:4px 9px}
-.replay-info {padding:16px}.replay-info h3 {margin:6px 0 12px;font-size:1.16rem}
-.replay-games {display:flex;gap:6px;flex-wrap:wrap}
+.replay-info {padding:clamp(18px,1.6vw,28px)}.replay-info h3 {margin:8px 0 18px;font-size:1.2rem}
+.replay-games {display:flex;gap:10px;flex-wrap:wrap}
 .replay-games a {display:inline-flex;align-items:center;min-height:42px;padding:4px 10px;border:1px solid var(--line);color:var(--ink)}
 .replay-games a:hover,.replay-games a:focus-visible {border-color:var(--lime);color:var(--lime)}
 
@@ -756,8 +783,10 @@ main>.section-title,.workspace .section-title {margin-block:var(--section-space)
   .bar nav {display:grid;grid-template-columns:repeat(4,1fr)}
   .bar nav a {text-align:center;padding-inline:3px}
 }
-@media (max-width:480px) {
+@media (max-width:650px) {
   .replay-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px) {
   .detail .role-banner {padding-inline:var(--gutter)}
   .role-banner > div {padding-right:0}
   .protocol-menu a {min-width:0;flex-wrap:wrap}

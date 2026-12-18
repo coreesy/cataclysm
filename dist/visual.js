@@ -1,11 +1,12 @@
 const portraitIds = {"Kog'Maw":"KogMaw","Kai'Sa":"Kaisa","Miss Fortune":"MissFortune",
   "Kha'Zix":"Khazix","K'Sante":"KSante","Lee Sin":"LeeSin","Wukong":"MonkeyKing",
   "Renata Glasc":"Renata","Masked Shaco":"Shaco","Vel'Koz":"Velkoz","Bel'Veth":"Belveth"};
-const pngPortraits = new Set('Alistar Belveth Braum Briar Camille Garen Hwei Janna Karthus Kayn Khazix KSante LeeSin Leona Malphite MonkeyKing Nautilus Nocturne Qiyana Rell Renata Renekton Riven Sejuani Seraphine Shaco Swain Sylas Velkoz Vi Viego Yuumi Zed'.split(' '));
+const pngPortraits = new Set('Akali Alistar Belveth Braum Briar Camille Garen Hwei Janna Karthus Kayn Khazix KSante LeeSin Leona Malphite MonkeyKing Nautilus Nocturne Qiyana Rell Renata Renekton Riven Sejuani Seraphine Shaco Swain Sylas Velkoz Vi Viego Yuumi Zed'.split(' '));
 const championNames = [
   ...Object.keys(portraitIds), ...pngPortraits,
   ...manualData.apStats.map(([name])=>name), ...manualData.stats.map(([name])=>name), ...manualData.pool.map(([name])=>name)
 ];
+const extraDraftNames = new Map(Object.entries(draftNames).map(([id,name])=>[name,id]));
 const categoryLabels = {ability:'Abilità',item:'Oggetto',summoner:'Incantesimo dell’evocatore',rune:'Runa'};
 const aliases = {
   ability:['passiva','quarto colpo','Che emozione!','Catena della Corruzione','Lacerazione','Colpo del Falco','Tempesta di Proiettili','Sbarramento Bio-Arcano','Fuocherello Accogliente','Soffio Vitale','Polimorfia','Crescita Selvagga','Pix','Plasma','Passaggio Oscuro','Lanterna','Grab','Mantra','Fiamma Interiore','Ispirazione'],
@@ -29,6 +30,7 @@ function escapeTerm(term) {
 }
 const alternatives = [...categories.keys()].sort((a,b)=>b.length-a.length).map(escapeTerm);
 const mentionPattern = new RegExp("(?<![\\p{L}\\p{N}_])(?:"+alternatives.join('|')+"|[QWER])(?![\\p{L}\\p{N}_])",'gu');
+const draftPattern = new RegExp(mentionPattern.source.replace('(?:','(?:'+Object.values(draftNames).sort((a,b)=>b.length-a.length).map(escapeTerm).join('|')+'|'),'gu');
 function isAbilityKey(key,text,index) {
   const before=text.slice(0,index);
   if (key==='Q' && /solo\s+$/i.test(before)) return false;
@@ -39,11 +41,13 @@ function isAbilityKey(key,text,index) {
     championNames.some(name=>before.endsWith(name+' '));
 }
 function portrait(name) {
-  const id = portraitIds[name.replaceAll('’',"'")] || name;
-  return `<img class="portrait" src="champions/${id}.${pngPortraits.has(id) ? 'png' : 'webp'}" width="48" height="48" alt="">`;
+  const id = extraDraftNames.get(normalizeTerm(name)) || portraitIds[name.replaceAll('’',"'")] || name;
+  return `<img class="portrait" src="champions/${id}.${(pngPortraits.has(id) || (Object.hasOwn(draftNames,id) && !draftWebp.has(id))) ? 'png' : 'webp'}" width="48" height="48" alt="">`;
 }
 
 function decorateGameMentions(root) {
+  const inDraft = root.matches('.sim-feedback') || !!root.closest('.pro-round') || !!root.querySelector('.pro-round');
+  const termType = name=>inDraft && extraDraftNames.has(normalizeTerm(name))?'champion':categories.get(normalizeTerm(name));
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const mentions = [];
   while (walker.nextNode()) {
@@ -51,8 +55,8 @@ function decorateGameMentions(root) {
     if (node.parentElement.closest('script,style,textarea,svg,.champ-mention,[data-game-term],#player-name,.roster-player')) continue;
     const hasPortrait = node.parentElement.closest('.champ-head,.champ-tags,.solo-choices label,.pick-identity,.pick-comparison h5') ||
       node.previousSibling?.matches?.('img.portrait');
-    const matches = [...node.data.matchAll(mentionPattern)].filter(match=>{
-      const category = categories.get(normalizeTerm(match[0]));
+    const matches = [...node.data.matchAll(inDraft?draftPattern:mentionPattern)].filter(match=>{
+      const category = termType(match[0]);
       if (category === 'champion') return !hasPortrait;
       return category || isAbilityKey(match[0],node.data,match.index);
     });
@@ -64,7 +68,7 @@ function decorateGameMentions(root) {
     for (const {0:name,index} of matches) {
       fragment.append(node.data.slice(offset,index));
       const label = document.createElement('span');
-      const category = categories.get(normalizeTerm(name)) || 'ability';
+      const category = termType(name) || 'ability';
       if (category === 'champion') {
         label.className = 'champ-mention';
         label.innerHTML = portrait(name);

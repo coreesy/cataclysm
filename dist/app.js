@@ -29,6 +29,7 @@ function rosterPanel([id,name,tag,,path]) {
   return `<figure data-role="${id}" class="roster-panel">${art}${medal}<figcaption><a class="roster-badge" href="#${id}">${id==='sub'?tag:name}</a>${link}</figcaption></figure>`;
 }
 const teamRecordings = [
+  ['Finale Upper Bracket · RYNeSports','CATACLYSM vs Niu',[['Game 1','iyfe2iRx6T0'],['Game 2','Z4wdoXZQoRA'],['Game 3','8_Nm92ZM8YA']]],
   ['Semifinale · RYNeSports','CATACLYSM vs BBR',[['Game 1','ggad5QK_OxE'],['Game 2','wxdpP9ONpbY']]],
   ['Torneo · RYNeSports','CATACLYSM vs Obsydian',[['Game 1','NfvgrMoskQM'],['Game 2','n1EVrk6fvhU']]],
   ['Torneo · RYNeSports','CATACLYSM vs Elysium',[['Game 1','RyX0v0ujzyk'],['Game 2','MExv2fzIuo0']]],
@@ -59,21 +60,21 @@ function home(){
 }
 // OP.GG. Rango: tier, divisione, LP, vittorie, sconfitte.
 // Classificate S2026: nome, partite, percentuale di vittorie, eventuale immagine alternativa.
-const profilesVerified = '14 dicembre 2026';
+const profilesVerified = '18 dicembre 2026';
 const players = {
-  top: {riotId:'CTL Anelli#mp3', solo:['platinum','III',1,410,411], flex:['emerald','IV',45,42,45],
-    champions:[['Garen',85,55],['Riven',76,54],['K’Sante',61,48]]},
-  jungler: {riotId:'kinshasa#55555', solo:['emerald','IV',22,365,354], flex:['platinum','I',28,109,99],
-    champions:[['Viego',80,59],['Wukong',47,51],['Lee Sin',45,38]]},
-  mid: {riotId:'ObboloRevenge#666', solo:['gold','III',42,568,575], flex:['platinum','II',68,159,147],
-    champions:[['Briar',135,60],['Qiyana',105,52],['Sylas',60,55]]},
-  adc: {riotId:'GiuseppeCruciani#ZANZ', solo:['platinum','I',85,614,605], flex:['platinum','II',39,45,44],
-    champions:[['Jinx',223,57],['Kai’Sa',98,51],['Caitlyn',93,49]]},
-  support: {riotId:'Smesh#YOLO', solo:['emerald','III',72,291,288], flex:['emerald','II',27,42,38],
-    champions:[['Thresh',147,52],['Blitzcrank',68,51],['Milio',63,57]]},
+  top: {riotId:'CTL Anelli#mp3', solo:['platinum','IV',91,417,419], flex:['emerald','IV',80,44,45],
+    champions:[['Garen',89,56],['Riven',76,54],['K’Sante',64,48]]},
+  jungler: {riotId:'kinshasa#55555', solo:['emerald','IV',0,367,358], flex:['platinum','I',82,113,100],
+    champions:[['Viego',82,57],['Wukong',47,51],['Akali',45,58]]},
+  mid: {riotId:'ObboloRevenge#666', solo:['gold','III',93,580,586], flex:['platinum','II',68,159,147],
+    champions:[['Briar',136,60],['Qiyana',105,52],['Sylas',61,54]]},
+  adc: {riotId:'GiuseppeCruciani#ZANZ', solo:['emerald','IV',1,617,607], flex:['platinum','II',39,45,44],
+    champions:[['Jinx',224,58],['Kai’Sa',98,51],['Caitlyn',94,49]]},
+  support: {riotId:'Smesh#YOLO', solo:['emerald','III',64,295,292], flex:['emerald','II',71,44,38],
+    champions:[['Thresh',153,52],['Blitzcrank',68,51],['Milio',64,58]]},
   sub: {riotId:'TLeaf#Kayn', primaryRole:'jungler',
-    solo:['master','',8,849,835], flex:['gold','II',21,63,42],
-    champions:[['Kayn',1003,55,bannerUrl(teamCovers.sub)],['Bel’Veth',324,54],['Sejuani',52,52]]}
+    solo:['diamond','II',77,873,865], flex:['gold','II',68,65,42],
+    champions:[['Kayn',1023,54,bannerUrl(teamCovers.sub)],['Bel’Veth',354,54],['Sejuani',52,52]]}
 };
 
 // Il sub condivide le statistiche del ruolo, ma non i resoconti del titolare.
@@ -85,7 +86,7 @@ function winRate(wins, losses) {
   return Math.round(100 * wins / (wins + losses)) + '%';
 }
 
-const tierNames = {gold:'Oro', platinum:'Platino', emerald:'Smeraldo', master:'Master'};
+const tierNames = {gold:'Oro', platinum:'Platino', emerald:'Smeraldo', diamond:'Diamante', master:'Master'};
 function tierLabel([tier,division]) {
   return division ? `${tierNames[tier]} ${division}` : tierNames[tier];
 }
@@ -211,16 +212,19 @@ function render() {
   sectionObserver?.disconnect();
   const [roleId,topic] = location.hash.slice(1).split('/');
   const role = roster.find(r => r[0] === roleId);
+  const exercises = roleId === 'esercizi';
   document.body.dataset.role = role?.[0] || 'home';
-  main.innerHTML = role ? rolePage(role,topic) : home();
+  main.innerHTML = exercises ? `<section class="simulation">${exercisesPage.render(topic)}</section>`
+    : role ? rolePage(role,topic) : home();
   decorateGameMentions(main);
+  if (exercises) exercisesPage.mount(topic);
   if (role) enableProfileParallax(main);
   if (sectionObserver && !reducedMotion.matches) {
     main.querySelectorAll('.hero-copy,.role-banner > div,.player-heading,.player-stats,.section-title,.replay-card,.card[data-role],.tier-heading,.report-metric').forEach(section => sectionObserver.observe(section));
   }
-  document.title = (role ? role[1] : 'Bacheca') + ' · CATACLYSM';
-  const active = role ? '#' + role[0] : '#home';
-  for (const link of document.querySelectorAll('nav a')) {
+  document.title = (exercises ? 'Esercizi' : role ? role[1] : 'Bacheca') + ' · CATACLYSM';
+  const active = exercises || role ? '#' + roleId : '#home';
+  for (const link of document.querySelectorAll('.bar nav a, .exercises-link')) {
     if (link.hash === active) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
