@@ -58,11 +58,12 @@
 @media(max-width:900px){
   .situation{grid-template-columns:1fr auto;gap:8px;padding:16px}
   .situation-number{display:none}
-  .situation .clip-team{grid-row:2;grid-column:1/-1;font-size:.9rem}
+  .situation > :is(.clip-team,.clip-sides){grid-row:2;grid-column:1/-1;font-size:.9rem}
 }
 .clip-switch:hover,.clip-switch:focus-visible{color:var(--lime)}
 .clip-screen.clip-unavailable{display:block;aspect-ratio:auto;min-height:0;padding:18px;background:var(--panel);border-left:3px solid var(--lime)}
 .clip-help p{margin-top:8px}
+.clip-sides{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
 .clip-team[data-side]{display:inline-flex;align-items:center;gap:7px;color:#83caff;font-weight:700}
 .clip-team[data-side="red"]{color:#ff9398}
 .clip-team::before{content:"";width:.65em;height:.65em;border-radius:50%;background:currentColor;flex:none}
@@ -71,6 +72,7 @@
 .pause-count{margin:14px 0 8px}
 .previous-call{margin:10px 0 16px;padding:10px 14px;border-left:2px solid #83caff;background:#83caff09}
 .previous-call strong{color:#91d0ff}
+.previous-call p+strong{display:block;margin-top:10px}
 .previous-call p,.review-note .team-call{white-space:pre-wrap;overflow-wrap:anywhere}
 .previous-call p{font-size:.95rem;margin:4px 0 0}
 .clip-call label{display:block;font-weight:600;margin:18px 0}

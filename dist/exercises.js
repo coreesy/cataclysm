@@ -50,39 +50,26 @@ const exercisesPage = (() => {
         ['Games of Legends · Risultati e patch','https://gol.gg/tournament/tournament-matchlist/Worlds%20Main%20Event%202024/']
       ],
       questions:[
-        {team:'BLG',role:'Giungla',phase:'Ingresso nel fiume',start:2638,stop:2655,end:2668,
-          review:{
-            title:'La distanza di Rell decide quanto può avanzare Jarvan IV',
-            read:'Jarvan IV entra nel fiume dal centro. Rell è alle sue spalle, Kai’Sa è ancora verso la corsia e Xin Zhao si avvicina all’ingresso. Fermatevi sul primo contatto e controllate chi può già colpire e chi deve ancora camminare.',
-            trade:'Xin Zhao è il primo bersaglio raggiungibile. Fermarlo dà a Rell il tempo di entrare e gli impedisce di scegliere liberamente da dove attaccare. Il rischio per Jarvan IV è avanzare oltre la portata di Kai’Sa e ricevere da solo i danni dei T1.',
-            alternative:'Se Rell fosse rimasta indietro, Jarvan IV avrebbe potuto tenere l’ingresso e aspettare che Kai’Sa finisse l’ondata. I BLG avrebbero avuto più danni vicini, concedendo però ai T1 il tempo di uscire dal passaggio stretto.',
-            check:'Chi dà il via nella vostra versione? Indicate il compagno che può seguire subito e il punto oltre il quale Jarvan IV si ferma.'
-          },
+        {team:'BLG',role:'Giungla',phase:'Dal fiume al Barone',start:2638,stop:2655,end:2744,
+          label:'Ingresso nel fiume',
           perspective:'Sei Jarvan IV, il jungler dei BLG.',
           prompt:'Xin Zhao si avvicina al fiume e i tuoi compagni arrivano da direzioni diverse. Su chi vuoi iniziare lo scontro? Chi può seguirti subito?',
-          why:'Jarvan IV va su Xin Zhao nel fiume. Rell è vicina e partecipa all’azione, mentre gli altri giocatori convergono verso lo scontro.'},
-        {team:'T1',role:'Squadra',phase:'Il secondo ingaggio',start:2655,stop:2669,end:2744,
+          followUps:[
+            {stop:2669,team:'T1',role:'Squadra',label:'Il secondo ingaggio',
+              perspective:'Ora siete i T1.',
+              prompt:'Guardate dove si trovano i vostri carry e da dove arriva Jax. Come vi muovete nei prossimi secondi? Chi deve rimanere in zona e per quale obiettivo?'},
+            {stop:2685,team:'T1',role:'Squadra',label:'Tre contro quattro',previousKey:'snhbNVsWjoc.3',
+              perspective:'Decidete per Gragas, Xin Zhao e Galio dei T1.',
+              prompt:'Xayah e Poppy sono fuori. Guardate la posizione di Xin Zhao e di Galio. Preferite ritirarvi o continuare a combattere? Se restate, su chi concentrate i danni?'}
+          ],
           review:{
-            title:'Jax arriva di lato mentre i T1 guardano il fiume',
-            read:'Alla pausa, segui Jax dal bordo inferiore dello schermo. Xin Zhao è già impegnato verso il centro del fiume. Per Xayah e Poppy, muoversi verso il proprio jungler significa avvicinarsi anche alla traiettoria di Jax.',
-            trade:'La prima fase costa ai T1 entrambi i giocatori della bot lane. Quando lo scontro si sposta in mid, cambia anche la decisione. Xin Zhao è ancora vivo, Galio lo può raggiungere e più avversari sono vicini fra loro. Quella seconda occasione permette ai tre rimasti di ribaltare il combattimento.',
-            alternative:'Una ritirata anticipata verso la propria giungla può salvare i carry se la via è ancora libera. Dopo le due perdite, invece, il criterio cambia. Se Xin Zhao si sgancia, viene meno anche il punto di ingresso di Galio e diventa più difficile contestare il Barone.',
-            check:'Separate le due chiamate. Chi avvisa dell’arrivo di Jax? Dopo la perdita della bot lane, quale informazione vi fa decidere di rientrare?'
+            title:'Come fanno i T1 a ribaltare lo scontro dopo aver perso la bot lane?',
+            read:'Jarvan IV va su Xin Zhao nel fiume. Rell è vicina e partecipa all’azione, mentre gli altri giocatori convergono verso lo scontro. Xin Zhao è il primo bersaglio raggiungibile. Fermarlo dà a Rell il tempo di entrare e gli impedisce di scegliere liberamente da dove attaccare. Il rischio per Jarvan IV è avanzare oltre la portata di Kai’Sa e ricevere da solo i danni dei T1.',
+            trade:'Alla pausa, segui Jax dal bordo inferiore dello schermo. Xin Zhao è già impegnato verso il centro del fiume. Per Xayah e Poppy, muoversi verso il proprio jungler significa avvicinarsi anche alla traiettoria di Jax. Una ritirata verso la propria giungla può salvare i carry se il passaggio è ancora libero. Nella partita cadono entrambi e lo scontro si sposta in mid.',
+            alternative:'Gragas resta nello scontro e Galio raggiunge Xin Zhao in mezzo ai BLG. Il jungler dei T1 elimina Jarvan IV e la squadra prosegue verso il fiume. Xin Zhao offre a Galio un punto di arrivo in mezzo allo scontro. Se Xin Zhao resiste fino all’atterraggio, i T1 possono concentrare i danni nella stessa zona. Quando cade Jarvan IV, i BLG perdono anche il giocatore che potrebbe contestare il Barone con Punizione. Se Xin Zhao avesse già troppo poca salute per reggere fino all’arrivo di Galio, arretrare insieme sarebbe una scelta difendibile. Inseguire Kai’Sa da subito, invece, dividerebbe i danni e lascerebbe Jarvan IV libero di agire.',
+            check:'Chi poteva seguire Jarvan IV al primo ingaggio? Quando arriva Jax, chi avvisa i carry dei T1? Confrontate le ultime due chiamate. Che cosa rende possibile rientrare in tre?'
           },
-          perspective:'Ora siete i T1.',
-          prompt:'Guardate dove si trovano i vostri carry e da dove arriva Jax. Come vi muovete nei prossimi secondi? Chi deve rimanere in zona e per quale obiettivo?',
-          why:'Dopo aver perso la bot lane, Galio, Gragas e Xin Zhao continuano a combattere. Ribaltano lo scontro in tre contro quattro e i T1 conquistano il Barone Nashor.'},
-        {video:'snhbNVsWjoc',vodOffset:2682,team:'T1',role:'Squadra',phase:'Tre contro quattro',start:0,stop:3,end:24,
-          review:{
-            title:'Quanti possono colpire Jarvan IV nello stesso istante?',
-            read:'Alla pausa, guarda la distanza tra Xin Zhao e Jarvan IV. Poi cerca Kai’Sa sul lato del fiume. I BLG hanno un giocatore in più, ma per aiutare Jarvan IV devono entrare nella stessa zona in cui sta arrivando Galio.',
-            trade:'Xin Zhao offre a Galio un punto di arrivo in mezzo allo scontro. Se Xin Zhao resiste fino all’atterraggio, i T1 possono concentrare i danni nella stessa zona. Quando cade Jarvan IV, i BLG perdono anche il giocatore che potrebbe contestare il Barone con Punizione.',
-            alternative:'Se Xin Zhao avesse già troppo poca salute per reggere fino all’arrivo di Galio, arretrare insieme sarebbe una scelta difendibile. Inseguire Kai’Sa da subito, invece, dividerebbe i danni e lascerebbe Jarvan IV libero di agire.',
-            check:'Nella vostra chiamata, chi decide se Xin Zhao ha ancora tempo? Quale bersaglio indicate prima che Galio arrivi?'
-          },
-          perspective:'Decidete per Gragas, Xin Zhao e Galio dei T1.',
-          prompt:'Xayah e Poppy sono fuori. Guardate la posizione di Xin Zhao e di Galio. Preferite ritirarvi o continuare a combattere? Se restate, su chi concentrate i danni?',
-          why:'Gragas resta nello scontro e Galio raggiunge Xin Zhao in mezzo ai BLG. Il jungler dei T1 elimina Jarvan IV e la squadra prosegue verso il fiume.'},
+          why:'I BLG perdono Jarvan IV e non possono più contestare con Punizione. I T1 eliminano gli ultimi avversari, tornano nel fiume e conquistano il Barone Nashor.'},
         {video:'0QIhFPFQ0Rc',vodOffset:2806,team:'T1',role:'Support',phase:'Gragas sotto pressione',start:0,stop:3,end:23,
           review:{
             title:'Poppy può cambiare lo scontro senza arrivare in top',
@@ -118,10 +105,10 @@ const exercisesPage = (() => {
           prompt:'Il Drago maggiore sta per apparire. Hai il Teletrasporto e la corsia inferiore avanza verso la base dei DRX. Come rientri dopo il richiamo? Per quale giocata terresti il Teletrasporto?',
           why:'Varus usa il Teletrasporto per tornare subito nel fiume. Si ricongiunge ai compagni prima del drago, ma ora non può usare lo stesso incantesimo per raggiungere i minion in base avversaria.'},
         {team:'T1',role:'Squadra',phase:'Drago maggiore o Nexus?',start:3411,stop:3430,end:3502,
-          followUp:{
+          followUps:[{
             stop:3458,previousKey:'5v1f8MdC4wg.4',
             prompt:'I DRX arrivano da destra. Guardate la salute del drago e i minion in corsia inferiore. Confermate la prima chiamata o la cambiate? Chi resta al drago e chi può attaccare la base?'
-          },
+          }],
           review:{
             title:'Quanto tempo vi danno i minion mentre i DRX prendono il drago?',
             read:'Alla prima pausa i T1 hanno spazio nel fiume e possono ancora decidere come dividersi. Alla seconda il drago ha già perso salute, Hecarim si avvicina e i minion avanzano in corsia inferiore. Quando i T1 si allargano, il drago recupera salute e i DRX entrano nella fossa.',
@@ -171,6 +158,11 @@ const exercisesPage = (() => {
       const role=q.role==='Squadra'?'':' &middot; '+q.role;
       return `<span class="clip-team" data-side="${side}">${q.team} &middot; ${label}${role}</span>`;
     }
+    const decisions=q=>[q,...(q.followUps||[])];
+    function matchTeams(q){
+      const change=q.followUps?.find(item=>item.team&&item.team!==q.team);
+      return change?`<span class="clip-sides">${teamLabel(q)} → ${teamLabel(change)}</span>`:teamLabel(q);
+    }
     function choose(){
       dispose();
       dispose=()=>{};
@@ -178,8 +170,8 @@ const exercisesPage = (() => {
         <div class="situation-head"><h2>Scegli la situazione</h2>${replay(m)}</div>
         ${questions.map((q,i)=>`<button class="situation" data-index="${i}">
           <span class="situation-number">0${i+1}</span>
-          <strong>${q.phase}${q.followUp?' <small>· 2 pause</small>':''}</strong>
-          ${teamLabel(q)}
+          <strong>${q.phase}${q.followUps?` <small>· ${decisions(q).length} pause</small>`:''}</strong>
+          ${matchTeams(q)}
           <span class="situation-action">${completed.has(q)?'Rivedi':'Inizia'} &rarr;</span>
         </button>`).join('')}
         ${completed.size===questions.length?'<button class="btn summary-link">Riepilogo</button>':''}
@@ -194,13 +186,16 @@ const exercisesPage = (() => {
     }
     function analysis(q){
       const r=q.review;
-      const answers=[q,q.followUp].filter(Boolean).map((item,i)=>{
+      const stages=decisions(q);
+      const answers=stages.map((item,i)=>{
         const note=notes.get(item)?.trim()||'';
         return `<div class="review-note" ${note?'':'hidden'}>
-          <strong>${q.followUp?'Chiamata '+(i+1)+' · '+time(item.stop):'La vostra chiamata'}</strong>
+          <strong>${q.followUps?'Chiamata '+(i+1)+' · '+(item.team||q.team)+' · '+time(item.stop):'La vostra chiamata'}</strong>
           <p class="team-call">${esc(note)}</p></div>`;
-      }).join('');
-      const steps=[
+      });
+      const steps=q.label?[
+        [q.label,r.read],[stages[1].label,r.trade],[stages[2].label,r.alternative],['Il Barone',q.why]
+      ]:[
         ['La scelta dei pro',q.why],
         ['Cosa osservare',r.read],
         ['Vantaggi e rischi',r.trade],
@@ -209,26 +204,26 @@ const exercisesPage = (() => {
       return `<article class="play-analysis">
         <div class="review-context">
           <span>Analisi tattica</span>
-          ${teamLabel(q)}
+          ${matchTeams(q)}
           <span>${m.event} · ${m.teams} · Patch ${m.patch}</span>
-          <span>${q.followUp?'Pause a '+time(q.stop)+' e '+time(q.followUp.stop):'Pausa a '+time(q.stop+(q.vodOffset||0))} nella partita integrale</span>
+          <span>${q.followUps?'Pause a '+stages.map(item=>time(item.stop)).join(' · '):'Pausa a '+time(q.stop+(q.vodOffset||0))} nella partita integrale</span>
         </div>
         <h3>${r.title}</h3>
         <ol class="play-reading">
           ${steps.map(([title,text],i)=>`<li>
             <h4><span aria-hidden="true">0${i+1}</span>${title}</h4>
             <div><p>${text}</p>
-              ${i===0?answers:''}
+              ${q.label?(answers[i]||''):i===0?answers.join(''):''}
             </div>
           </li>`).join('')}
         </ol>
-        <div class="team-question"><h4>Da discutere insieme</h4><p><strong class="clip-perspective">${q.perspective}</strong> ${r.check}</p></div>
+        <div class="team-question"><h4>Da discutere insieme</h4><p>${q.label?'':`<strong class="clip-perspective">${q.perspective}</strong>`} ${r.check}</p></div>
       </article>`;
     }
     function finish(){
       root.innerHTML=heading()+`<div class="pro-round match-summary">
         <div class="meta">Riepilogo delle decisioni</div><h2>${m.result}</h2>
-        ${questions.map((q,i)=>`<details ${i===0?'open':''}><summary>${i+1}. ${q.phase} · ${teamLabel(q)}</summary>${analysis(q)}</details>`).join('')}
+        ${questions.map((q,i)=>`<details ${i===0?'open':''}><summary>${i+1}. ${q.phase} · ${matchTeams(q)}</summary>${analysis(q)}</details>`).join('')}
         <div class="match-sources"><b>Fonti · Patch ${m.patch}</b>${m.sources.map(([name])=>`<span>${name}</span>`).join('')}</div>
         <div class="pro-links"><button class="btn">Scegli la situazione</button>${replay(m)}</div></div>`;
       root.querySelector('.match-summary .btn').onclick=choose;
@@ -242,10 +237,13 @@ const exercisesPage = (() => {
       const stop=original.stop+offset;
       const start=Math.max(0,Math.min(original.start+offset,stop-15));
       const q={...original,start,stop,end:original.end+offset};
-      const follow=q.followUp;
+      const stages=decisions(original);
+      const multiple=stages.length>1;
       let current=original;
-      const decisionTime=()=>current===original?q.stop:follow.stop;
-      const nextTime=()=>follow&&current===original?follow.stop:q.end;
+      const stageIndex=()=>stages.indexOf(current);
+      const decisionTime=()=>current.stop+offset;
+      const nextStage=()=>stages[stageIndex()+1];
+      const nextTime=()=>nextStage()?nextStage().stop+offset:q.end;
       const url=t=>'https://www.youtube.com/watch?v='+video+'&t='+t+'s';
       const before=Math.max(0,q.start-60);
       root.innerHTML=heading()+`<button class="clip-switch">&larr; Tutte le situazioni</button><div class="pro-round decision"><div>
@@ -254,8 +252,7 @@ const exercisesPage = (() => {
         <div class="clip-jumps">
           <button class="clip-before" ${short?"hidden":"disabled"} title="Partita integrale da ${time(before)}">← 1 min prima</button>
           <button class="clip-replay">↺ Inizio clip</button>
-          <button class="clip-question" hidden>Domanda${follow?' 1':''} · ${time(q.stop)}</button>
-          ${follow?`<button class="clip-second" hidden>Domanda 2 · ${time(follow.stop)}</button>`:''}
+          ${stages.map((item,i)=>`<button class="clip-question" hidden>Domanda${multiple?' '+(i+1):''} · ${time(item.stop+offset)}</button>`).join('')}
           <button class="clip-after" ${short?"hidden":"disabled"} title="Continua dalla fine della giocata a ${time(q.end)}">Dopo la giocata →</button>
         </div>
         <span role="status">Pausa automatica a ${time(q.stop)}</span></div>
@@ -268,10 +265,10 @@ const exercisesPage = (() => {
         ${teamLabel(q)}
         <h2>${q.phase}</h2>
         <strong class="clip-perspective">${q.perspective}</strong>
-        <p class="clip-intro">${follow?'Due pause, una sola analisi finale. Alla seconda pausa potrete rivedere la prima chiamata.':'Avvia la clip. Alla pausa, confrontatevi sulla prossima mossa.'}</p>
+        <p class="clip-intro">${q.label?'Tre pause, una sola analisi finale. Iniziate con i BLG blu. Dalla seconda pausa decidete per i T1 rossi.':multiple?'Due pause, una sola analisi finale. Alla seconda pausa potrete rivedere la prima chiamata.':'Avvia la clip. Alla pausa, confrontatevi sulla prossima mossa.'}</p>
         <div class="clip-call" hidden>
           <div class="meta pause-count" hidden></div>
-          <div class="previous-call" hidden><strong>Prima chiamata</strong><p></p></div>
+          <div class="previous-call" hidden></div>
           <p class="clip-prompt"></p>
           <label>La vostra chiamata <span>· facoltativa</span>
           <textarea rows="3" placeholder="Cosa fate e perché?"></textarea></label>
@@ -286,9 +283,9 @@ const exercisesPage = (() => {
       const get=s=>root.querySelector(s);
       const screen=get('.clip-screen'),status=get('[role=status]'),help=get('.clip-help');
       const call=get('.clip-call'),show=get('.show-play'),outcome=get('.clip-outcome');
-      const field=get('textarea'),second=get('.clip-second');
+      const field=get('textarea'),jumps=[...root.querySelectorAll('.clip-question')];
       const noteKey=item=>'cataclysm.clip.'+(original.video||m.video)+'.'+item.stop;
-      for(const item of [original,follow].filter(Boolean)){
+      for(const item of stages){
         if(notes.has(item))continue;
         try{
           notes.set(item,sessionStorage.getItem(noteKey(item))??
@@ -299,7 +296,7 @@ const exercisesPage = (() => {
       field.oninput=()=>{
         notes.set(current,field.value);
         try{sessionStorage.setItem(noteKey(current),field.value)}catch{}
-        const copy=outcome.querySelectorAll('.team-call')[current===original?0:1];
+        const copy=outcome.querySelectorAll('.team-call')[stageIndex()];
         if(copy){
           copy.textContent=field.value.trim();
           copy.parentElement.hidden=!copy.textContent;
@@ -334,8 +331,7 @@ const exercisesPage = (() => {
         player?.destroy?.();
         player=null;
         screen.classList.add('clip-unavailable');
-        jump.hidden=true;
-        if(second)second.hidden=true;
+        jumps.forEach(button=>button.hidden=true);
         earlier.disabled=later.disabled=true;
         screen.textContent=message;
         if(location.protocol==='http:'||location.protocol==='https:'){
@@ -346,7 +342,7 @@ const exercisesPage = (() => {
         }
         fallback();
       }
-      const jump=get('.clip-question');
+      let unlocked=0;
       let seeking=null,cue=q.stop;
       const earlier=get('.clip-before'),later=get('.clip-after');
       const alternative=get('.clip-alternative');
@@ -365,7 +361,7 @@ const exercisesPage = (() => {
       earlier.onclick=()=>replayFrom(before);
       later.onclick=()=>{
         if(phase==='pros'&&nextTime()===q.end)compare(false);
-        else if(phase==='pros')pause(false,follow);
+        else if(phase==='pros')pause(false,nextStage());
         else if(phase==='watch')pause(false);
         cue=null;
         status.textContent='Navigazione libera';
@@ -377,14 +373,16 @@ const exercisesPage = (() => {
         if(resume)player.playVideo();
         else player.pauseVideo();
       }
-      jump.onclick=()=>{
-        seek(q.stop,false);
-        pause();
-      };
-      if(second)second.onclick=()=>{
-        seek(follow.stop,false);
-        pause(true,follow);
-      };
+      jumps.forEach((button,i)=>button.onclick=()=>{
+        seek(stages[i].stop+offset,false);
+        pause(true,stages[i]);
+      });
+      function perspective(item){
+        get('aside > .clip-team').outerHTML=teamLabel(item.team?item:q);
+        const text=get('aside > .clip-perspective');
+        text.textContent=item.perspective||q.perspective;
+        decorateGameMentions(text);
+      }
       dispose=()=>{
         disposed=true;
         clearInterval(timer);clearTimeout(timeout);
@@ -395,26 +393,29 @@ const exercisesPage = (() => {
         cue=null;
         phase='call';
         current=item;
+        outcome.hidden=true;
         field.value=notes.get(item);
-        const first=follow&&item===original;
         const prompt=get('.clip-prompt');
         prompt.textContent=item.prompt;
         decorateGameMentions(prompt);
-        if(follow){
+        if(multiple){
+          perspective(item);
+          const i=stageIndex();
           const count=get('.pause-count'),previous=get('.previous-call');
           count.hidden=false;
-          count.textContent=first?'Pausa 1 di 2':'Pausa 2 di 2';
-          previous.hidden=first||!notes.get(original).trim();
-          previous.querySelector('p').textContent=notes.get(original);
+          count.textContent='Pausa '+(i+1)+' di '+stages.length+(item.label?' · '+item.label:'');
+          previous.innerHTML=stages.slice(0,i).map((prior,n)=>notes.get(prior).trim()?
+            `<strong>Chiamata ${n+1} · ${prior.team||q.team}</strong><p>${esc(notes.get(prior))}</p>`:'').join('');
+          previous.hidden=!previous.childElementCount;
           decorateGameMentions(previous);
-          second.hidden=manual||!ready;
-          outcome.hidden=true;
+          unlocked=Math.max(unlocked,i);
+          jumps.forEach((button,n)=>button.hidden=manual||!ready||n>unlocked);
         }
         if(ready&&stopPlayback)player.pauseVideo();
         status.textContent='In pausa · '+time(decisionTime());
         get('.clip-intro').hidden=true;
         call.hidden=false;
-        show.textContent=first?'Vai alla seconda pausa →':'Guarda i pro →';show.hidden=false;
+        show.textContent=nextStage()?'Vai alla pausa '+(stageIndex()+2)+' →':'Guarda i pro →';show.hidden=false;
         help.open=false;
         help.querySelector('p').textContent='Riprendi da '+time(decisionTime())+' e fermati a '+time(nextTime())+'.';
         help.querySelector('button').textContent='Guarda la giocata su YouTube ↗';
@@ -457,11 +458,10 @@ const exercisesPage = (() => {
       get('.clip-replay').onclick=()=>replayFrom(q.start);
       function replayFrom(start){
         current=original;
-        if(follow){
-          outcome.hidden=call.hidden=true;
-          get('.clip-intro').hidden=false;
-          field.value=notes.get(original);
-        }
+        if(multiple)perspective(original);
+        outcome.hidden=call.hidden=true;
+        get('.clip-intro').hidden=false;
+        field.value=notes.get(original);
         help.querySelector('p').innerHTML=link(['Apri la clip su YouTube',url(start)])+' e fermala a '+time(q.stop)+'.';
         help.querySelector('button').textContent='Ho fermato il video';
         if(ready&&!manual){
@@ -469,20 +469,17 @@ const exercisesPage = (() => {
           play(start,'watch');
           return;
         }
-        outcome.hidden=call.hidden=true;
-        get('.clip-intro').hidden=false;
         status.textContent='Pausa a '+time(q.stop);
         play(start,'watch');
       }
       help.querySelector('button').onclick=()=>{
         manual=true;
-        jump.hidden=true;
-        if(second)second.hidden=true;
+        jumps.forEach(button=>button.hidden=true);
         earlier.disabled=later.disabled=true;
         clearTimeout(timeout);
         if(phase==='watch')pause();
         else if(phase==='pros'){
-          if(cue===follow?.stop)pause(true,follow);
+          if(nextStage())pause(true,nextStage());
           else compare();
         }else show.onclick();
       };
@@ -516,7 +513,7 @@ const exercisesPage = (() => {
               ready=true;clearTimeout(timeout);
               player.setVolume(volume);
               if(muted)player.mute();
-              jump.hidden=manual;
+              jumps[0].hidden=manual;
               earlier.disabled=later.disabled=manual;
               let lastVolumeCheck=performance.now();
               timer=setInterval(()=>{
@@ -534,7 +531,7 @@ const exercisesPage = (() => {
                 // A manual jump beyond a cue reveals the step without interrupting playback.
                 const atCue=t-cue<0.75;
                 if(cue===q.stop)pause(atCue);
-                else if(cue===follow?.stop)pause(atCue,follow);
+                else if(nextStage())pause(atCue,nextStage());
                 else compare(atCue);
                 if(!atCue)status.textContent='Navigazione libera';
               },80);
@@ -545,7 +542,7 @@ const exercisesPage = (() => {
               if(e.data===3&&!manual)timeout=setTimeout(fallback,10000);
               if(e.data!==1)return;
               if(manual)e.target.pauseVideo();
-              else if(follow&&phase==='call'&&Math.abs(e.target.getCurrentTime()-decisionTime())<1){
+              else if(multiple&&phase==='call'&&Math.abs(e.target.getCurrentTime()-decisionTime())<1){
                 resumeDecision();
               }
             },
