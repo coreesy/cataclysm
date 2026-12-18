@@ -32,16 +32,16 @@ const exercisesPage = (() => {
         <article>
           <a class="pro-start" href="#esercizi/${id}">
             <span class="meta">${m.event}</span><h3>${m.teams}</h3>
-            <p>${m.summary}</p><b>Inizia il quiz →</b>
+            <p>${m.summary}</p><b>Scegli la situazione →</b>
           </a>
-          <div class="pro-links"><span>${m.questions.length} situazioni</span>${replay(m)}</div>
+          <div class="pro-links"><span>${m.questions.length===1?'1 situazione':m.questions.length+' situazioni'}</span>${replay(m)}</div>
         </article>`).join('')}</div>`;
   }
   const replay=m=>`<a href="https://www.youtube.com/watch?v=${m.video}" target="_blank" rel="noopener">Rivedi la partita ↗</a>`;
   const matches={
     'mondiali-2024':{
-      event:'Mondiali 2024 · Finale · Gara 5',teams:'T1 vs BLG',patch:'14.18',video:'iARmbtE5-Fw',
-      summary:'Il combattimento in corsia centrale e i rinforzi per Zeus.',
+      event:'Mondiali 2024 · Finale · Gara 5',teams:'T1 vs BLG',patch:'14.18',video:'iARmbtE5-Fw',sides:{BLG:'blue',T1:'red'},
+      get summary(){return `Il combattimento in corsia centrale e i rinforzi per ${face('Gragas')}.`},
       result:'T1 vince la finale per 3–2.',
       sources:[
         ['ONE Esports · Analisi della finale','https://www.oneesports.gg/league-of-legends/t1-worlds-2024-champion/'],
@@ -50,46 +50,88 @@ const exercisesPage = (() => {
         ['Games of Legends · Risultati e patch','https://gol.gg/tournament/tournament-matchlist/Worlds%20Main%20Event%202024/']
       ],
       questions:[
-        {video:'snhbNVsWjoc',side:'T1 · Squadra',phase:'Tre contro quattro',start:0,stop:3,end:24,
-          prompt:'Gumayusi e Keria sono fuori. Guardate la posizione di Oner e di Faker. Vi ritirate o continuate a combattere? Su chi concentrate i danni?',
-          why:'Zeus, Faker e Oner restano nello scontro. Faker raggiunge Oner e i T1 eliminano prima XUN, poi si girano sugli altri giocatori di BLG.'},
-        {video:'0QIhFPFQ0Rc',side:'T1 · Support',phase:'Zeus sotto pressione',start:0,stop:3,end:19,
-          prompt:'BLG sta chiudendo su Zeus in corsia superiore. Sei Keria e hai knight vicino. Come puoi aiutare Zeus anche restando lontano dallo scontro?',
-          why:'Keria interrompe il Teletrasporto di knight. Faker raggiunge Zeus e i compagni hanno tempo di arrivare.'}
-      ],
-      fullQuestions:[
-        {side:'BLG · Giungla',phase:'Ingresso nel fiume',start:2638,stop:2655,end:2668,
-          prompt:'Sei XUN. Oner si avvicina al fiume e i tuoi compagni arrivano da direzioni diverse. Su chi vuoi iniziare lo scontro? Chi può seguirti subito?',
-          why:'XUN va su Oner nel fiume. ON è vicino e partecipa all’azione, mentre gli altri giocatori convergono verso lo scontro.'},
-        {side:'T1 · Squadra',phase:'Il secondo ingaggio',start:2655,stop:2669,end:2720,
-          prompt:'Ora siete i T1. Guardate dove si trovano i vostri carry e da dove arriva Bin. Come vi muovete nei prossimi secondi? Chi deve rimanere in zona e per quale obiettivo?',
-          why:'Dopo aver perso la bot lane, Faker, Zeus e Oner continuano a combattere. Ribaltano lo scontro in tre contro quattro e i T1 conquistano il Barone Nashor.'}
+        {team:'BLG',role:'Giungla',phase:'Ingresso nel fiume',start:2638,stop:2655,end:2668,
+          review:{
+            title:'La distanza di Rell decide quanto può avanzare Jarvan IV',
+            read:'Jarvan IV entra nel fiume dal centro. Rell è alle sue spalle, Kai’Sa è ancora verso la corsia e Xin Zhao si avvicina all’ingresso. Fermatevi sul primo contatto e controllate chi può già colpire e chi deve ancora camminare.',
+            trade:'Xin Zhao è il primo bersaglio raggiungibile. Fermarlo dà a Rell il tempo di entrare e gli impedisce di scegliere liberamente da dove attaccare. Il rischio per Jarvan IV è avanzare oltre la portata di Kai’Sa e ricevere da solo i danni dei T1.',
+            alternative:'Se Rell fosse rimasta indietro, Jarvan IV avrebbe potuto tenere l’ingresso e aspettare che Kai’Sa finisse l’ondata. I BLG avrebbero avuto più danni vicini, concedendo però ai T1 il tempo di uscire dal passaggio stretto.',
+            check:'Chi dà il via nella vostra versione? Indicate il compagno che può seguire subito e il punto oltre il quale Jarvan IV si ferma.'
+          },
+          perspective:'Sei Jarvan IV, il jungler dei BLG.',
+          prompt:'Xin Zhao si avvicina al fiume e i tuoi compagni arrivano da direzioni diverse. Su chi vuoi iniziare lo scontro? Chi può seguirti subito?',
+          why:'Jarvan IV va su Xin Zhao nel fiume. Rell è vicina e partecipa all’azione, mentre gli altri giocatori convergono verso lo scontro.'},
+        {team:'T1',role:'Squadra',phase:'Il secondo ingaggio',start:2655,stop:2669,end:2744,
+          review:{
+            title:'Jax arriva di lato mentre i T1 guardano il fiume',
+            read:'Alla pausa, segui Jax dal bordo inferiore dello schermo. Xin Zhao è già impegnato verso il centro del fiume. Per Xayah e Poppy, muoversi verso il proprio jungler significa avvicinarsi anche alla traiettoria di Jax.',
+            trade:'La prima fase costa ai T1 entrambi i giocatori della bot lane. Quando lo scontro si sposta in mid, cambia anche la decisione. Xin Zhao è ancora vivo, Galio lo può raggiungere e più avversari sono vicini fra loro. Quella seconda occasione permette ai tre rimasti di ribaltare il combattimento.',
+            alternative:'Una ritirata anticipata verso la propria giungla può salvare i carry se la via è ancora libera. Dopo le due perdite, invece, il criterio cambia. Se Xin Zhao si sgancia, viene meno anche il punto di ingresso di Galio e diventa più difficile contestare il Barone.',
+            check:'Separate le due chiamate. Chi avvisa dell’arrivo di Jax? Dopo la perdita della bot lane, quale informazione vi fa decidere di rientrare?'
+          },
+          perspective:'Ora siete i T1.',
+          prompt:'Guardate dove si trovano i vostri carry e da dove arriva Jax. Come vi muovete nei prossimi secondi? Chi deve rimanere in zona e per quale obiettivo?',
+          why:'Dopo aver perso la bot lane, Galio, Gragas e Xin Zhao continuano a combattere. Ribaltano lo scontro in tre contro quattro e i T1 conquistano il Barone Nashor.'},
+        {video:'snhbNVsWjoc',vodOffset:2682,team:'T1',role:'Squadra',phase:'Tre contro quattro',start:0,stop:3,end:24,
+          review:{
+            title:'Quanti possono colpire Jarvan IV nello stesso istante?',
+            read:'Alla pausa, guarda la distanza tra Xin Zhao e Jarvan IV. Poi cerca Kai’Sa sul lato del fiume. I BLG hanno un giocatore in più, ma per aiutare Jarvan IV devono entrare nella stessa zona in cui sta arrivando Galio.',
+            trade:'Xin Zhao offre a Galio un punto di arrivo in mezzo allo scontro. Se Xin Zhao resiste fino all’atterraggio, i T1 possono concentrare i danni nella stessa zona. Quando cade Jarvan IV, i BLG perdono anche il giocatore che potrebbe contestare il Barone con Punizione.',
+            alternative:'Se Xin Zhao avesse già troppo poca salute per reggere fino all’arrivo di Galio, arretrare insieme sarebbe una scelta difendibile. Inseguire Kai’Sa da subito, invece, dividerebbe i danni e lascerebbe Jarvan IV libero di agire.',
+            check:'Nella vostra chiamata, chi decide se Xin Zhao ha ancora tempo? Quale bersaglio indicate prima che Galio arrivi?'
+          },
+          perspective:'Decidete per Gragas, Xin Zhao e Galio dei T1.',
+          prompt:'Xayah e Poppy sono fuori. Guardate la posizione di Xin Zhao e di Galio. Preferite ritirarvi o continuare a combattere? Se restate, su chi concentrate i danni?',
+          why:'Gragas resta nello scontro e Galio raggiunge Xin Zhao in mezzo ai BLG. Il jungler dei T1 elimina Jarvan IV e la squadra prosegue verso il fiume.'},
+        {video:'0QIhFPFQ0Rc',vodOffset:2806,team:'T1',role:'Support',phase:'Gragas sotto pressione',start:0,stop:3,end:23,
+          review:{
+            title:'Poppy può cambiare lo scontro senza arrivare in top',
+            read:'Quando la regia allarga la minimappa, segui Ahri e Poppy. Gragas è già circondato. Galio può raggiungerlo rapidamente, mentre Poppy, partendo a piedi, arriverebbe dopo i primi scambi.',
+            trade:'Poppy resta vicina ad Ahri e usa la sua suprema per interrompere il Teletrasporto. Il vantaggio dura pochi secondi, ma proprio in quei secondi Galio e Gragas combattono senza i danni del mid avversario. Gragas cade comunque e i T1 riescono a raggiungere Galio.',
+            alternative:'Se Ahri fosse già fuori portata o avesse il Teletrasporto indisponibile, aspettarla costerebbe tempo senza togliere un rinforzo ai BLG. Poppy potrebbe allora seguire i compagni e coprire la via di uscita di Galio.',
+            check:'Se avete chiesto a Poppy di correre in top, per quale azione sarebbe arrivata in tempo? Chi avrebbe controllato Ahri?'
+          },
+          perspective:'Sei Poppy, il support dei T1.',
+          prompt:'I BLG stanno chiudendo su Gragas in corsia superiore. Hai Ahri accanto. Come puoi aiutare Gragas anche restando lontano dallo scontro?',
+          why:'Poppy interrompe il Teletrasporto di Ahri. Galio raggiunge Gragas e i compagni hanno tempo di arrivare.'}
       ]
     },
     'mondiali-2022':{
-      event:'Mondiali 2022 · Finale · Gara 5',teams:'DRX vs T1',patch:'12.18',video:'TzsCRtzIhDE',
+      event:'Mondiali 2022 · Finale · Gara 5',teams:'DRX vs T1',patch:'12.18',video:'TzsCRtzIhDE',sides:{T1:'blue',DRX:'red'},
       summary:'La contesa del Drago maggiore e la pressione in base.',
       result:'DRX vince la finale per 3–2.',
       sources:[
 
-        ['ONE Esports · Cronaca e intervista a Keria','https://www.oneesports.gg/league-of-legends/t1-keria-doubt-worlds-2022/'],
+        ['ONE Esports · Cronaca e intervista al support dei T1','https://www.oneesports.gg/league-of-legends/t1-keria-doubt-worlds-2022/'],
         ['Games of Legends · Risultati e patch','https://gol.gg/tournament/tournament-matchlist/World%20Championship%202022/']
       ],
       questions:[
-        {video:'5v1f8MdC4wg',side:'T1 · Squadra',phase:'Dentro la fossa',start:0,stop:8,end:18,
-          prompt:'I DRX si avvicinano da destra. Continuate a colpire il Drago maggiore o uscite dalla fossa? Dove vi riposizionate?',
-          why:'I T1 si spostano verso il lato sinistro del fiume. Il drago recupera parte della salute e i DRX entrano nella fossa.'},
-        {video:'5v1f8MdC4wg',side:'T1 · Squadra',phase:'La pressione dei minion',start:11,stop:19,end:32,
-          prompt:'Guardate la corsia inferiore sulla minimappa. Chi lasciate a contestare il drago? Come sfruttate la posizione dei minion?',
-          why:'Oner resta a contestare il Drago maggiore. Zeus e Faker usano il Teletrasporto per provare a chiudere in base. I DRX prendono il drago e rientrano in difesa.'}
-      ],
-      fullQuestions:[
-        {side:'T1 · ADC',phase:'Il rientro di Gumayusi',start:3366,stop:3385,end:3408,
+        {team:'T1',role:'ADC',phase:'Il rientro di Varus',start:3366,stop:3385,end:3408,
+          review:{
+            title:'Il costo di tornare subito nel fiume',
+            read:'Durante il richiamo di Varus, guarda quanti T1 sono già in posizione e dove si trova l’ondata inferiore. Valuta il tempo che servirebbe a Varus per tornare a piedi rispetto a quello che manca al Drago maggiore.',
+            trade:'Il Teletrasporto rimette subito l’ADC con i compagni. I T1 possono difendere gli ingressi con una fonte di danno a distanza in più. La stessa risorsa, però, sarebbe utile per raggiungere i minion in base se i DRX si impegnassero tutti sul drago.',
+            alternative:'Rientrare a piedi conserva entrambe le opzioni soltanto se i quattro compagni riescono a tenere la zona abbastanza a lungo. Se devono arretrare, Varus rischia di dover attraversare un ingresso già controllato dai DRX.',
+            check:'Quale compagno può confermare che il percorso a piedi è sicuro? Fino a quale punto può arretrare la squadra aspettando Varus?'
+          },
+          perspective:'Sei Varus, l’ADC dei T1.',
           prompt:'Il Drago maggiore sta per apparire. Hai il Teletrasporto e la corsia inferiore avanza verso la base dei DRX. Come rientri dopo il richiamo? Per quale giocata terresti il Teletrasporto?',
-          why:'Gumayusi usa il Teletrasporto per tornare subito nel fiume. Si ricongiunge ai compagni prima del drago, ma ora non può usare lo stesso incantesimo per raggiungere i minion in base avversaria.'},
-        {side:'T1 · Squadra',phase:'Due minacce sulla mappa',start:3411,stop:3430,end:3482,
+          why:'Varus usa il Teletrasporto per tornare subito nel fiume. Si ricongiunge ai compagni prima del drago, ma ora non può usare lo stesso incantesimo per raggiungere i minion in base avversaria.'},
+        {team:'T1',role:'Squadra',phase:'Drago maggiore o Nexus?',start:3411,stop:3430,end:3502,
+          followUp:{
+            stop:3458,previousKey:'5v1f8MdC4wg.4',
+            prompt:'I DRX arrivano da destra. Guardate la salute del drago e i minion in corsia inferiore. Confermate la prima chiamata o la cambiate? Chi resta al drago e chi può attaccare la base?'
+          },
+          review:{
+            title:'Quanto tempo vi danno i minion mentre i DRX prendono il drago?',
+            read:'Alla prima pausa i T1 hanno spazio nel fiume e possono ancora decidere come dividersi. Alla seconda il drago ha già perso salute, Hecarim si avvicina e i minion avanzano in corsia inferiore. Quando i T1 si allargano, il drago recupera salute e i DRX entrano nella fossa.',
+            trade:'Uscendo dalla fossa, i T1 evitano di restare stretti tra il muro e il drago. Ora però è Viego a dover trovare un ingresso. I minion offrono a Gwen e Viktor un bersaglio per il Teletrasporto. Se partono entrambi, Viego ha meno copertura e i due devono finire la partita prima che i DRX rientrino.',
+            alternative:'Per finire subito il drago, chi tiene lontano Hecarim mentre Viego prepara Punizione? Se uscite, controllate quanti minion arriveranno in base. Se i DRX possono ripulire l’ondata prima che si completi il Teletrasporto, restare nel fiume permette di coprire Viego.',
+            check:'Confrontate le due chiamate. Quale informazione vi ha fatto confermare o cambiare il piano? Chi aggiorna la squadra sui minion e quale segnale vi farebbe rinunciare al Teletrasporto?'
+          },
+          perspective:'Decidete per i T1.',
           prompt:'Guardate la corsia inferiore sulla minimappa e la posizione dei DRX. Chi rimane al drago? Dove mandate gli altri e quale segnale vi farebbe cambiare piano?',
-          why:'Zeus e Faker tentano di chiudere la partita nella base dei DRX mentre Oner contesta il drago. DRX prende il Drago maggiore e riesce a difendere il Nexus.'}
+          why:'I T1 iniziano il Drago maggiore, poi si allargano a sinistra. Viego resta a contestare il drago mentre Gwen e Viktor si teletrasportano sui minion in base. I DRX conquistano il drago, rientrano e fermano entrambi prima che distruggano il Nexus.'}
       ]
     }
   };
@@ -117,88 +159,170 @@ const exercisesPage = (() => {
   }catch{}
   function setupMatch(root,m){
     let index=0,dispose=()=>{};
-    let questions=m.questions;
+    const questions=m.questions;
+    const completed=new Set();
     const time=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
     const link=([label,url])=>`<a target="_blank" rel="noopener" href="${url}">${label} ↗</a>`;
     const heading=()=>back+`<div class="label">${m.event} · Patch ${m.patch}</div><h1>${m.teams}</h1>`;
-    function finish(){
-      root.innerHTML=heading()+`<div class="pro-round"><div>
-        <div class="meta">Allenamento completato</div><h2>${m.result}</h2>
-        <div class="pro-links"><button class="btn">Ripeti le situazioni</button>${replay(m)}</div>
-        </div><aside><h3>Analisi e fonti</h3>${m.sources.map(link).join('')}</aside></div>`;
-      root.querySelector('button').onclick=()=>{index=0;ask()};
+    const notes=new Map();
+    function teamLabel(q){
+      const side=m.sides[q.team];
+      const label=side==='blue'?'Squadra blu':'Squadra rossa';
+      const role=q.role==='Squadra'?'':' &middot; '+q.role;
+      return `<span class="clip-team" data-side="${side}">${q.team} &middot; ${label}${role}</span>`;
+    }
+    function choose(){
+      dispose();
+      dispose=()=>{};
+      root.innerHTML=heading()+`<section class="pro-list situations">
+        <div class="situation-head"><h2>Scegli la situazione</h2>${replay(m)}</div>
+        ${questions.map((q,i)=>`<button class="situation" data-index="${i}">
+          <span class="situation-number">0${i+1}</span>
+          <strong>${q.phase}${q.followUp?' <small>· 2 pause</small>':''}</strong>
+          ${teamLabel(q)}
+          <span class="situation-action">${completed.has(q)?'Rivedi':'Inizia'} &rarr;</span>
+        </button>`).join('')}
+        ${completed.size===questions.length?'<button class="btn summary-link">Riepilogo</button>':''}
+      </section>`;
+      root.querySelectorAll('.situation').forEach(button=>button.onclick=()=>{
+        index=Number(button.dataset.index);
+        ask();
+      });
+      const summary=root.querySelector('.summary-link');
+      if(summary)summary.onclick=finish;
       focusTitle(root);
     }
-    function ask(){
-      const q=questions[index],video=q.video||m.video;
+    function analysis(q){
+      const r=q.review;
+      const answers=[q,q.followUp].filter(Boolean).map((item,i)=>{
+        const note=notes.get(item)?.trim()||'';
+        return `<div class="review-note" ${note?'':'hidden'}>
+          <strong>${q.followUp?'Chiamata '+(i+1)+' · '+time(item.stop):'La vostra chiamata'}</strong>
+          <p class="team-call">${esc(note)}</p></div>`;
+      }).join('');
+      const steps=[
+        ['La scelta dei pro',q.why],
+        ['Cosa osservare',r.read],
+        ['Vantaggi e rischi',r.trade],
+        ['Quando cambiare piano',r.alternative]
+      ];
+      return `<article class="play-analysis">
+        <div class="review-context">
+          <span>Analisi tattica</span>
+          ${teamLabel(q)}
+          <span>${m.event} · ${m.teams} · Patch ${m.patch}</span>
+          <span>${q.followUp?'Pause a '+time(q.stop)+' e '+time(q.followUp.stop):'Pausa a '+time(q.stop+(q.vodOffset||0))} nella partita integrale</span>
+        </div>
+        <h3>${r.title}</h3>
+        <ol class="play-reading">
+          ${steps.map(([title,text],i)=>`<li>
+            <h4><span aria-hidden="true">0${i+1}</span>${title}</h4>
+            <div><p>${text}</p>
+              ${i===0?answers:''}
+            </div>
+          </li>`).join('')}
+        </ol>
+        <div class="team-question"><h4>Da discutere insieme</h4><p><strong class="clip-perspective">${q.perspective}</strong> ${r.check}</p></div>
+      </article>`;
+    }
+    function finish(){
+      root.innerHTML=heading()+`<div class="pro-round match-summary">
+        <div class="meta">Riepilogo delle decisioni</div><h2>${m.result}</h2>
+        ${questions.map((q,i)=>`<details ${i===0?'open':''}><summary>${i+1}. ${q.phase} · ${teamLabel(q)}</summary>${analysis(q)}</details>`).join('')}
+        <div class="match-sources"><b>Fonti · Patch ${m.patch}</b>${m.sources.map(([name])=>`<span>${name}</span>`).join('')}</div>
+        <div class="pro-links"><button class="btn">Scegli la situazione</button>${replay(m)}</div></div>`;
+      root.querySelector('.match-summary .btn').onclick=choose;
+      focusTitle(root);
+    }
+    function ask(short=false){
+      const original=questions[index];
+      const next=questions.findIndex(q=>q!==original&&!completed.has(q));
+      const video=short?original.video:m.video;
+      const offset=short?0:original.vodOffset||0;
+      const stop=original.stop+offset;
+      const start=Math.max(0,Math.min(original.start+offset,stop-15));
+      const q={...original,start,stop,end:original.end+offset};
+      const follow=q.followUp;
+      let current=original;
+      const decisionTime=()=>current===original?q.stop:follow.stop;
+      const nextTime=()=>follow&&current===original?follow.stop:q.end;
       const url=t=>'https://www.youtube.com/watch?v='+video+'&t='+t+'s';
-      root.innerHTML=heading()+`<div class="pro-round decision"><div>
+      const before=Math.max(0,q.start-60);
+      root.innerHTML=heading()+`<button class="clip-switch">&larr; Tutte le situazioni</button><div class="pro-round decision"><div>
         <div class="clip-screen"></div>
-        <div class="clip-controls"><button class="clip-replay">↺ Rivedi la situazione</button>
-        <div class="clip-volume">
-          <button type="button" aria-label="Disattiva audio">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="sound-waves"/>
-            </svg>
-          </button>
-          <input type="range" min="0" max="100" aria-label="Volume della clip">
-          <span></span>
+        <div class="clip-controls">
+        <div class="clip-jumps">
+          <button class="clip-before" ${short?"hidden":"disabled"} title="Partita integrale da ${time(before)}">← 1 min prima</button>
+          <button class="clip-replay">↺ Inizio clip</button>
+          <button class="clip-question" hidden>Domanda${follow?' 1':''} · ${time(q.stop)}</button>
+          ${follow?`<button class="clip-second" hidden>Domanda 2 · ${time(follow.stop)}</button>`:''}
+          <button class="clip-after" ${short?"hidden":"disabled"} title="Continua dalla fine della giocata a ${time(q.end)}">Dopo la giocata →</button>
         </div>
         <span role="status">Pausa automatica a ${time(q.stop)}</span></div>
         <details class="clip-help"><summary>Problemi con il video?</summary>
           <p>${link(['Apri la clip su YouTube',url(q.start)])} e fermala a ${time(q.stop)}.</p>
-          <button>Ho fermato il video</button></details>
-        <button class="clip-switch">${questions===m.questions?'Altre situazioni dalla partita integrale':'Torna alle clip brevi'} →</button>
+          <button>Ho fermato il video</button>
+          ${original.video?`<button class="clip-alternative">${short?'Torna alla partita integrale':'Usa la clip breve senza il minuto prima e dopo'}</button>`:''}</details>
         </div><aside>
-        <div class="meta">Situazione ${index+1} / ${questions.length} · ${q.side}</div>
+        <div class="meta">Situazione ${index+1} / ${questions.length}</div>
+        ${teamLabel(q)}
         <h2>${q.phase}</h2>
-        <p class="clip-intro">Avvia la clip. Alla pausa, confrontatevi sulla prossima mossa.</p>
+        <strong class="clip-perspective">${q.perspective}</strong>
+        <p class="clip-intro">${follow?'Due pause, una sola analisi finale. Alla seconda pausa potrete rivedere la prima chiamata.':'Avvia la clip. Alla pausa, confrontatevi sulla prossima mossa.'}</p>
         <div class="clip-call" hidden>
-          <p>${q.prompt}</p>
+          <div class="meta pause-count" hidden></div>
+          <div class="previous-call" hidden><strong>Prima chiamata</strong><p></p></div>
+          <p class="clip-prompt"></p>
           <label>La vostra chiamata <span>· facoltativa</span>
           <textarea rows="3" placeholder="Cosa fate e perché?"></textarea></label>
           <button class="btn show-play">Guarda i pro →</button>
-        </div>
-        <div class="clip-outcome" hidden>
-          <h3>La scelta dei pro</h3><p>${q.why}</p>
-          <button class="btn continue">${index+1===questions.length?'Risultato e fonti':'Prossima situazione'} →</button>
-        </div></aside></div>`;
+        </div></aside>
+        <div class="clip-outcome" hidden tabindex="-1" aria-label="Analisi della giocata">
+          <div class="analysis-body"></div>
+          <div class="analysis-actions"><button class="review-back">↑ Torna alla clip</button>
+          <button class="btn continue">${next===-1?'Riepilogo':'Prossima situazione'} →</button></div>
+        </div></div>`;
       focusTitle(root);
       const get=s=>root.querySelector(s);
       const screen=get('.clip-screen'),status=get('[role=status]'),help=get('.clip-help');
       const call=get('.clip-call'),show=get('.show-play'),outcome=get('.clip-outcome');
-      const field=get('textarea'),key='cataclysm.clip.'+video+'.'+q.stop;
-      try{field.value=sessionStorage.getItem(key)||''}catch{}
-      field.oninput=()=>{try{sessionStorage.setItem(key,field.value)}catch{}};
-      let player,ready=false,manual=false,phase='watch',timer,disposed=false;
-      const audio=get('.clip-volume'),slider=audio.querySelector('input'),mute=audio.querySelector('button');
-      function syncVolume(save=false){
-        const level=muted?0:volume;
-        slider.value=level;
-        slider.setAttribute('aria-valuetext',level+'%');
-        audio.querySelector('span').textContent=level+'%';
-        mute.title=muted?'Riattiva audio':'Disattiva audio';
-        mute.setAttribute('aria-label',mute.title);
-        mute.querySelector('.sound-waves').setAttribute('d',muted?'M16 9l6 6m0-6-6 6':
-          level<50?'M16 9q3 3 0 6':'M16 9q3 3 0 6M19 6q6 6 0 12');
-        if(ready){
-          player.setVolume(volume);
-          if(muted)player.mute();
-          else player.unMute();
-        }
-        if(save)try{localStorage.setItem(audioKey,JSON.stringify({volume,muted}))}catch{}
+      const field=get('textarea'),second=get('.clip-second');
+      const noteKey=item=>'cataclysm.clip.'+(original.video||m.video)+'.'+item.stop;
+      for(const item of [original,follow].filter(Boolean)){
+        if(notes.has(item))continue;
+        try{
+          notes.set(item,sessionStorage.getItem(noteKey(item))??
+            (item.previousKey?sessionStorage.getItem('cataclysm.clip.'+item.previousKey):'')??'');
+        }catch{notes.set(item,'')}
       }
-      slider.oninput=()=>{
-        muted=slider.valueAsNumber===0;
-        if(!muted)volume=slider.valueAsNumber;
-        syncVolume(true);
+      field.value=notes.get(original);
+      field.oninput=()=>{
+        notes.set(current,field.value);
+        try{sessionStorage.setItem(noteKey(current),field.value)}catch{}
+        const copy=outcome.querySelectorAll('.team-call')[current===original?0:1];
+        if(copy){
+          copy.textContent=field.value.trim();
+          copy.parentElement.hidden=!copy.textContent;
+          decorateGameMentions(copy);
+        }
       };
-      mute.onclick=()=>{muted=!muted;syncVolume(true)};
-      syncVolume();
+      get('.analysis-actions .review-back').onclick=()=>{
+        show.focus({preventScroll:true});
+        screen.scrollIntoView({block:'start'});
+      };
+      let player,ready=false,manual=false,phase='watch',timer,disposed=false;
+      function rememberVolume(){
+        const level=player.getVolume?.(),silent=player.isMuted?.();
+        if(!Number.isFinite(level)||typeof silent!=='boolean')return;
+        const next=level>0?level:volume;
+        if(volume===next&&muted===(silent||level===0))return;
+        volume=next;muted=silent||level===0;
+        try{localStorage.setItem(audioKey,JSON.stringify({volume,muted}))}catch{}
+      }
       function fallback(){
         if(disposed)return;
         help.open=true;
-        status.textContent='Pausa manuale a '+time(q.stop);
+        status.textContent='Pausa manuale a '+time(cue??decisionTime());
       }
       let timeout=setTimeout(fallback,12000);
       function externalOnly(message){
@@ -210,115 +334,209 @@ const exercisesPage = (() => {
         player?.destroy?.();
         player=null;
         screen.classList.add('clip-unavailable');
-        audio.hidden=true;
+        jump.hidden=true;
+        if(second)second.hidden=true;
+        earlier.disabled=later.disabled=true;
         screen.textContent=message;
         if(location.protocol==='http:'||location.protocol==='https:'){
           const retry=document.createElement('button');
           retry.textContent='Riprova qui';
-          retry.onclick=()=>{dispose();ask()};
+          retry.onclick=()=>{dispose();ask(short)};
           screen.append(retry);
         }
         fallback();
       }
-      let seeking=false;
+      const jump=get('.clip-question');
+      let seeking=null,cue=q.stop;
+      const earlier=get('.clip-before'),later=get('.clip-after');
+      const alternative=get('.clip-alternative');
+      if(alternative)alternative.onclick=()=>{dispose();ask(!short)};
+      function frameFor(id,start){
+        const frame=document.createElement('iframe');
+        frame.title=m.teams+' · '+q.phase;
+        frame.referrerPolicy='strict-origin-when-cross-origin';
+        frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen=true;
+        const params=new URLSearchParams({enablejsapi:1,origin:location.origin,start,
+          playsinline:1,rel:0,fs:1,controls:1});
+        frame.src='https://www.youtube.com/embed/'+id+'?'+params;
+        return frame;
+      }
+      earlier.onclick=()=>replayFrom(before);
+      later.onclick=()=>{
+        if(phase==='pros'&&nextTime()===q.end)compare(false);
+        else if(phase==='pros')pause(false,follow);
+        else if(phase==='watch')pause(false);
+        cue=null;
+        status.textContent='Navigazione libera';
+        seek(q.end,true);
+      };
+      function seek(target,resume){
+        seeking={target,until:performance.now()+3000};
+        player.seekTo(target,true);
+        if(resume)player.playVideo();
+        else player.pauseVideo();
+      }
+      jump.onclick=()=>{
+        seek(q.stop,false);
+        pause();
+      };
+      if(second)second.onclick=()=>{
+        seek(follow.stop,false);
+        pause(true,follow);
+      };
       dispose=()=>{
         disposed=true;
         clearInterval(timer);clearTimeout(timeout);
         player?.destroy?.();
       };
-      function pause(){
+      function pause(stopPlayback=true,item=original){
         clearTimeout(timeout);
+        cue=null;
         phase='call';
-        if(ready)player.pauseVideo();
-        status.textContent='In pausa · '+time(q.stop);
+        current=item;
+        field.value=notes.get(item);
+        const first=follow&&item===original;
+        const prompt=get('.clip-prompt');
+        prompt.textContent=item.prompt;
+        decorateGameMentions(prompt);
+        if(follow){
+          const count=get('.pause-count'),previous=get('.previous-call');
+          count.hidden=false;
+          count.textContent=first?'Pausa 1 di 2':'Pausa 2 di 2';
+          previous.hidden=first||!notes.get(original).trim();
+          previous.querySelector('p').textContent=notes.get(original);
+          decorateGameMentions(previous);
+          second.hidden=manual||!ready;
+          outcome.hidden=true;
+        }
+        if(ready&&stopPlayback)player.pauseVideo();
+        status.textContent='In pausa · '+time(decisionTime());
         get('.clip-intro').hidden=true;
         call.hidden=false;
-        show.textContent="Guarda i pro →";show.hidden=false;
+        show.textContent=first?'Vai alla seconda pausa →':'Guarda i pro →';show.hidden=false;
         help.open=false;
-        help.querySelector('p').textContent='La giocata riparte da '+time(q.stop)+' e termina a '+time(q.end)+'.';
+        help.querySelector('p').textContent='Riprendi da '+time(decisionTime())+' e fermati a '+time(nextTime())+'.';
         help.querySelector('button').textContent='Guarda la giocata su YouTube ↗';
       }
-      function compare(){
+      function compare(stopPlayback=true){
         clearTimeout(timeout);
+        cue=null;
         phase='done';
-        if(ready)player.pauseVideo();
+        completed.add(original);
+        if(ready&&stopPlayback)player.pauseVideo();
         status.textContent='Azione conclusa';
-        outcome.hidden=false;
         show.textContent='↺ Rivedi la giocata';
         show.hidden=false;
+        if(!outcome.hidden)return;
+        const body=get('.analysis-body');
+        body.innerHTML=analysis(original);
+        decorateGameMentions(body);
+        outcome.hidden=false;
+        if(stopPlayback&&document.activeElement!==field&&!document.fullscreenElement){
+          outcome.focus({preventScroll:true});
+          outcome.scrollIntoView({block:'start'});
+        }
       }
       function play(from,next){
         phase=next;
+        cue=next==='pros'?nextTime():q.stop;
         if(ready&&!manual){
           const resume=next==='pros'&&Math.abs(player.getCurrentTime()-from)<0.5;
-          seeking=!resume;
-          if(!resume)player.seekTo(from,true);
-          player.playVideo();
+          if(resume)player.playVideo();
+          else seek(from,true);
           screen.scrollIntoView({block:'nearest'});
         }else window.open(url(from),'_blank','noopener');
       }
-      get('.clip-replay').onclick=()=>{
+      function resumeDecision(){
+        phase='pros';
+        cue=nextTime();
+        show.hidden=outcome.hidden;
+        status.textContent=cue===q.end?'La giocata dei pro':'Pausa automatica a '+time(cue);
+      }
+      get('.clip-replay').onclick=()=>replayFrom(q.start);
+      function replayFrom(start){
+        current=original;
+        if(follow){
+          outcome.hidden=call.hidden=true;
+          get('.clip-intro').hidden=false;
+          field.value=notes.get(original);
+        }
+        help.querySelector('p').innerHTML=link(['Apri la clip su YouTube',url(start)])+' e fermala a '+time(q.stop)+'.';
+        help.querySelector('button').textContent='Ho fermato il video';
+        if(ready&&!manual){
+          status.textContent='Pausa automatica a '+time(q.stop);
+          play(start,'watch');
+          return;
+        }
         outcome.hidden=call.hidden=true;
         get('.clip-intro').hidden=false;
-        help.querySelector('p').innerHTML=link(['Apri la clip su YouTube',url(q.start)])+' e fermala a '+time(q.stop)+'.';
-        help.querySelector('button').textContent='Ho fermato il video';
         status.textContent='Pausa a '+time(q.stop);
-        play(q.start,'watch');
-      };
+        play(start,'watch');
+      }
       help.querySelector('button').onclick=()=>{
         manual=true;
+        jump.hidden=true;
+        if(second)second.hidden=true;
+        earlier.disabled=later.disabled=true;
         clearTimeout(timeout);
         if(phase==='watch')pause();
-        else{
-          window.open(url(q.stop),'_blank','noopener');
-          compare();
-        }
+        else if(phase==='pros'){
+          if(cue===follow?.stop)pause(true,follow);
+          else compare();
+        }else show.onclick();
       };
       show.onclick=()=>{
-        show.hidden=true;
-        status.textContent='La giocata dei pro';
-        play(q.stop,'pros');
-        if(!ready||manual)compare();
+        resumeDecision();
+        play(decisionTime(),'pros');
+        if(!ready||manual){
+          help.open=true;
+          help.querySelector('button').textContent=cue===q.end?'Mostra l’analisi':'Ho fermato il video';
+          status.textContent='Pausa manuale a '+time(cue);
+        }
       };
       get('.continue').onclick=()=>{
         dispose();
-        if(++index===questions.length)finish();else ask();
+        if(next===-1)finish();
+        else{index=next;ask()}
       };
-      get('.clip-switch').onclick=()=>{
-        dispose();
-        questions=questions===m.questions?m.fullQuestions:m.questions;
-        index=0;
-        ask();
-      };
+      get('.clip-switch').onclick=choose;
       if(!['https:','http:'].includes(location.protocol)){
         externalOnly('Per la pausa automatica, apri il sito con “Avvia Cataclysm.cmd”. Da un file locale puoi seguire la clip su YouTube.');
         return;
       }
       youtube().then(YT=>{
         if(disposed||!screen.isConnected)return;
-        const frame=document.createElement('iframe');
-        frame.title=m.teams+' · '+q.phase;
-        frame.referrerPolicy='strict-origin-when-cross-origin';
-        frame.allow='autoplay; encrypted-media; picture-in-picture';
-        const params=new URLSearchParams({enablejsapi:1,origin:location.origin,start:q.start,
-          playsinline:1,rel:0,fs:0,disablekb:1,controls:0});
-        frame.src='https://www.youtube.com/embed/'+video+'?'+params;
+        const frame=frameFor(video,q.start);
         screen.replaceChildren(frame);
         player=new YT.Player(frame,{
           events:{
             onReady:()=>{
               if(disposed)return;
               ready=true;clearTimeout(timeout);
-              syncVolume();
+              player.setVolume(volume);
+              if(muted)player.mute();
+              jump.hidden=manual;
+              earlier.disabled=later.disabled=manual;
+              let lastVolumeCheck=performance.now();
               timer=setInterval(()=>{
-                if(disposed||!screen.isConnected||!ready||manual)return;
+                if(disposed||!screen.isConnected||!ready||manual||screen.hidden)return;
+                if(performance.now()-lastVolumeCheck>500){
+                  rememberVolume();
+                  lastVolumeCheck=performance.now();
+                }
                 const t=player.getCurrentTime();
                 if(seeking){
-                  if(Math.abs(t-(phase==='watch'?q.start:q.stop))>4)return;
-                  seeking=false;
+                  if(Math.abs(t-seeking.target)>0.6&&performance.now()<seeking.until)return;
+                  seeking=null;
                 }
-                if(phase==='watch'&&t>=q.stop)pause();
-                if(phase==='pros'&&t>=q.end)compare();
+                if(cue===null||t<cue)return;
+                // A manual jump beyond a cue reveals the step without interrupting playback.
+                const atCue=t-cue<0.75;
+                if(cue===q.stop)pause(atCue);
+                else if(cue===follow?.stop)pause(atCue,follow);
+                else compare(atCue);
+                if(!atCue)status.textContent='Navigazione libera';
               },80);
             },
             onStateChange:e=>{
@@ -326,7 +544,10 @@ const exercisesPage = (() => {
               clearTimeout(timeout);
               if(e.data===3&&!manual)timeout=setTimeout(fallback,10000);
               if(e.data!==1)return;
-              if(manual||phase==='call'||phase==='done')e.target.pauseVideo();
+              if(manual)e.target.pauseVideo();
+              else if(follow&&phase==='call'&&Math.abs(e.target.getCurrentTime()-decisionTime())<1){
+                resumeDecision();
+              }
             },
             onError:e=>externalOnly(e.data===153
               ?'YouTube non ha ricevuto l’indirizzo del sito (errore 153). Prova ad aprire questa pagina nel browser esterno oppure usa la clip qui sotto.'
@@ -336,7 +557,7 @@ const exercisesPage = (() => {
       }).catch(()=>externalOnly('Player non disponibile. Puoi continuare su YouTube.'));
     }
     window.addEventListener('hashchange',()=>dispose(),{once:true});
-    ask();
+    choose();
   }
   function teams(picks){
     return '<div class="sim-pair">'+sides.map((side,n)=>`
@@ -620,7 +841,7 @@ const exercisesPage = (() => {
     window.scrollTo(0,0);
   }
   function setupQuiz(root){
-    let index=0,score=0;
+    let index=0;
     function question(){
       const draft=drafts[index];
       root.innerHTML=back+`<div class="label">Simulazione draft · Quiz ${index+1} / ${drafts.length}</div>
@@ -633,19 +854,25 @@ const exercisesPage = (() => {
       vote.onclick=event=>{
         const button=event.target.closest('[data-vote]');
         if(!button||button.disabled)return;
-        const correct=Number(button.dataset.vote)===draft.answer;
-        if(correct)score++;
+        const voteSide=Number(button.dataset.vote);
         vote.querySelectorAll('button').forEach(b=>{b.disabled=true});
         const feedback=root.querySelector('.sim-feedback');
         const last=index===drafts.length-1;
-        feedback.innerHTML=`<h3>${correct?'Risposta corretta':'Risposta diversa'} · ${score}/${index+1}</h3>
-          <p>Secondo chi ha creato la draft, la favorita è la squadra ${sides[draft.answer]}.</p>
-          ${draft.note?'<p class="sim-explanation"></p>':''}
+        feedback.innerHTML=`<h3>Confronto delle composizioni</h3>
+          <div class="call-pair">
+            <div><h4>La vostra scelta</h4>Squadra ${sides[voteSide]}</div>
+            <div><h4>La favorita di chi ha creato la draft</h4>Squadra ${sides[draft.answer]}</div>
+          </div>
+          ${draft.note.trim()?'<h4>Analisi di chi ha creato la draft</h4><p class="sim-explanation"></p>':''}
+          <div class="draft-reading"><h4>Confronto sul Drago maggiore</h4>
+          <p>Immaginate la squadra ${sides[draft.answer]} dentro la fossa e la squadra ${sides[1-draft.answer]} in arrivo dal fiume, come nella finale dei Mondiali 2022.</p>
+          <p>Il jungler della squadra ${sides[draft.answer]} gioca ${face(draft.picks[draft.answer*5+1])}. Chi può impedirgli di finire il drago? Chi tiene lontano ${face(draft.picks[(1-draft.answer)*5+1])}?</p>
+          <p>Ora invertite le posizioni. Con gli stessi dieci campioni, quale squadra preferite se deve entrare al buio? Quale dettaglio vi fa cambiare idea?</p></div>
           <button class="btn">${last?'Riprova il quiz':'Prossima draft →'}</button>`;
-        if(draft.note)feedback.querySelector('.sim-explanation').textContent=draft.note;
+        if(draft.note.trim())feedback.querySelector('.sim-explanation').textContent=draft.note;
         decorateGameMentions(feedback);
         const next=feedback.querySelector('button');
-        next.onclick=()=>{if(last){score=0;index=0}else index++;question()};
+        next.onclick=()=>{index=last?0:index+1;question()};
         next.focus();
         feedback.scrollIntoView({block:'nearest'});
       };
