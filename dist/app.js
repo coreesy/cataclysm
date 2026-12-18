@@ -51,16 +51,15 @@ function replaySection() {
   return `<section class="replays" aria-labelledby="replay-title"><div class="section-title"><h2 id="replay-title">Partite del team</h2><a class="textlink" href="${channel}">Canale YouTube di Scude98LoL</a></div><div class="replay-grid">${cards.join('')}</div></section>`;
 }
 function home(){
-  const cards = roster.map(([id,name,tag,desc,path])=>`
-    <a data-role="${id}" class="card" href="#${id}">
-      <div class="card-head">${icon(path)}<span class="meta">${id==='adc'?'Manuale disponibile':tag}</span></div>
-      <h3>${name}</h3><p>${desc}</p>
-    </a>`);
   return `<section class="hero roster"><div class="hero-copy"><div class="label">Bacheca di squadra</div>
     <h1>CATACLYSM</h1><p>Il campo di allenamento del team.<br>Strategie, ruoli e materiali del coach.</p></div>
     ${roster.map(rosterPanel).join('')}</section>
-    ${replaySection()}<section class="grid role-grid" aria-labelledby="roles-title">
-      <div class="section-title"><h2 id="roles-title">Aree di ruolo</h2></div>${cards.join('')}</section>`;
+    ${replaySection()}
+    <section class="home-exercises" aria-labelledby="exercises-title">
+      <div><h2 id="exercises-title">Esercizi</h2>
+        <p>Simulazione draft e quiz sulle partite pro.</p></div>
+      <a class="btn" href="#esercizi">Vai agli esercizi →</a>
+    </section>`;
 }
 // OP.GG. Rango: tier, divisione, LP, vittorie, sconfitte.
 // Classificate S2026: nome, partite, percentuale di vittorie, eventuale immagine alternativa.
@@ -224,7 +223,7 @@ function render() {
   if (exercises) exercisesPage.mount(topic);
   if (role) enableProfileParallax(main);
   if (sectionObserver && !reducedMotion.matches) {
-    main.querySelectorAll('.hero-copy,.role-banner > div,.player-heading,.player-stats,.section-title,.replay-card,.card[data-role],.tier-heading,.report-metric').forEach(section => sectionObserver.observe(section));
+    main.querySelectorAll('.hero-copy,.role-banner > div,.player-heading,.player-stats,.section-title,.replay-card,.tier-heading,.report-metric').forEach(section => sectionObserver.observe(section));
   }
   document.title = (exercises ? 'Esercizi' : role ? role[1] : 'Bacheca') + ' · CATACLYSM';
   const active = exercises || role ? '#' + roleId : '#home';
